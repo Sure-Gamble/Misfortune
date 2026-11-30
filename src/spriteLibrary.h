@@ -9,6 +9,7 @@ enum class SPRITE_ID{
    Snake,
    Wall,
    Ground,
+   Back,
    Ground2,
    Ground3,
    Ground4,
@@ -99,7 +100,8 @@ enum class SPRITE_ID{
 
   buttonTest01,
   button_higher_OFFHOVERON,
-  button_lower_OFFHOVERON
+  button_lower_OFFHOVERON,
+  Stars
 };
 
 const int NOT_SET = -1;

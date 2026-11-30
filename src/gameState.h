@@ -8,6 +8,8 @@
 #include "spriteLibrary.h"
 #include "card.h"
 #include "button.h"
+#include "effects.h"
+#include "cardFlip.h" 
 
 struct EditorData{
   float* fps_buffer;
@@ -54,4 +56,14 @@ struct GameData {
   static const int MAX_BUTTONS = 32;  //Max knappar
   Button buttons[MAX_BUTTONS];        //knapparna
   int buttonCount = 0;                //Hur många knappar används/ritas. Sätts sen i Initialize.
+  int pendingGuess = 0;
+
+  // effekter
+  static const int MAX_PARTICLES = 512;   // NYTT: max antal partiklar på skärmen samtidigt
+  Particle particles[MAX_PARTICLES];      // NYTT: själva partiklarna
+  float jackpotTimer = 0;                 // NYTT: sekunder kvar som JACKPOTT-bilden visas. 0 = dold
+
+  // flipp
+  CardFlip cardFlip;                      // NYTT: flipp-animationen för kortet
  };
+

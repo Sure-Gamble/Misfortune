@@ -14,6 +14,7 @@ static const SpriteDataEntry all_sprite_data[] = {
   {SPRITE_ID::Apple, "assets/sprites/apple.png"},
   {SPRITE_ID::Wall, "assets/sprites/wall.png"},
   {SPRITE_ID::Ground, "assets/sprites/ground.png"},
+  {SPRITE_ID::Back, "assets/sprites/cards/BackgPlaceholder.png"},
   {SPRITE_ID::Ground2, "assets/sprites/ground.png"},
   {SPRITE_ID::Ground3, "assets/sprites/ground.png"},
   {SPRITE_ID::Ground4, "assets/sprites/ground.png"},
@@ -105,7 +106,8 @@ static const SpriteDataEntry all_sprite_data[] = {
   {SPRITE_ID::button_lower_OFFHOVERON, "assets/sprites/button_lower_OFFHOVERON.png", 0, 0, 3, 1},
 
   {SPRITE_ID::layoutTest, "assets/sprites/Background.png"},
-  {SPRITE_ID::buttonTest01, "assets/sprites/buttonTest01.png", 0, 0, 3, 1}  //x, y, squares-x, squares-y
+  {SPRITE_ID::buttonTest01, "assets/sprites/buttonTest01.png", 0, 0, 3, 1},  //x, y, squares-x, squares-y
+  {SPRITE_ID::Stars, "assets/sprites/starsTest.png", 0, 0, 3, 1}
   };
 
 Sprite* GetSprite(SPRITE_ID sprite_id, Sprite* spriteBuffer){
