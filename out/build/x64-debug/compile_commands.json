@@ -1,0 +1,194 @@
+[
+{
+  "directory": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug",
+  "command": "C:\\PROGRA~1\\MICROS~3\\18\\COMMUN~1\\VC\\Tools\\MSVC\\1452~1.370\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\include -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src_external /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od /RTC1 -std:c++20 -MDd -Zi /FoCMakeFiles\\flappybird_common.dir\\src\\arena.cpp.obj /FdCMakeFiles\\flappybird_common.dir\\flappybird_common.pdb /FS -c C:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src\\arena.cpp",
+  "file": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/src/arena.cpp",
+  "output": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug/CMakeFiles/flappybird_common.dir/src/arena.cpp.obj"
+},
+{
+  "directory": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug",
+  "command": "C:\\PROGRA~1\\MICROS~3\\18\\COMMUN~1\\VC\\Tools\\MSVC\\1452~1.370\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\include -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src_external /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od /RTC1 -std:c++20 -MDd -Zi /FoCMakeFiles\\flappybird_common.dir\\src\\input.cpp.obj /FdCMakeFiles\\flappybird_common.dir\\flappybird_common.pdb /FS -c C:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src\\input.cpp",
+  "file": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/src/input.cpp",
+  "output": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug/CMakeFiles/flappybird_common.dir/src/input.cpp.obj"
+},
+{
+  "directory": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug",
+  "command": "C:\\PROGRA~1\\MICROS~3\\18\\COMMUN~1\\VC\\Tools\\MSVC\\1452~1.370\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\include -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src_external /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od /RTC1 -std:c++20 -MDd -Zi /FoCMakeFiles\\flappybird.dir\\src\\main.cpp.obj /FdCMakeFiles\\flappybird.dir\\ /FS -c C:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src\\main.cpp",
+  "file": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/src/main.cpp",
+  "output": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug/CMakeFiles/flappybird.dir/src/main.cpp.obj"
+},
+{
+  "directory": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug",
+  "command": "C:\\PROGRA~1\\MICROS~3\\18\\COMMUN~1\\VC\\Tools\\MSVC\\1452~1.370\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\include -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src_external /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od /RTC1 -std:c++20 -MDd -Zi /FoCMakeFiles\\flappybird.dir\\src_external\\imgui\\imgui.cpp.obj /FdCMakeFiles\\flappybird.dir\\ /FS -c C:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src_external\\imgui\\imgui.cpp",
+  "file": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/src_external/imgui/imgui.cpp",
+  "output": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug/CMakeFiles/flappybird.dir/src_external/imgui/imgui.cpp.obj"
+},
+{
+  "directory": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug",
+  "command": "C:\\PROGRA~1\\MICROS~3\\18\\COMMUN~1\\VC\\Tools\\MSVC\\1452~1.370\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\include -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src_external /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od /RTC1 -std:c++20 -MDd -Zi /FoCMakeFiles\\flappybird.dir\\src_external\\imgui\\imgui_draw.cpp.obj /FdCMakeFiles\\flappybird.dir\\ /FS -c C:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src_external\\imgui\\imgui_draw.cpp",
+  "file": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/src_external/imgui/imgui_draw.cpp",
+  "output": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug/CMakeFiles/flappybird.dir/src_external/imgui/imgui_draw.cpp.obj"
+},
+{
+  "directory": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug",
+  "command": "C:\\PROGRA~1\\MICROS~3\\18\\COMMUN~1\\VC\\Tools\\MSVC\\1452~1.370\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\include -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src_external /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od /RTC1 -std:c++20 -MDd -Zi /FoCMakeFiles\\flappybird.dir\\src_external\\imgui\\imgui_tables.cpp.obj /FdCMakeFiles\\flappybird.dir\\ /FS -c C:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src_external\\imgui\\imgui_tables.cpp",
+  "file": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/src_external/imgui/imgui_tables.cpp",
+  "output": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug/CMakeFiles/flappybird.dir/src_external/imgui/imgui_tables.cpp.obj"
+},
+{
+  "directory": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug",
+  "command": "C:\\PROGRA~1\\MICROS~3\\18\\COMMUN~1\\VC\\Tools\\MSVC\\1452~1.370\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\include -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src_external /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od /RTC1 -std:c++20 -MDd -Zi /FoCMakeFiles\\flappybird.dir\\src_external\\imgui\\imgui_widgets.cpp.obj /FdCMakeFiles\\flappybird.dir\\ /FS -c C:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src_external\\imgui\\imgui_widgets.cpp",
+  "file": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/src_external/imgui/imgui_widgets.cpp",
+  "output": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug/CMakeFiles/flappybird.dir/src_external/imgui/imgui_widgets.cpp.obj"
+},
+{
+  "directory": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug",
+  "command": "C:\\PROGRA~1\\MICROS~3\\18\\COMMUN~1\\VC\\Tools\\MSVC\\1452~1.370\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\include -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src_external /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od /RTC1 -std:c++20 -MDd -Zi /FoCMakeFiles\\flappybird.dir\\src_external\\imgui\\imgui_impl_sdlrenderer3.cpp.obj /FdCMakeFiles\\flappybird.dir\\ /FS -c C:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src_external\\imgui\\imgui_impl_sdlrenderer3.cpp",
+  "file": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/src_external/imgui/imgui_impl_sdlrenderer3.cpp",
+  "output": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug/CMakeFiles/flappybird.dir/src_external/imgui/imgui_impl_sdlrenderer3.cpp.obj"
+},
+{
+  "directory": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug",
+  "command": "C:\\PROGRA~1\\MICROS~3\\18\\COMMUN~1\\VC\\Tools\\MSVC\\1452~1.370\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\include -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src_external /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od /RTC1 -std:c++20 -MDd -Zi /FoCMakeFiles\\flappybird.dir\\src_external\\imgui\\imgui_impl_sdl3.cpp.obj /FdCMakeFiles\\flappybird.dir\\ /FS -c C:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src_external\\imgui\\imgui_impl_sdl3.cpp",
+  "file": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/src_external/imgui/imgui_impl_sdl3.cpp",
+  "output": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug/CMakeFiles/flappybird.dir/src_external/imgui/imgui_impl_sdl3.cpp.obj"
+},
+{
+  "directory": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug",
+  "command": "C:\\PROGRA~1\\MICROS~3\\18\\COMMUN~1\\VC\\Tools\\MSVC\\1452~1.370\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP -Dflappybird_game_EXPORTS -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\include -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src_external /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od /RTC1 -std:c++20 -MDd -Zi /FoCMakeFiles\\flappybird_game.dir\\src\\audioSystem.cpp.obj /FdCMakeFiles\\flappybird_game.dir\\ /FS -c C:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src\\audioSystem.cpp",
+  "file": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/src/audioSystem.cpp",
+  "output": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug/CMakeFiles/flappybird_game.dir/src/audioSystem.cpp.obj"
+},
+{
+  "directory": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug",
+  "command": "C:\\PROGRA~1\\MICROS~3\\18\\COMMUN~1\\VC\\Tools\\MSVC\\1452~1.370\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP -Dflappybird_game_EXPORTS -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\include -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src_external /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od /RTC1 -std:c++20 -MDd -Zi /FoCMakeFiles\\flappybird_game.dir\\src\\button.cpp.obj /FdCMakeFiles\\flappybird_game.dir\\ /FS -c C:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src\\button.cpp",
+  "file": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/src/button.cpp",
+  "output": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug/CMakeFiles/flappybird_game.dir/src/button.cpp.obj"
+},
+{
+  "directory": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug",
+  "command": "C:\\PROGRA~1\\MICROS~3\\18\\COMMUN~1\\VC\\Tools\\MSVC\\1452~1.370\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP -Dflappybird_game_EXPORTS -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\include -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src_external /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od /RTC1 -std:c++20 -MDd -Zi /FoCMakeFiles\\flappybird_game.dir\\src\\camera.cpp.obj /FdCMakeFiles\\flappybird_game.dir\\ /FS -c C:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src\\camera.cpp",
+  "file": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/src/camera.cpp",
+  "output": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug/CMakeFiles/flappybird_game.dir/src/camera.cpp.obj"
+},
+{
+  "directory": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug",
+  "command": "C:\\PROGRA~1\\MICROS~3\\18\\COMMUN~1\\VC\\Tools\\MSVC\\1452~1.370\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP -Dflappybird_game_EXPORTS -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\include -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src_external /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od /RTC1 -std:c++20 -MDd -Zi /FoCMakeFiles\\flappybird_game.dir\\src\\card.cpp.obj /FdCMakeFiles\\flappybird_game.dir\\ /FS -c C:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src\\card.cpp",
+  "file": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/src/card.cpp",
+  "output": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug/CMakeFiles/flappybird_game.dir/src/card.cpp.obj"
+},
+{
+  "directory": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug",
+  "command": "C:\\PROGRA~1\\MICROS~3\\18\\COMMUN~1\\VC\\Tools\\MSVC\\1452~1.370\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP -Dflappybird_game_EXPORTS -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\include -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src_external /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od /RTC1 -std:c++20 -MDd -Zi /FoCMakeFiles\\flappybird_game.dir\\src\\collision.cpp.obj /FdCMakeFiles\\flappybird_game.dir\\ /FS -c C:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src\\collision.cpp",
+  "file": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/src/collision.cpp",
+  "output": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug/CMakeFiles/flappybird_game.dir/src/collision.cpp.obj"
+},
+{
+  "directory": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug",
+  "command": "C:\\PROGRA~1\\MICROS~3\\18\\COMMUN~1\\VC\\Tools\\MSVC\\1452~1.370\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP -Dflappybird_game_EXPORTS -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\include -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src_external /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od /RTC1 -std:c++20 -MDd -Zi /FoCMakeFiles\\flappybird_game.dir\\src\\command.cpp.obj /FdCMakeFiles\\flappybird_game.dir\\ /FS -c C:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src\\command.cpp",
+  "file": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/src/command.cpp",
+  "output": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug/CMakeFiles/flappybird_game.dir/src/command.cpp.obj"
+},
+{
+  "directory": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug",
+  "command": "C:\\PROGRA~1\\MICROS~3\\18\\COMMUN~1\\VC\\Tools\\MSVC\\1452~1.370\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP -Dflappybird_game_EXPORTS -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\include -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src_external /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od /RTC1 -std:c++20 -MDd -Zi /FoCMakeFiles\\flappybird_game.dir\\src\\converter.cpp.obj /FdCMakeFiles\\flappybird_game.dir\\ /FS -c C:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src\\converter.cpp",
+  "file": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/src/converter.cpp",
+  "output": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug/CMakeFiles/flappybird_game.dir/src/converter.cpp.obj"
+},
+{
+  "directory": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug",
+  "command": "C:\\PROGRA~1\\MICROS~3\\18\\COMMUN~1\\VC\\Tools\\MSVC\\1452~1.370\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP -Dflappybird_game_EXPORTS -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\include -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src_external /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od /RTC1 -std:c++20 -MDd -Zi /FoCMakeFiles\\flappybird_game.dir\\src\\dev_gui.cpp.obj /FdCMakeFiles\\flappybird_game.dir\\ /FS -c C:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src\\dev_gui.cpp",
+  "file": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/src/dev_gui.cpp",
+  "output": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug/CMakeFiles/flappybird_game.dir/src/dev_gui.cpp.obj"
+},
+{
+  "directory": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug",
+  "command": "C:\\PROGRA~1\\MICROS~3\\18\\COMMUN~1\\VC\\Tools\\MSVC\\1452~1.370\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP -Dflappybird_game_EXPORTS -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\include -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src_external /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od /RTC1 -std:c++20 -MDd -Zi /FoCMakeFiles\\flappybird_game.dir\\src\\fontLibrary.cpp.obj /FdCMakeFiles\\flappybird_game.dir\\ /FS -c C:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src\\fontLibrary.cpp",
+  "file": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/src/fontLibrary.cpp",
+  "output": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug/CMakeFiles/flappybird_game.dir/src/fontLibrary.cpp.obj"
+},
+{
+  "directory": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug",
+  "command": "C:\\PROGRA~1\\MICROS~3\\18\\COMMUN~1\\VC\\Tools\\MSVC\\1452~1.370\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP -Dflappybird_game_EXPORTS -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\include -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src_external /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od /RTC1 -std:c++20 -MDd -Zi /FoCMakeFiles\\flappybird_game.dir\\src\\game.cpp.obj /FdCMakeFiles\\flappybird_game.dir\\ /FS -c C:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src\\game.cpp",
+  "file": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/src/game.cpp",
+  "output": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug/CMakeFiles/flappybird_game.dir/src/game.cpp.obj"
+},
+{
+  "directory": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug",
+  "command": "C:\\PROGRA~1\\MICROS~3\\18\\COMMUN~1\\VC\\Tools\\MSVC\\1452~1.370\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP -Dflappybird_game_EXPORTS -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\include -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src_external /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od /RTC1 -std:c++20 -MDd -Zi /FoCMakeFiles\\flappybird_game.dir\\src\\image.cpp.obj /FdCMakeFiles\\flappybird_game.dir\\ /FS -c C:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src\\image.cpp",
+  "file": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/src/image.cpp",
+  "output": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug/CMakeFiles/flappybird_game.dir/src/image.cpp.obj"
+},
+{
+  "directory": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug",
+  "command": "C:\\PROGRA~1\\MICROS~3\\18\\COMMUN~1\\VC\\Tools\\MSVC\\1452~1.370\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP -Dflappybird_game_EXPORTS -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\include -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src_external /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od /RTC1 -std:c++20 -MDd -Zi /FoCMakeFiles\\flappybird_game.dir\\src\\panel.cpp.obj /FdCMakeFiles\\flappybird_game.dir\\ /FS -c C:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src\\panel.cpp",
+  "file": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/src/panel.cpp",
+  "output": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug/CMakeFiles/flappybird_game.dir/src/panel.cpp.obj"
+},
+{
+  "directory": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug",
+  "command": "C:\\PROGRA~1\\MICROS~3\\18\\COMMUN~1\\VC\\Tools\\MSVC\\1452~1.370\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP -Dflappybird_game_EXPORTS -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\include -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src_external /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od /RTC1 -std:c++20 -MDd -Zi /FoCMakeFiles\\flappybird_game.dir\\src\\rendering.cpp.obj /FdCMakeFiles\\flappybird_game.dir\\ /FS -c C:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src\\rendering.cpp",
+  "file": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/src/rendering.cpp",
+  "output": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug/CMakeFiles/flappybird_game.dir/src/rendering.cpp.obj"
+},
+{
+  "directory": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug",
+  "command": "C:\\PROGRA~1\\MICROS~3\\18\\COMMUN~1\\VC\\Tools\\MSVC\\1452~1.370\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP -Dflappybird_game_EXPORTS -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\include -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src_external /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od /RTC1 -std:c++20 -MDd -Zi /FoCMakeFiles\\flappybird_game.dir\\src\\spriteLibrary.cpp.obj /FdCMakeFiles\\flappybird_game.dir\\ /FS -c C:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src\\spriteLibrary.cpp",
+  "file": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/src/spriteLibrary.cpp",
+  "output": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug/CMakeFiles/flappybird_game.dir/src/spriteLibrary.cpp.obj"
+},
+{
+  "directory": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug",
+  "command": "C:\\PROGRA~1\\MICROS~3\\18\\COMMUN~1\\VC\\Tools\\MSVC\\1452~1.370\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP -Dflappybird_game_EXPORTS -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\include -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src_external /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od /RTC1 -std:c++20 -MDd -Zi /FoCMakeFiles\\flappybird_game.dir\\src\\tilesetLibrary.cpp.obj /FdCMakeFiles\\flappybird_game.dir\\ /FS -c C:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src\\tilesetLibrary.cpp",
+  "file": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/src/tilesetLibrary.cpp",
+  "output": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug/CMakeFiles/flappybird_game.dir/src/tilesetLibrary.cpp.obj"
+},
+{
+  "directory": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug",
+  "command": "C:\\PROGRA~1\\MICROS~3\\18\\COMMUN~1\\VC\\Tools\\MSVC\\1452~1.370\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP -Dflappybird_game_EXPORTS -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\include -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src_external /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od /RTC1 -std:c++20 -MDd -Zi /FoCMakeFiles\\flappybird_game.dir\\src\\valuebox.cpp.obj /FdCMakeFiles\\flappybird_game.dir\\ /FS -c C:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src\\valuebox.cpp",
+  "file": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/src/valuebox.cpp",
+  "output": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug/CMakeFiles/flappybird_game.dir/src/valuebox.cpp.obj"
+},
+{
+  "directory": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug",
+  "command": "C:\\PROGRA~1\\MICROS~3\\18\\COMMUN~1\\VC\\Tools\\MSVC\\1452~1.370\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP -Dflappybird_game_EXPORTS -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\include -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src_external /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od /RTC1 -std:c++20 -MDd -Zi /FoCMakeFiles\\flappybird_game.dir\\src\\wallet.cpp.obj /FdCMakeFiles\\flappybird_game.dir\\ /FS -c C:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src\\wallet.cpp",
+  "file": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/src/wallet.cpp",
+  "output": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug/CMakeFiles/flappybird_game.dir/src/wallet.cpp.obj"
+},
+{
+  "directory": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug",
+  "command": "C:\\PROGRA~1\\MICROS~3\\18\\COMMUN~1\\VC\\Tools\\MSVC\\1452~1.370\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP -Dflappybird_game_EXPORTS -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\include -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src_external /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od /RTC1 -std:c++20 -MDd -Zi /FoCMakeFiles\\flappybird_game.dir\\src_external\\imgui\\imgui.cpp.obj /FdCMakeFiles\\flappybird_game.dir\\ /FS -c C:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src_external\\imgui\\imgui.cpp",
+  "file": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/src_external/imgui/imgui.cpp",
+  "output": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug/CMakeFiles/flappybird_game.dir/src_external/imgui/imgui.cpp.obj"
+},
+{
+  "directory": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug",
+  "command": "C:\\PROGRA~1\\MICROS~3\\18\\COMMUN~1\\VC\\Tools\\MSVC\\1452~1.370\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP -Dflappybird_game_EXPORTS -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\include -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src_external /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od /RTC1 -std:c++20 -MDd -Zi /FoCMakeFiles\\flappybird_game.dir\\src_external\\imgui\\imgui_draw.cpp.obj /FdCMakeFiles\\flappybird_game.dir\\ /FS -c C:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src_external\\imgui\\imgui_draw.cpp",
+  "file": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/src_external/imgui/imgui_draw.cpp",
+  "output": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug/CMakeFiles/flappybird_game.dir/src_external/imgui/imgui_draw.cpp.obj"
+},
+{
+  "directory": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug",
+  "command": "C:\\PROGRA~1\\MICROS~3\\18\\COMMUN~1\\VC\\Tools\\MSVC\\1452~1.370\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP -Dflappybird_game_EXPORTS -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\include -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src_external /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od /RTC1 -std:c++20 -MDd -Zi /FoCMakeFiles\\flappybird_game.dir\\src_external\\imgui\\imgui_tables.cpp.obj /FdCMakeFiles\\flappybird_game.dir\\ /FS -c C:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src_external\\imgui\\imgui_tables.cpp",
+  "file": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/src_external/imgui/imgui_tables.cpp",
+  "output": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug/CMakeFiles/flappybird_game.dir/src_external/imgui/imgui_tables.cpp.obj"
+},
+{
+  "directory": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug",
+  "command": "C:\\PROGRA~1\\MICROS~3\\18\\COMMUN~1\\VC\\Tools\\MSVC\\1452~1.370\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP -Dflappybird_game_EXPORTS -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\include -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src_external /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od /RTC1 -std:c++20 -MDd -Zi /FoCMakeFiles\\flappybird_game.dir\\src_external\\imgui\\imgui_widgets.cpp.obj /FdCMakeFiles\\flappybird_game.dir\\ /FS -c C:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src_external\\imgui\\imgui_widgets.cpp",
+  "file": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/src_external/imgui/imgui_widgets.cpp",
+  "output": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug/CMakeFiles/flappybird_game.dir/src_external/imgui/imgui_widgets.cpp.obj"
+},
+{
+  "directory": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug",
+  "command": "C:\\PROGRA~1\\MICROS~3\\18\\COMMUN~1\\VC\\Tools\\MSVC\\1452~1.370\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP -Dflappybird_game_EXPORTS -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\include -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src_external /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od /RTC1 -std:c++20 -MDd -Zi /FoCMakeFiles\\flappybird_game.dir\\src_external\\imgui\\imgui_impl_sdlrenderer3.cpp.obj /FdCMakeFiles\\flappybird_game.dir\\ /FS -c C:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src_external\\imgui\\imgui_impl_sdlrenderer3.cpp",
+  "file": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/src_external/imgui/imgui_impl_sdlrenderer3.cpp",
+  "output": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug/CMakeFiles/flappybird_game.dir/src_external/imgui/imgui_impl_sdlrenderer3.cpp.obj"
+},
+{
+  "directory": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug",
+  "command": "C:\\PROGRA~1\\MICROS~3\\18\\COMMUN~1\\VC\\Tools\\MSVC\\1452~1.370\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP -Dflappybird_game_EXPORTS -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\include -IC:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src_external /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od /RTC1 -std:c++20 -MDd -Zi /FoCMakeFiles\\flappybird_game.dir\\src_external\\imgui\\imgui_impl_sdl3.cpp.obj /FdCMakeFiles\\flappybird_game.dir\\ /FS -c C:\\Users\\Gorfelina\\Desktop\\Game_Projects\\Misfortune\\src_external\\imgui\\imgui_impl_sdl3.cpp",
+  "file": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/src_external/imgui/imgui_impl_sdl3.cpp",
+  "output": "C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug/CMakeFiles/flappybird_game.dir/src_external/imgui/imgui_impl_sdl3.cpp.obj"
+}
+]

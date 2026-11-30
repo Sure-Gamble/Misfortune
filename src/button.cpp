@@ -41,55 +41,55 @@ void SetupButton(Button* button, ButtonType type, Sprite* spriteBuffer, SDL_FRec
     button->sprite = GetSprite(SPRITE_ID::button_lower_OFFHOVERON, spriteBuffer);
     break;
   case ButtonType::TOKEN_MORE:
-    button->sprite = GetSprite(SPRITE_ID::Fallback, spriteBuffer);
+    button->sprite = GetSprite(SPRITE_ID::arrow_up, spriteBuffer);
     break;
   case ButtonType::TOKEN_LESS:
-    button->sprite = GetSprite(SPRITE_ID::Fallback, spriteBuffer);
+    button->sprite = GetSprite(SPRITE_ID::arrow_down, spriteBuffer);
     break;
   case ButtonType::SCRIP_MORE:
-    button->sprite = GetSprite(SPRITE_ID::Fallback, spriteBuffer);
+    button->sprite = GetSprite(SPRITE_ID::arrow_up, spriteBuffer);
     break;
   case ButtonType::SCRIP_LESS:
-    button->sprite = GetSprite(SPRITE_ID::Fallback, spriteBuffer);
+    button->sprite = GetSprite(SPRITE_ID::arrow_down, spriteBuffer);
     break;
   case ButtonType::QUOTA_1:
-    button->sprite = GetSprite(SPRITE_ID::Fallback, spriteBuffer);
+    button->sprite = GetSprite(SPRITE_ID::Button_Basic, spriteBuffer);
     break;
   case ButtonType::QUOTA_2:
-    button->sprite = GetSprite(SPRITE_ID::Fallback, spriteBuffer);
+    button->sprite = GetSprite(SPRITE_ID::Button_Basic, spriteBuffer);
     break;
   case ButtonType::QUOTA_3:
-    button->sprite = GetSprite(SPRITE_ID::Fallback, spriteBuffer);
+    button->sprite = GetSprite(SPRITE_ID::Button_Basic, spriteBuffer);
     break;
   case ButtonType::QUOTA_4:
-    button->sprite = GetSprite(SPRITE_ID::Fallback, spriteBuffer);
+    button->sprite = GetSprite(SPRITE_ID::Button_Basic, spriteBuffer);
     break;
   case ButtonType::QUOTA_5:
-    button->sprite = GetSprite(SPRITE_ID::Fallback, spriteBuffer);
+    button->sprite = GetSprite(SPRITE_ID::Button_Basic, spriteBuffer);
     break;
   case ButtonType::BET_25:
-    button->sprite = GetSprite(SPRITE_ID::Fallback, spriteBuffer);
+    button->sprite = GetSprite(SPRITE_ID::bet_25, spriteBuffer);
     break;
   case ButtonType::BET_50:
-    button->sprite = GetSprite(SPRITE_ID::Fallback, spriteBuffer);
+    button->sprite = GetSprite(SPRITE_ID::bet_50, spriteBuffer);
     break;
   case ButtonType::BET_75:
-    button->sprite = GetSprite(SPRITE_ID::Fallback, spriteBuffer);
+    button->sprite = GetSprite(SPRITE_ID::bet_75, spriteBuffer);
     break;
   case ButtonType::BET_100:
-    button->sprite = GetSprite(SPRITE_ID::Fallback, spriteBuffer);
+    button->sprite = GetSprite(SPRITE_ID::bet_100, spriteBuffer);
     break;
   case ButtonType::RESET:
-    button->sprite = GetSprite(SPRITE_ID::Fallback, spriteBuffer);
+    button->sprite = GetSprite(SPRITE_ID::scrip_reset, spriteBuffer);
     break;
   case ButtonType::CONFIRM:
-    button->sprite = GetSprite(SPRITE_ID::Fallback, spriteBuffer);
+    button->sprite = GetSprite(SPRITE_ID::scrip_bet, spriteBuffer);
     break;
   case ButtonType::QUIT:
-    button->sprite = GetSprite(SPRITE_ID::Fallback, spriteBuffer);
+    button->sprite = GetSprite(SPRITE_ID::Button_Basic, spriteBuffer);
     break;
   default:
-    button->sprite = GetSprite(SPRITE_ID::Fallback, spriteBuffer);
+    button->sprite = GetSprite(SPRITE_ID::Button_Basic, spriteBuffer);
   break;
   }
   bool hasText = !IsStringEmpty(text);

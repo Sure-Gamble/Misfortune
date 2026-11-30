@@ -55,6 +55,7 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
 
 # GAME DLL
 add_library(${DLL_NAME} SHARED ${DLL_EXCLUSIVE} ${IMGUI})
+add_dependencies(${PROJECT_NAME} ${DLL_NAME}) #explicit _game
 target_include_directories(${DLL_NAME} PRIVATE include src_external)
 target_link_libraries(${DLL_NAME} PRIVATE 
     ${LIB_FILES}

@@ -191,9 +191,9 @@ void InitializeBetPanel(BetPanel* bet_panel, GameData* data, FontAtlas* font){
 
     SetupButton (&bet_panel-> bet_scrip_button, ButtonType::CONFIRM, data->spriteBuffer, GetElementRect(parent, ElementLayout::BET_BUTTON), Alignment::Left, font, "bet");
 	SetupButton (&bet_panel-> reset_bet_button, ButtonType::RESET, data->spriteBuffer, GetElementRect(parent, ElementLayout::RESET_BUTTON),  Alignment::Left, font, "reset");
-	SetupButton (&bet_panel-> value_1_button, ButtonType::BET_5, data->spriteBuffer, GetElementRect(parent, ElementLayout::VALUE_1), Alignment::Left, font, "Value 1");
-	SetupButton (&bet_panel-> value_2_button, ButtonType::BET_10, data->spriteBuffer, GetElementRect(parent, ElementLayout::VALUE_2), Alignment::Left, font, "value 2");
-	SetupButton (&bet_panel-> value_3_button, ButtonType::BET_25, data->spriteBuffer, GetElementRect(parent, ElementLayout::VALUE_3), Alignment::Left, font, "value 3");
+	SetupButton (&bet_panel-> value_1_button, ButtonType::BET_25, data->spriteBuffer, GetElementRect(parent, ElementLayout::VALUE_1), Alignment::Left, font, "Value 1");
+	SetupButton (&bet_panel-> value_2_button, ButtonType::BET_50, data->spriteBuffer, GetElementRect(parent, ElementLayout::VALUE_2), Alignment::Left, font, "value 2");
+	SetupButton (&bet_panel-> value_3_button, ButtonType::BET_75, data->spriteBuffer, GetElementRect(parent, ElementLayout::VALUE_3), Alignment::Left, font, "value 3");
 	SetupButton (&bet_panel-> value_4_button, ButtonType::BET_100, data->spriteBuffer, GetElementRect(parent, ElementLayout::VALUE_4), Alignment::Left, font, "value 3");
 
     bet_panel-> bet_int_1.box = GetElementRect(parent, ElementLayout::BET_INT_1);
