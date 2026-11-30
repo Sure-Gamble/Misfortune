@@ -1,8 +1,0 @@
-C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug/CMakeFiles/flappybird_common.dir
-C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug/CMakeFiles/flappybird.dir
-C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug/CMakeFiles/flappybird_game.dir
-C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug/CMakeFiles/edit_cache.dir
-C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug/CMakeFiles/rebuild_cache.dir
-C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug/CMakeFiles/list_install_components.dir
-C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug/CMakeFiles/install.dir
-C:/Users/Gorfelina/Desktop/Game_Projects/Misfortune/out/build/x64-debug/CMakeFiles/install/local.dir
