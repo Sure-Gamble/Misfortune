@@ -40,10 +40,31 @@ void SetupButton(Button* button, ButtonType type, Sprite* spriteBuffer, SDL_FRec
   case ButtonType::LOWER:
     button->sprite = GetSprite(SPRITE_ID::button_lower_OFFHOVERON, spriteBuffer);
     break;
-  case ButtonType::CONVERT_SCRIP:
+  case ButtonType::TOKEN_MORE:
     button->sprite = GetSprite(SPRITE_ID::Fallback, spriteBuffer);
     break;
-  case ButtonType::CONVERT_LUCKY:
+  case ButtonType::TOKEN_LESS:
+    button->sprite = GetSprite(SPRITE_ID::Fallback, spriteBuffer);
+    break;
+  case ButtonType::SCRIP_MORE:
+    button->sprite = GetSprite(SPRITE_ID::Fallback, spriteBuffer);
+    break;
+  case ButtonType::SCRIP_LESS:
+    button->sprite = GetSprite(SPRITE_ID::Fallback, spriteBuffer);
+    break;
+  case ButtonType::QUOTA_1:
+    button->sprite = GetSprite(SPRITE_ID::Fallback, spriteBuffer);
+    break;
+  case ButtonType::QUOTA_2:
+    button->sprite = GetSprite(SPRITE_ID::Fallback, spriteBuffer);
+    break;
+  case ButtonType::QUOTA_3:
+    button->sprite = GetSprite(SPRITE_ID::Fallback, spriteBuffer);
+    break;
+  case ButtonType::QUOTA_4:
+    button->sprite = GetSprite(SPRITE_ID::Fallback, spriteBuffer);
+    break;
+  case ButtonType::QUOTA_5:
     button->sprite = GetSprite(SPRITE_ID::Fallback, spriteBuffer);
     break;
   case ButtonType::BET_5:
@@ -55,10 +76,13 @@ void SetupButton(Button* button, ButtonType type, Sprite* spriteBuffer, SDL_FRec
   case ButtonType::BET_25:
     button->sprite = GetSprite(SPRITE_ID::Fallback, spriteBuffer);
     break;
-  case ButtonType::BET_50:
+  case ButtonType::BET_100:
     button->sprite = GetSprite(SPRITE_ID::Fallback, spriteBuffer);
     break;
-  case ButtonType::BET_100:
+  case ButtonType::RESET:
+    button->sprite = GetSprite(SPRITE_ID::Fallback, spriteBuffer);
+    break;
+  case ButtonType::CONFIRM:
     button->sprite = GetSprite(SPRITE_ID::Fallback, spriteBuffer);
     break;
   case ButtonType::QUIT:
@@ -96,9 +120,23 @@ void PressButton(Button *button, GameData *data){
     break;
   case ButtonType::LOWER:
     break;
-  case ButtonType::CONVERT_SCRIP:
+  case ButtonType::TOKEN_MORE:
     break;
-  case ButtonType::CONVERT_LUCKY:
+  case ButtonType::TOKEN_LESS:
+    break;
+  case ButtonType::SCRIP_MORE:
+    break;
+  case ButtonType::SCRIP_LESS:
+    break;
+  case ButtonType::QUOTA_1:
+    break;
+  case ButtonType::QUOTA_2:
+    break;
+  case ButtonType::QUOTA_3:
+    break;
+  case ButtonType::QUOTA_4:
+    break;
+  case ButtonType::QUOTA_5:
     break;
   case ButtonType::BET_5:
     break;
@@ -106,10 +144,12 @@ void PressButton(Button *button, GameData *data){
     break;
   case ButtonType::BET_25:
     break;
-  case ButtonType::BET_50:
-    break;
   case ButtonType::BET_100:
     break;   
+  case ButtonType::RESET:
+    break;
+  case ButtonType::CONFIRM:
+    break;
   case ButtonType::QUIT:
     data->running = false;
     break;

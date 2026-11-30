@@ -25,6 +25,7 @@ enum class ButtonType {
   BET_25,
   BET_100,
   CONFIRM,
+  RESET,
   QUIT
 };
 
