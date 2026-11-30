@@ -23,8 +23,12 @@ enum class ButtonType {
   BET_5,
   BET_10,
   BET_25,
+  BET_50,
   BET_100,
   CONFIRM,
+  CONVERT_SCRIP,
+  CONVERT_LUCKY,
+  RESET,
   QUIT
 };
 
