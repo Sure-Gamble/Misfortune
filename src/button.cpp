@@ -67,13 +67,13 @@ void SetupButton(Button* button, ButtonType type, Sprite* spriteBuffer, SDL_FRec
   case ButtonType::QUOTA_5:
     button->sprite = GetSprite(SPRITE_ID::Fallback, spriteBuffer);
     break;
-  case ButtonType::BET_5:
-    button->sprite = GetSprite(SPRITE_ID::Fallback, spriteBuffer);
-    break;
-  case ButtonType::BET_10:
-    button->sprite = GetSprite(SPRITE_ID::Fallback, spriteBuffer);
-    break;
   case ButtonType::BET_25:
+    button->sprite = GetSprite(SPRITE_ID::Fallback, spriteBuffer);
+    break;
+  case ButtonType::BET_50:
+    button->sprite = GetSprite(SPRITE_ID::Fallback, spriteBuffer);
+    break;
+  case ButtonType::BET_75:
     button->sprite = GetSprite(SPRITE_ID::Fallback, spriteBuffer);
     break;
   case ButtonType::BET_100:
@@ -138,11 +138,11 @@ void PressButton(Button *button, GameData *data){
     break;
   case ButtonType::QUOTA_5:
     break;
-  case ButtonType::BET_5:
-    break;
-  case ButtonType::BET_10:
-    break;
   case ButtonType::BET_25:
+    break;
+  case ButtonType::BET_50:
+    break;
+  case ButtonType::BET_75:
     break;
   case ButtonType::BET_100:
     break;   

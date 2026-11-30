@@ -15,6 +15,7 @@
 #include "input.h"
 #include "spriteLibrary.h"
 #include "card.h"
+#include "panel.h"
 #include <emmintrin.h>
 #include <iostream>
 #include <random>
@@ -25,6 +26,8 @@ using namespace Memory;
 extern "C" {
 
   void SetUpBoilerplate(GameData* data, SDL_Window* window, SDL_Renderer* renderer){
+    data->mainPanel = new MainPanel();
+    InitializeLayout(data->mainPanel, data);
     DEV::Initialize(window, renderer);
     InitializeAudioSystem(&data->audio, data->arena_main);
     AssetManagement::LoadAllSFX(&data->audio);
@@ -1078,7 +1081,7 @@ int cols = (s->sprite_count_x < 1) ? 1 : s->sprite_count_x; //I think this is fo
     // SDL_FRect lowerButton_pos {400, 300, 400, 300};
 
     // SDL_RenderTexture(renderer, GetSprite(SPRITE_ID::LowerButton, data->spriteBuffer)->texture, NULL, &lowerButton_pos);
-
+    RenderMainPanel(data->mainPanel, renderer, data, &data->font, &data->camera);
     DEV::Draw(data, renderer);
     SDL_RenderPresent(renderer);
   }
