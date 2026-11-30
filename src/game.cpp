@@ -27,13 +27,13 @@ extern "C" {
 
   void SetUpBoilerplate(GameData* data, SDL_Window* window, SDL_Renderer* renderer){
     data->mainPanel = new MainPanel();
-    InitializeLayout(data->mainPanel, data);
     DEV::Initialize(window, renderer);
     InitializeAudioSystem(&data->audio, data->arena_main);
     AssetManagement::LoadAllSFX(&data->audio);
     AssetManagement::LoadAllSprites(data->spriteBuffer, renderer);
-    data->imGui_context = ImGui::GetCurrentContext();
     AssetManagement::LoadFont(renderer, "assets/fonts/ByteBounce.ttf", &data->font, 48);
+    InitializeLayout(data->mainPanel, data);
+    data->imGui_context = ImGui::GetCurrentContext();
 
     SDL_Texture* blackfade = GetSprite(SPRITE_ID::black_1x1, data->spriteBuffer)->texture;
     SDL_SetTextureBlendMode(blackfade, SDL_BLENDMODE_BLEND);
