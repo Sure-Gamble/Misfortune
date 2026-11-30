@@ -49,19 +49,22 @@ extern "C" {
     data->buttonCount = 2;
     data->prevMouseDown = false;    //start value
     data->higherOrLower = 0;        //start value
-
+    data->pendingGuess = 0;
 
 
   data->equalCardBonus = 1;
-  data->luckyTokenAmount = 0;
-  data->quotaOfTokensRequiredToWin = 15;
-  data->scripAmount = 100;  
+  data->luckyTokenAmount = 1;
+  data->quotaOfTokensRequiredToWin = 200;
+  data->scripAmount = 1000;  
   data->scripAmountBetted = 25;
   data->roundIndex = 0;
-  data->levelIndex = 0;
-  data->threeCorrectGuessesInARow = 0;
   data->drawTheCorrectCardOnScreen = 0;
   data->drawThePreviousCardOnScreen = 0;
+  data->threeCorrectGuessesInARow = 0;
+
+  //FLIPP
+  ResetFlip(&data->cardFlip);
+  PlayRevealFlip(&data->cardFlip); //Kort flippar in vid start
 
   for (int i = 0; i < data->DECK_SIZE; ++i){
   // Card* card = &data->cards[i];
@@ -158,7 +161,7 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
 
 
 
-    if (data->roundIndex < 51 || data->luckyTokenAmount < data->quotaOfTokensRequiredToWin)
+    if (data->roundIndex < 51)
     {
         if (data->scripAmount > 0 || data->luckyTokenAmount < data->quotaOfTokensRequiredToWin)
         {
@@ -224,6 +227,9 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
          bool mouseReleasedNow   = !mouseDown && data->prevMouseDown;
          data->prevMouseDown     = mouseDown;
 
+         //FLIP
+         UpdateFlip(&data->cardFlip, dt);
+
         for(int i = 0; i<data->buttonCount; i++)
         {
             UpdateButton(&data->buttons[i], data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
@@ -243,9 +249,12 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
     
 
         
-         bool playerPressedUp = KeyPressed(&data->input, SDL_SCANCODE_UP);
-         bool playerPressedDown = KeyPressed(&data->input, SDL_SCANCODE_DOWN);
+         //bool playerPressedUp = KeyPressed(&data->input, SDL_SCANCODE_UP);
+         //bool playerPressedDown = KeyPressed(&data->input, SDL_SCANCODE_DOWN);
 
+         bool playerPressedUp   = KeyPressed(&data->input, SDL_SCANCODE_UP)   || data->pendingGuess == 1;
+         bool playerPressedDown = KeyPressed(&data->input, SDL_SCANCODE_DOWN) || data->pendingGuess == 2;
+         data->pendingGuess = 0;   // gissningen är konsumerad, så den inte räknas två gånger
 
 
          bool pickedCardRankIsHigher = pickedCardRank > currentlyShownCardRank;
@@ -266,7 +275,6 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
                 data->luckyTokenAmount++;
                 data->scripAmount += (data->scripAmountBetted * data->equalCardBonus);
                 data->equalCardBonus = 1;
-                data->threeCorrectGuessesInARow++;
 
                 data->higherOrLower = 70;
             }
@@ -274,9 +282,9 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
             {
                 // Player guessed wrong!
 
+                data->scripAmount -= data->scripAmountBetted;
                 data->scripAmount -= (data->scripAmountBetted * data->equalCardBonus);
                 data->equalCardBonus = 1;
-                data->threeCorrectGuessesInARow = 0;
 
                 data->higherOrLower = 72;
             }
@@ -287,7 +295,6 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
                 data->luckyTokenAmount++;
                 data->scripAmount += (data->scripAmountBetted * data->equalCardBonus);
                 data->equalCardBonus = 1;
-                data->threeCorrectGuessesInARow++;
 
                 data->higherOrLower = 71;
             }
@@ -295,9 +302,9 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
             {
                 // Player guessed wrong!
 
+                data->scripAmount -= data->scripAmountBetted;
                 data->scripAmount -= (data->scripAmountBetted * data->equalCardBonus);
                 data->equalCardBonus = 1;
-                data->threeCorrectGuessesInARow = 0;
 
                 data->higherOrLower = 72;
             }
@@ -308,24 +315,15 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
                     data->higherOrLower = 73;
                 }
                 data->roundIndex++;
+
+                //FLIPP
+                PlayRevealFlip(&data->cardFlip);    //Nytt kort baksida till framsida
             }  
-            if (data->threeCorrectGuessesInARow == 3)
-            {
-                data->scripAmount += 25;
-                data->threeCorrectGuessesInARow = 0;
-            }
         }
     }
-    
-    if (data->roundIndex > 50 || data->luckyTokenAmount >= data->quotaOfTokensRequiredToWin)
-    {
-       data->levelIndex++;
-       data->roundIndex = 0;
-       data->luckyTokenAmount = 0;
-       data->quotaOfTokensRequiredToWin += 10;
-       ShuffleDeck(data);
-      // data->levelDifficultyModifier += 10;
-    }
+
+   
+
          
         
 
@@ -1094,7 +1092,14 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
 
    
     SDL_RenderTexture(renderer, GetSprite((SPRITE_ID::layoutTest), data->spriteBuffer)->texture, NULL, &card_pos4);
-    SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)(data->drawTheCorrectCardOnScreen + 1), data->spriteBuffer)->texture, NULL, &card_pos);
+
+    //FLIPP SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)(data->drawTheCorrectCardOnScreen + 1), data->spriteBuffer)->texture, NULL, &card_pos);
+    SDL_Texture* backTex  = GetSprite(SPRITE_ID::Back, data->spriteBuffer)->texture;
+    SDL_Texture* frontTex = GetSprite((SPRITE_ID)(data->drawTheCorrectCardOnScreen + 1), data->spriteBuffer)->texture;
+    DrawFlip(&data->cardFlip, renderer, backTex, frontTex, card_pos);
+
+
+
    // if (data->roundIndex > 0)
    // {
    //    SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)(data->drawTheCorrectCardOnScreen + 1), data->spriteBuffer)->texture, NULL, &card_pos3);
@@ -1102,7 +1107,14 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
    //    // Jag måste kolla var någonstans den är i Arrayen
    // }
     SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)(data->higherOrLower), data->spriteBuffer)->texture, NULL, &card_pos2);
-    
+    if (data->scripAmount <= 0 || data->roundIndex == 51)
+    {
+       SDL_RenderTexture(renderer, GetSprite((SPRITE_ID::GameOverScreen), data->spriteBuffer)->texture, NULL, &card_pos5); 
+    }
+    if (data->luckyTokenAmount >= data->quotaOfTokensRequiredToWin)
+    {
+       SDL_RenderTexture(renderer, GetSprite((SPRITE_ID::VictoryScreen), data->spriteBuffer)->texture, NULL, &card_pos6); 
+    }
     
 
 
@@ -1120,14 +1132,7 @@ int cols = (s->sprite_count_x < 1) ? 1 : s->sprite_count_x; //I think this is fo
         SDL_RenderTexture(renderer, s->texture, &src, &b->rect);        //Where and how big button
     }
 
-    if (data->scripAmount <= 0)
-    {
-       SDL_RenderTexture(renderer, GetSprite((SPRITE_ID::GameOverScreen), data->spriteBuffer)->texture, NULL, &card_pos5); 
-    }
-    if (data->luckyTokenAmount >= data->quotaOfTokensRequiredToWin && data->levelIndex == 3)
-    {
-       SDL_RenderTexture(renderer, GetSprite((SPRITE_ID::VictoryScreen), data->spriteBuffer)->texture, NULL, &card_pos6); 
-    }
+
     
 
      // SDL_RenderTexture(renderer, GetSprite(SPRITE_ID::Ace_of_diamond, data->spriteBuffer)->texture, NULL, &card_pos); card_pos.x += card_pos.w;
