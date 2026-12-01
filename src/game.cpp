@@ -176,8 +176,8 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
          int currentlyShownCardRank = data->cards[data->roundIndex].rank;
          int pickedCardRank = data->cards[data->roundIndex + 1].rank; // will crash if deck does not contain any cards!
 
-         bool playerPressedUp = KeyPressed(&data->input, SDL_SCANCODE_UP);
-         bool playerPressedDown = KeyPressed(&data->input, SDL_SCANCODE_DOWN);
+        // bool playerPressedUp = KeyPressed(&data->input, SDL_SCANCODE_UP);
+        // bool playerPressedDown = KeyPressed(&data->input, SDL_SCANCODE_DOWN);
 
         // bool playerPressedUp = data->buttons[0].is_active;
         // bool playerPressedDown = MouseReleased(&data->input, SDL_MOUSEBUTTONDOWN);
@@ -201,6 +201,15 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
         {
             UpdateButton(&data->buttons[i], data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
         }
+
+//DELETE
+        if(mousePressedNow)
+            std::cout << "mus " << mx << "," << my
+                      << " | knapp0 x=" << data->buttons[0].rect.x << " y=" << data->buttons[0].rect.y
+                      << " w=" << data->buttons[0].rect.w << " h=" << data->buttons[0].rect.h
+                      << " aktiv=" << data->buttons[0].is_active
+                      << " state=" << (int)data->buttons[0].state
+                      << " antal=" << data->buttonCount << std::endl;
 
 
 
@@ -602,9 +611,7 @@ int cols = (s->sprite_count_x < 1) ? 1 : s->sprite_count_x; //I think this is fo
     //     SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)i, data->spriteBuffer)->texture, NULL, &card_pos);
     // }
 
-   std::cout.setstate(std::ios::failbit);
-   //DELETE
-
+  
    if (data->cards[data->roundIndex].rank == 1 && data->cards[data->roundIndex].suit == 1)
    {
        data->drawTheCorrectCardOnScreen = 17;
@@ -1127,6 +1134,10 @@ int cols = (s->sprite_count_x < 1) ? 1 : s->sprite_count_x; //I think this is fo
     }
     
 
+    RenderMainPanel(data->mainPanel, renderer, data, &data->font, &data->camera);
+    DEV::Draw(data, renderer);
+    SDL_RenderPresent(renderer);
+
 
     // Right Button pic at the right time
     for(int i = 0; i < data->buttonCount; i++){
@@ -1181,9 +1192,7 @@ int cols = (s->sprite_count_x < 1) ? 1 : s->sprite_count_x; //I think this is fo
     // SDL_FRect lowerButton_pos {400, 300, 400, 300};
 
     // SDL_RenderTexture(renderer, GetSprite(SPRITE_ID::LowerButton, data->spriteBuffer)->texture, NULL, &lowerButton_pos);
-    RenderMainPanel(data->mainPanel, renderer, data, &data->font, &data->camera);
-    DEV::Draw(data, renderer);
-    SDL_RenderPresent(renderer);
+
   }
 
   void OnQuit(SDL_Renderer* renderer){
