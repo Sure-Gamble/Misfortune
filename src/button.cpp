@@ -13,6 +13,8 @@ bool IsHoveredOver(Button* button, float x, float y){
   return CheckCollisionInsideBounds(button->rect, x, y);
 }
 
+
+
 void SetupButton(Button* button, ButtonType type, Sprite* spriteBuffer, SDL_FRect rect, Alignment mode, FontAtlas* font, const char* text){
   assert(type != ButtonType::NONE);
   button->type = type;
@@ -82,7 +84,10 @@ void SetupButton(Button* button, ButtonType type, Sprite* spriteBuffer, SDL_FRec
   case ButtonType::RESET:
     button->sprite = GetSprite(SPRITE_ID::scrip_reset, spriteBuffer);
     break;
-  case ButtonType::CONFIRM:
+  case ButtonType::CONVERT:
+    button->sprite = GetSprite(SPRITE_ID::convert, spriteBuffer);
+    break;
+  case ButtonType::CONFIRM_BET:
     button->sprite = GetSprite(SPRITE_ID::scrip_bet, spriteBuffer);
     break;
   case ButtonType::QUIT:
@@ -148,7 +153,9 @@ void PressButton(Button *button, GameData *data){
     break;   
   case ButtonType::RESET:
     break;
-  case ButtonType::CONFIRM:
+  case ButtonType::CONFIRM_BET:
+    break;
+  case ButtonType::CONVERT:
     break;
   case ButtonType::QUIT:
     data->running = false;

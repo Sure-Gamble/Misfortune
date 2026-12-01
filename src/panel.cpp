@@ -86,9 +86,7 @@ SDL_FRect ToScreenRect(NormalizedRect layout){
 
 void RenderPanel(Panel* panel, SDL_Renderer* renderer){
     if(!panel->is_active || panel->sprite == nullptr) return;
-    SDL_FRect rect = panel->rect;
-    SDL_SetRenderDrawColor(renderer, 190,190,190,255);
-    SDL_RenderFillRect(renderer, &rect);
+    SDL_RenderTexture(renderer, panel->sprite->texture, nullptr, &panel->rect);
 }
 
 void InitializeSidePanel(SidePanel* side_panel, GameData* data, FontAtlas* font){
@@ -107,17 +105,17 @@ void InitializeSidePanel(SidePanel* side_panel, GameData* data, FontAtlas* font)
     SetupButton (&side_panel-> pay_off_3, ButtonType::QUOTA_3, data->spriteBuffer, GetElementRect(parent, ElementLayout::PAY_OFF_3), Alignment::Left, font, "30");
     SetupButton (&side_panel-> pay_off_4, ButtonType::QUOTA_4, data->spriteBuffer, GetElementRect(parent, ElementLayout::PAY_OFF_4), Alignment::Left, font, "40");
     SetupButton (&side_panel-> pay_off_5, ButtonType::QUOTA_5, data->spriteBuffer, GetElementRect(parent, ElementLayout::PAY_OFF_5), Alignment::Left, font, "50");
-    SetupButton (&side_panel-> coin_slot_button, ButtonType::CONFIRM, data->spriteBuffer, GetElementRect(parent, ElementLayout::COIN_SLOT), Alignment::Left, font, "coin slot");
+    SetupButton (&side_panel-> coin_slot_button, ButtonType::CONFIRM_BET, data->spriteBuffer, GetElementRect(parent, ElementLayout::COIN_SLOT), Alignment::Left);
 
     side_panel-> conversion_ratio.box = GetElementRect(parent, ElementLayout::CONVERSION_RATIO);
     side_panel-> token_convert.box = GetElementRect(parent, ElementLayout::TOKEN_CONVERT);
     side_panel-> scrip_convert.box = GetElementRect(parent, ElementLayout::SCRIP_CONVERT);
 
-	SetupButton (&side_panel-> lucky_token_up, ButtonType::TOKEN_MORE, data->spriteBuffer, GetElementRect(parent, ElementLayout::TOKEN_UP), Alignment::Left, font, "LT up");
-	SetupButton (&side_panel-> lucky_token_down, ButtonType::TOKEN_LESS, data->spriteBuffer, GetElementRect(parent, ElementLayout::TOKEN_DOWN), Alignment::Left, font, "LT down");
-	SetupButton (&side_panel-> scrip_up, ButtonType::SCRIP_MORE, data->spriteBuffer, GetElementRect(parent, ElementLayout::SCRIP_UP), Alignment::Left, font, "scrip up");
-	SetupButton (&side_panel-> scrip_down, ButtonType::SCRIP_LESS, data->spriteBuffer, GetElementRect(parent, ElementLayout::SCRIP_DOWN), Alignment::Left, font, "scrip down");
-	SetupButton (&side_panel-> convert, ButtonType::CONFIRM, data->spriteBuffer, GetElementRect(parent, ElementLayout::CONVERT), Alignment::Left, font, "convert");
+	SetupButton (&side_panel-> lucky_token_up, ButtonType::TOKEN_MORE, data->spriteBuffer, GetElementRect(parent, ElementLayout::TOKEN_UP), Alignment::Left);
+	SetupButton (&side_panel-> lucky_token_down, ButtonType::TOKEN_LESS, data->spriteBuffer, GetElementRect(parent, ElementLayout::TOKEN_DOWN), Alignment::Left);
+	SetupButton (&side_panel-> scrip_up, ButtonType::SCRIP_MORE, data->spriteBuffer, GetElementRect(parent, ElementLayout::SCRIP_UP), Alignment::Left);
+	SetupButton (&side_panel-> scrip_down, ButtonType::SCRIP_LESS, data->spriteBuffer, GetElementRect(parent, ElementLayout::SCRIP_DOWN), Alignment::Left);
+	SetupButton (&side_panel-> convert, ButtonType::CONVERT, data->spriteBuffer, GetElementRect(parent, ElementLayout::CONVERT), Alignment::Left);
 }
 
 void RenderSidePanel(SidePanel* side_panel, SDL_Renderer* renderer, FontAtlas* font, Camera* camera){
@@ -159,8 +157,8 @@ void InitializeGamePanel(GamePanel* game_panel, GameData* data, FontAtlas* font)
     game_panel->covererd_card_icon_rect = GetElementRect(parent, ElementLayout::COVERED_CARD);
     game_panel->open_card_icon_rect = GetElementRect(parent, ElementLayout::OPEN_CARD);
 
-	SetupButton (&game_panel-> higher_button, ButtonType::HIGHER, data->spriteBuffer, GetElementRect(parent, ElementLayout::HIGHER), Alignment::Left, font, "higher");
-	SetupButton (&game_panel-> lower_button, ButtonType::LOWER, data->spriteBuffer, GetElementRect(parent, ElementLayout::LOWER), Alignment::Left, font, "lower");
+	SetupButton (&game_panel-> higher_button, ButtonType::HIGHER, data->spriteBuffer, GetElementRect(parent, ElementLayout::HIGHER), Alignment::Left);
+	SetupButton (&game_panel-> lower_button, ButtonType::LOWER, data->spriteBuffer, GetElementRect(parent, ElementLayout::LOWER), Alignment::Left);
 }
 
 void RenderGamePanel(GamePanel* game_panel, SDL_Renderer* renderer, FontAtlas* font, Camera* camera){
@@ -176,7 +174,7 @@ void RenderGamePanel(GamePanel* game_panel, SDL_Renderer* renderer, FontAtlas* f
 void InitializeBetPanel(BetPanel* bet_panel, GameData* data, FontAtlas* font){
     bet_panel->token_texture = GetSprite(SPRITE_ID::Apple, data->spriteBuffer);
     bet_panel->scrip_texture = GetSprite(SPRITE_ID::Apple, data->spriteBuffer);
-    bet_panel->prompt_bet_texture = GetSprite(SPRITE_ID::Fallback, data->spriteBuffer);
+    bet_panel->prompt_bet_texture = GetSprite(SPRITE_ID::place_bet_text, data->spriteBuffer);
 
     SDL_FRect parent = bet_panel->rect;
 
@@ -189,12 +187,12 @@ void InitializeBetPanel(BetPanel* bet_panel, GameData* data, FontAtlas* font){
     ValueBox_INIT(&bet_panel->token_value);
     ValueBox_INIT(&bet_panel->scrip_value);
 
-    SetupButton (&bet_panel-> bet_scrip_button, ButtonType::CONFIRM, data->spriteBuffer, GetElementRect(parent, ElementLayout::BET_BUTTON), Alignment::Left, font, "bet");
-	SetupButton (&bet_panel-> reset_bet_button, ButtonType::RESET, data->spriteBuffer, GetElementRect(parent, ElementLayout::RESET_BUTTON),  Alignment::Left, font, "reset");
-	SetupButton (&bet_panel-> value_1_button, ButtonType::BET_25, data->spriteBuffer, GetElementRect(parent, ElementLayout::VALUE_1), Alignment::Left, font, "Value 1");
-	SetupButton (&bet_panel-> value_2_button, ButtonType::BET_50, data->spriteBuffer, GetElementRect(parent, ElementLayout::VALUE_2), Alignment::Left, font, "value 2");
-	SetupButton (&bet_panel-> value_3_button, ButtonType::BET_75, data->spriteBuffer, GetElementRect(parent, ElementLayout::VALUE_3), Alignment::Left, font, "value 3");
-	SetupButton (&bet_panel-> value_4_button, ButtonType::BET_100, data->spriteBuffer, GetElementRect(parent, ElementLayout::VALUE_4), Alignment::Left, font, "value 3");
+    SetupButton (&bet_panel-> bet_scrip_button, ButtonType::CONFIRM_BET, data->spriteBuffer, GetElementRect(parent, ElementLayout::BET_BUTTON), Alignment::Left);
+	SetupButton (&bet_panel-> reset_bet_button, ButtonType::RESET, data->spriteBuffer, GetElementRect(parent, ElementLayout::RESET_BUTTON),  Alignment::Left);
+	SetupButton (&bet_panel-> value_1_button, ButtonType::BET_25, data->spriteBuffer, GetElementRect(parent, ElementLayout::VALUE_1), Alignment::Left);
+	SetupButton (&bet_panel-> value_2_button, ButtonType::BET_50, data->spriteBuffer, GetElementRect(parent, ElementLayout::VALUE_2), Alignment::Left);
+	SetupButton (&bet_panel-> value_3_button, ButtonType::BET_75, data->spriteBuffer, GetElementRect(parent, ElementLayout::VALUE_3), Alignment::Left);
+	SetupButton (&bet_panel-> value_4_button, ButtonType::BET_100, data->spriteBuffer, GetElementRect(parent, ElementLayout::VALUE_4), Alignment::Left);
 
     bet_panel-> bet_int_1.box = GetElementRect(parent, ElementLayout::BET_INT_1);
     bet_panel-> bet_int_2.box = GetElementRect(parent, ElementLayout::BET_INT_2);
@@ -237,24 +235,24 @@ void InitializeLayout (MainPanel* main_panel, GameData* data){
 
     main_panel->type = PANEL_TYPE::MAIN_PANEL;
     main_panel->is_active = true;
-    main_panel->sprite = GetSprite(SPRITE_ID::Fallback, data->spriteBuffer);
+    main_panel->sprite = GetSprite(SPRITE_ID::layoutTest, data->spriteBuffer);
     main_panel->rect = ToScreenRect(PanelLayouts::MAIN_PANEL);
     // SIDE PANEL BASE
     main_panel->sidePanel.type = PANEL_TYPE::SIDE_PANEL;
     main_panel->sidePanel.is_active = true;
-    main_panel->sidePanel.sprite = GetSprite(SPRITE_ID::Ground, data->spriteBuffer);
+    //main_panel->sidePanel.sprite = GetSprite(SPRITE_ID::Ground, data->spriteBuffer);
     main_panel->sidePanel.rect = ToScreenRect(PanelLayouts::SIDE_PANEL);
     //
     // GAME PANEL BASE
     main_panel->gamePanel.type = PANEL_TYPE::GAME_PANEL;
     main_panel->gamePanel.is_active = true;
-    main_panel->gamePanel.sprite = GetSprite(SPRITE_ID::Ground, data->spriteBuffer);
+    //main_panel->gamePanel.sprite = GetSprite(SPRITE_ID::Ground, data->spriteBuffer);
     main_panel->gamePanel.rect = ToScreenRect(PanelLayouts::GAME_PANEL);
     //
     // BET PANEL BASE
     main_panel->betPanel.type = PANEL_TYPE::BET_PANEL;
     main_panel->betPanel.is_active = true;
-    main_panel->betPanel.sprite = GetSprite(SPRITE_ID::Ground, data->spriteBuffer);
+    //main_panel->betPanel.sprite = GetSprite(SPRITE_ID::Ground, data->spriteBuffer);
     main_panel->betPanel.rect = ToScreenRect(PanelLayouts::BET_PANEL);
     //
 
@@ -265,6 +263,7 @@ void InitializeLayout (MainPanel* main_panel, GameData* data){
 
 void RenderMainPanel(MainPanel* main_panel, SDL_Renderer* renderer, GameData* data, FontAtlas* font, Camera* camera){
     if (!main_panel->is_active) return;
+    RenderPanel(main_panel, renderer);
     RenderPanel(&main_panel->sidePanel, renderer);
     RenderPanel(&main_panel->gamePanel, renderer);
     RenderPanel(&main_panel->betPanel, renderer);
