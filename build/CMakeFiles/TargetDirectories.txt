@@ -1,9 +1,0 @@
-C:/Users/area5/Documents/PROJECTS/Misfortune/build/CMakeFiles/flappybird_common.dir
-C:/Users/area5/Documents/PROJECTS/Misfortune/build/CMakeFiles/flappybird.dir
-C:/Users/area5/Documents/PROJECTS/Misfortune/build/CMakeFiles/flappybird_game.dir
-C:/Users/area5/Documents/PROJECTS/Misfortune/build/CMakeFiles/edit_cache.dir
-C:/Users/area5/Documents/PROJECTS/Misfortune/build/CMakeFiles/rebuild_cache.dir
-C:/Users/area5/Documents/PROJECTS/Misfortune/build/CMakeFiles/list_install_components.dir
-C:/Users/area5/Documents/PROJECTS/Misfortune/build/CMakeFiles/install.dir
-C:/Users/area5/Documents/PROJECTS/Misfortune/build/CMakeFiles/install/local.dir
-C:/Users/area5/Documents/PROJECTS/Misfortune/build/CMakeFiles/install/strip.dir

@@ -97,6 +97,17 @@ enum class SPRITE_ID{
   GameOverScreen,
   VictoryScreen,
 
+  arrow_up,
+  arrow_down,
+  convert,
+  scrip_bet,
+  scrip_reset,
+  bet_25,
+  bet_50,
+  bet_75,
+  bet_100,
+  place_bet_text,
+
   buttonTest01,
   button_higher_OFFHOVERON,
   button_lower_OFFHOVERON
