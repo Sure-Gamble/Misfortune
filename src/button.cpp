@@ -4,6 +4,7 @@
 #include "gameState.h"
 #include "rendering.h"
 #include "spriteLibrary.h"
+#include <iostream>
 
 bool IsHoveredOver(Button* button, float x, float y){
   if(button == nullptr) return false;
@@ -115,6 +116,7 @@ void PressButton(Button *button, GameData *data){
     return;
   }
   assert(button->is_active);
+
   switch(button->type){
   case ButtonType::NONE:
     assert(false);
@@ -122,8 +124,10 @@ void PressButton(Button *button, GameData *data){
   case ButtonType::START_GAME:
     break;
   case ButtonType::HIGHER:
+    data->pendingGuess = 1;   // spelaren gissar högre
     break;
   case ButtonType::LOWER:
+    data->pendingGuess = 2;   // spelaren gissar högre
     break;
   case ButtonType::TOKEN_MORE:
     break;
@@ -189,6 +193,7 @@ void UpdateButton(Button* b, GameData* data, float mx, float my, bool mouseDown,
   }
 
   if(mousePressedNow) b->armed = true;
+  if(mousePressedNow) std::cout << "1: nedtryckt over knapp, typ " << (int)b->type << "\n"; //TEST
   b->state = (mouseDown && b->armed)  ? ButtonState::PRESSED : ButtonState::HOVER; //Pressed only if pressed on button, else hoover
 
 //pressed only if mouse released over button
