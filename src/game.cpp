@@ -626,7 +626,8 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
     //     SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)i, data->spriteBuffer)->texture, NULL, &card_pos);
     // }
 
-   
+   std::cout.setstate(std::ios::failbit);
+   //DELETE
 
    if (data->cards[data->roundIndex].rank == 1 && data->cards[data->roundIndex].suit == 1)
    {
