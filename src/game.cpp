@@ -5,7 +5,6 @@
 #include "SDL3/SDL_oldnames.h"
 #include "SDL3/SDL_rect.h"
 #include "SDL3/SDL_render.h"
-#include "SDL3/SDL_scancode.h"
 #include "SDL3/SDL_video.h"
 #include "audioSystem.h"
 #include "button.h"
@@ -18,6 +17,7 @@
 #include "input.h"
 #include "spriteLibrary.h"
 #include "card.h"
+#include "panel.h"
 #include <emmintrin.h>
 #include <iostream>
 #include <random>
@@ -29,12 +29,14 @@ using namespace Memory;
 extern "C" {
 
   void SetUpBoilerplate(GameData* data, SDL_Window* window, SDL_Renderer* renderer){
+    data->mainPanel = new MainPanel();
     DEV::Initialize(window, renderer);
     InitializeAudioSystem(&data->audio, data->arena_main);
     AssetManagement::LoadAllSFX(&data->audio);
     AssetManagement::LoadAllSprites(data->spriteBuffer, renderer);
-    data->imGui_context = ImGui::GetCurrentContext();
     AssetManagement::LoadFont(renderer, "assets/fonts/ByteBounce.ttf", &data->font, 48);
+    InitializeLayout(data->mainPanel, data);
+    data->imGui_context = ImGui::GetCurrentContext();
 
     SDL_Texture* blackfade = GetSprite(SPRITE_ID::black_1x1, data->spriteBuffer)->texture;
     SDL_SetTextureBlendMode(blackfade, SDL_BLENDMODE_BLEND);
@@ -47,8 +49,8 @@ extern "C" {
 
 
     // Initialize Buttons
-    SetupButton(&data->buttons[0], ButtonType::HIGHER, data->spriteBuffer, SDL_FRect{950, 600, 300, 120}, Alignment::Centered, nullptr, "");
-    SetupButton(&data->buttons[1], ButtonType::LOWER, data->spriteBuffer, SDL_FRect{1300, 600, 300, 120}, Alignment::Centered, nullptr, "");
+    SetupButton(&data->buttons[0], ButtonType::HIGHER, data->spriteBuffer, SDL_FRect{300, 600, 150, 60}, Alignment::Centered, nullptr, "");
+    SetupButton(&data->buttons[1], ButtonType::LOWER, data->spriteBuffer, SDL_FRect{500, 600, 150, 60}, Alignment::Centered, nullptr, "");
     data->buttonCount = 2;
     data->prevMouseDown = false;    //start value
     data->higherOrLower = 0;        //start value
@@ -169,59 +171,18 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
 
     if (data->roundIndex < 51)
     {
-        if (data->scripAmount > 0 || data->luckyTokenAmount < data->quotaOfTokensRequiredToWin)
+        if (data->scripAmount > 0 || data->luckyTokenAmount > data->quotaOfTokensRequiredToWin)
         {
          int currentlyShownCardRank = data->cards[data->roundIndex].rank;
          int pickedCardRank = data->cards[data->roundIndex + 1].rank; // will crash if deck does not contain any cards!
 
+         bool playerPressedUp = KeyPressed(&data->input, SDL_SCANCODE_UP);
+         bool playerPressedDown = KeyPressed(&data->input, SDL_SCANCODE_DOWN);
+
+        // bool playerPressedUp = data->buttons[0].is_active;
+        // bool playerPressedDown = MouseReleased(&data->input, SDL_MOUSEBUTTONDOWN);
 
 
-         bool convertLuckyTokensToScrip = KeyPressed(&data->input, SDL_SCANCODE_S);
-
-         if (convertLuckyTokensToScrip == true && data->luckyTokenAmount >= 1)
-         {
-             data->luckyTokenAmount -= 1;
-             data->scripAmount += 25;
-         }
-
-         bool convertScripToLuckyTokens = KeyPressed(&data->input, SDL_SCANCODE_L);
-
-         if (convertScripToLuckyTokens == true && data->scripAmount >= 25)
-         {
-             data->luckyTokenAmount += 1;
-             data->scripAmount -= 25;
-         }
-
-
-
-         bool playerIncreasedBet = KeyPressed(&data->input, SDL_SCANCODE_RIGHT);
-         bool playerDecreasedBet = KeyPressed(&data->input, SDL_SCANCODE_LEFT);
-
-         if (playerIncreasedBet == true || playerDecreasedBet == true)
-         {
-            if (playerIncreasedBet == true && playerDecreasedBet == false)
-            {
-             data->scripAmountBetted += 25;
-            }
-            else if (playerIncreasedBet == false && playerDecreasedBet == true) 
-            {
-             data->scripAmountBetted -= 25;
-            }
-         }
-
-         if (data->scripAmountBetted > 100)
-         {
-            data->scripAmountBetted = 100;
-         }
-
-         if (data->scripAmountBetted < 0)
-         {
-            data->scripAmountBetted = 0;
-         }
-
-       
-
-        
 
 
          // mouse position
@@ -299,6 +260,7 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
 
                 data->scripAmount -= data->scripAmountBetted;
                 data->scripAmount -= (data->scripAmountBetted * data->equalCardBonus);
+
                 data->equalCardBonus = 1;
 
                 data->higherOrLower = 72;
@@ -328,6 +290,7 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
 
                 data->scripAmount -= data->scripAmountBetted;
                 data->scripAmount -= (data->scripAmountBetted * data->equalCardBonus);
+
                 data->equalCardBonus = 1;
 
                 data->higherOrLower = 72;
@@ -561,6 +524,19 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
 
 
 
+// Right Button pic at the right time
+    for(int i = 0; i < data->buttonCount; i++){
+        Button* b = &data->buttons[i];
+        Sprite* s = b->sprite;
+
+int cols = (s->sprite_count_x < 1) ? 1 : s->sprite_count_x; //I think this is for how many sprites
+
+        float frameW = s->width / (float)cols;      //width of one column/button
+        int frame = (cols > 1) ? (int)b->state : 0; //Wich "frame" are currently showing.
+
+ SDL_FRect src { frameW * (int)b->state, 0, frameW, (float)s->height };
+        SDL_RenderTexture(renderer, s->texture, &src, &b->rect);        //Where and how big button
+    }
 
 
 
@@ -1167,6 +1143,16 @@ int cols = (s->sprite_count_x < 1) ? 1 : s->sprite_count_x; //I think this is fo
     }
 
 
+    if (data->scripAmount == 0 || data->roundIndex == 51)
+    {
+       SDL_RenderTexture(renderer, GetSprite((SPRITE_ID::GameOverScreen), data->spriteBuffer)->texture, NULL, &card_pos5); 
+    }
+    if (data->luckyTokenAmount == data->quotaOfTokensRequiredToWin)
+    {
+       SDL_RenderTexture(renderer, GetSprite((SPRITE_ID::VictoryScreen), data->spriteBuffer)->texture, NULL, &card_pos6); 
+    }
+    
+
     
 
      // SDL_RenderTexture(renderer, GetSprite(SPRITE_ID::Ace_of_diamond, data->spriteBuffer)->texture, NULL, &card_pos); card_pos.x += card_pos.w;
@@ -1195,7 +1181,7 @@ int cols = (s->sprite_count_x < 1) ? 1 : s->sprite_count_x; //I think this is fo
     // SDL_FRect lowerButton_pos {400, 300, 400, 300};
 
     // SDL_RenderTexture(renderer, GetSprite(SPRITE_ID::LowerButton, data->spriteBuffer)->texture, NULL, &lowerButton_pos);
-
+    RenderMainPanel(data->mainPanel, renderer, data, &data->font, &data->camera);
     DEV::Draw(data, renderer);
     SDL_RenderPresent(renderer);
   }

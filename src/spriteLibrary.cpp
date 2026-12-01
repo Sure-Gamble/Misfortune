@@ -8,7 +8,7 @@ const char* FALLBACK_PATH = "assets/sprites/fallback.png";
 
 static const SpriteDataEntry all_sprite_data[] = {
   {SPRITE_ID::Fallback, FALLBACK_PATH,8,8},
-  {SPRITE_ID::black_1x1, "assets/sprites/1x1_black.png",0,0},
+  {SPRITE_ID::black_1x1, "assets/sprites/black_1x1.png",0,0},
   {SPRITE_ID::Button_Basic, "assets/sprites/basic_button.png",0,0,3,3},
   {SPRITE_ID::Snake, "assets/sprites/snake.png"},
   {SPRITE_ID::Apple, "assets/sprites/apple.png"},
@@ -104,6 +104,18 @@ static const SpriteDataEntry all_sprite_data[] = {
 
   {SPRITE_ID::button_higher_OFFHOVERON, "assets/sprites/button_higher_OFFHOVERON.png", 0, 0, 3, 1},
   {SPRITE_ID::button_lower_OFFHOVERON, "assets/sprites/button_lower_OFFHOVERON.png", 0, 0, 3, 1},
+  {SPRITE_ID::arrow_up, "assets/sprites/buttons/buttons_arrow_up.png", 0, 0, 3, 1},
+  {SPRITE_ID::arrow_down, "assets/sprites/buttons/buttons_arrow_down.png", 0, 0, 3, 1},
+  {SPRITE_ID::convert, "assets/sprites/buttons/UI_button_converter_offhoveron.png", 0, 0, 3, 1},
+
+  {SPRITE_ID::scrip_bet, "assets/sprites/buttons/Button_bet_scrip.png", 0, 0, 3, 1},
+  {SPRITE_ID::scrip_reset, "assets/sprites/buttons/Button_bet_scrip_reset.png", 0, 0, 3, 1},
+  {SPRITE_ID::bet_25, "assets/sprites/buttons/Button_scrip_numbers_25.png", 0, 0, 3, 1},
+  {SPRITE_ID::bet_50, "assets/sprites/buttons/Button_scrip_numbers_50.png", 0, 0, 3, 1},
+  {SPRITE_ID::bet_75, "assets/sprites/buttons/Button_scrip_numbers_75.png", 0, 0, 3, 1},
+  {SPRITE_ID::bet_100, "assets/sprites/buttons/Button_scrip_numbers_100.png", 0, 0, 3, 1},
+  {SPRITE_ID::place_bet_text, "assets/sprites/text_animated/Text_Place_your_bet.png", 0, 0, 2, 1},
+
 
   {SPRITE_ID::layoutTest, "assets/sprites/Background.png"},
   {SPRITE_ID::buttonTest01, "assets/sprites/buttonTest01.png", 0, 0, 3, 1},  //x, y, squares-x, squares-y
@@ -114,7 +126,10 @@ static const SpriteDataEntry all_sprite_data[] = {
 Sprite* GetSprite(SPRITE_ID sprite_id, Sprite* spriteBuffer){
   Sprite* sprite = &spriteBuffer[(int)sprite_id];
   if(sprite == nullptr || sprite->texture == nullptr){
-    assert(sprite_id != SPRITE_ID::Fallback);
+    //assert(sprite_id != SPRITE_ID::Fallback);
+    if(sprite_id == SPRITE_ID::Fallback){
+      return nullptr; // fallback itself failed
+    }
     return GetSprite(SPRITE_ID::Fallback, spriteBuffer);
   }
   return &spriteBuffer[(int)sprite_id];
@@ -128,12 +143,26 @@ namespace AssetManagement{
   }
 
   void LoadSprite(Sprite* spriteBuffer, SpriteDataEntry entry, SDL_Renderer* renderer){
-    SDL_Surface* surface = IMG_Load(entry.path); 
+    SDL_Surface* surface = IMG_Load(entry.path);
+
+    if (surface == nullptr) {
+      SDL_Log("Failed to load %s: %s",
+              entry.path, SDL_GetError());
+      surface = IMG_Load(FALLBACK_PATH);
+    }
+
     if(surface == nullptr){
       surface = IMG_Load(FALLBACK_PATH);
     }
     assert(surface != nullptr);
     SDL_Texture* texture = SDL_CreateTextureFromSurface(renderer, surface);
+
+    if (texture == nullptr) {
+      SDL_Log("Failed to create texture for %s: %s", entry.path, SDL_GetError());
+      SDL_DestroySurface(surface);
+      return;
+    }
+
     Sprite* sprite = &spriteBuffer[(int)entry.id];
     sprite->texture = texture;
     sprite->height = texture->h;

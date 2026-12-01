@@ -20,14 +20,12 @@ enum class ButtonType {
   QUOTA_3,
   QUOTA_4,
   QUOTA_5,
-  BET_5,
-  BET_10,
   BET_25,
   BET_50,
+  BET_75,
   BET_100,
-  CONFIRM,
-  CONVERT_SCRIP,
-  CONVERT_LUCKY,
+  CONFIRM_BET,
+  CONVERT,
   RESET,
   QUIT
 };
