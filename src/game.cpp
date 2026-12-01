@@ -49,8 +49,8 @@ extern "C" {
 
 
     // Initialize Buttons
-    SetupButton(&data->buttons[0], ButtonType::HIGHER, data->spriteBuffer, SDL_FRect{300, 600, 150, 60}, Alignment::Centered, nullptr, "");
-    SetupButton(&data->buttons[1], ButtonType::LOWER, data->spriteBuffer, SDL_FRect{500, 600, 150, 60}, Alignment::Centered, nullptr, "");
+    SetupButton(&data->buttons[0], ButtonType::HIGHER, data->spriteBuffer, SDL_FRect{1750, 540, 300, 120}, Alignment::Centered, nullptr, "");
+    SetupButton(&data->buttons[1], ButtonType::LOWER, data->spriteBuffer, SDL_FRect{1750, 660, 300, 120}, Alignment::Centered, nullptr, "");
     data->buttonCount = 2;
     data->prevMouseDown = false;    //start value
     data->higherOrLower = 0;        //start value
@@ -159,7 +159,14 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
     // Shuffling our array
     shuffle(data->cards, data->cards + n,
             default_random_engine(seed));
+
+
+    //TEST
+   std::cout << "flip duration: " << data->cardFlip.duration << std::endl;
   }
+
+
+
 
   void Update(GameData* data, float dt){
     EditorData* editorData = &data->editor_data;
@@ -202,14 +209,6 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
             UpdateButton(&data->buttons[i], data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
         }
 
-//DELETE
-        if(mousePressedNow)
-            std::cout << "mus " << mx << "," << my
-                      << " | knapp0 x=" << data->buttons[0].rect.x << " y=" << data->buttons[0].rect.y
-                      << " w=" << data->buttons[0].rect.w << " h=" << data->buttons[0].rect.h
-                      << " aktiv=" << data->buttons[0].is_active
-                      << " state=" << (int)data->buttons[0].state
-                      << " antal=" << data->buttonCount << std::endl;
 
 
 
@@ -221,7 +220,8 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
         // bool playerPressedUp = data->buttons[0].is_active;
         // bool playerPressedDown = KeyPressed(&data->input, SDL_SCANCODE_DOWN);
 
-        
+ //TEST
+      if(data->pendingGuess != 0) std::cout << "pendingGuess=" << data->pendingGuess << std::endl;  
     
 
         
@@ -311,6 +311,9 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
                     data->higherOrLower = 73;
                 }
                 data->roundIndex++;
+
+//TEST
+    std::cout << "roundIndex=" << data->roundIndex << " rank=" << data->cards[data->roundIndex].rank << std::endl;
 
                 //FLIPP
                 PlayRevealFlip(&data->cardFlip);    //Nytt kort baksida till framsida
@@ -610,6 +613,9 @@ int cols = (s->sprite_count_x < 1) ? 1 : s->sprite_count_x; //I think this is fo
     //     card_pos.y = (i / 12) * card_pos.h;
     //     SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)i, data->spriteBuffer)->texture, NULL, &card_pos);
     // }
+
+//TEST
+    std::cout.setstate(std::ios::failbit);   // tystar utskrifter
 
   
    if (data->cards[data->roundIndex].rank == 1 && data->cards[data->roundIndex].suit == 1)
@@ -1096,10 +1102,13 @@ int cols = (s->sprite_count_x < 1) ? 1 : s->sprite_count_x; //I think this is fo
 
    data->drawThePreviousCardOnScreen = data->drawTheCorrectCardOnScreen;
 
-
+//TEST
+   std::cout.clear();
 
    
     SDL_RenderTexture(renderer, GetSprite((SPRITE_ID::layoutTest), data->spriteBuffer)->texture, NULL, &card_pos4);
+
+RenderMainPanel(data->mainPanel, renderer, data, &data->font, &data->camera);
 
     //FLIPP SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)(data->drawTheCorrectCardOnScreen + 1), data->spriteBuffer)->texture, NULL, &card_pos);
     SDL_Texture* backTex  = GetSprite(SPRITE_ID::Back, data->spriteBuffer)->texture;
@@ -1134,7 +1143,21 @@ int cols = (s->sprite_count_x < 1) ? 1 : s->sprite_count_x; //I think this is fo
     }
     
 
-    RenderMainPanel(data->mainPanel, renderer, data, &data->font, &data->camera);
+    
+    for(int i = 0; i<data->buttonCount; i++){
+        Button* b = &data-> buttons[i];
+        if(!b->is_active) continue;;
+
+        Sprite* s = b->sprite;
+        int cols = (s->sprite_count_x < 1) ? 1 : s->sprite_count_x;   // antal rutor i bredd, minst 1
+        float frameW = s->width / (float)cols;                         // bredd på en ruta
+        int frame = (cols > 1) ? (int)b->state : 0;                    // 0 idle, 1 over, 2 pressed
+
+        SDL_FRect src { frameW * frame, 0, frameW, (float)s->height }; // frame, inte (int)b->state
+        SDL_RenderTexture(renderer, s->texture, &src, &b->rect);
+    }
+
+
     DEV::Draw(data, renderer);
     SDL_RenderPresent(renderer);
 
