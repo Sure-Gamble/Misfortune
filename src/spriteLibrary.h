@@ -101,7 +101,8 @@ enum class SPRITE_ID{
   buttonTest01,
   button_higher_OFFHOVERON,
   button_lower_OFFHOVERON,
-  Stars
+  Stars,
+  Jackpot
 };
 
 const int NOT_SET = -1;

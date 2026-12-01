@@ -107,7 +107,8 @@ static const SpriteDataEntry all_sprite_data[] = {
 
   {SPRITE_ID::layoutTest, "assets/sprites/Background.png"},
   {SPRITE_ID::buttonTest01, "assets/sprites/buttonTest01.png", 0, 0, 3, 1},  //x, y, squares-x, squares-y
-  {SPRITE_ID::Stars, "assets/sprites/starsTest.png", 0, 0, 3, 1}
+  {SPRITE_ID::Stars, "assets/sprites/starsTest.png", 0, 0, 3, 1},
+  {SPRITE_ID::Jackpot, "assets/sprites/Jackpot.png"}
   };
 
 Sprite* GetSprite(SPRITE_ID sprite_id, Sprite* spriteBuffer){

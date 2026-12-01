@@ -3,12 +3,14 @@
 #include "SDL3/SDL_events.h"
 #include "SDL3/SDL_mouse.h"
 #include "SDL3/SDL_oldnames.h"
+#include "SDL3/SDL_rect.h"
 #include "SDL3/SDL_render.h"
 #include "SDL3/SDL_scancode.h"
 #include "SDL3/SDL_video.h"
 #include "audioSystem.h"
 #include "button.h"
 #include "dev_gui.h"
+#include "effects.h"
 #include "fontLibrary.h"
 #include "gameState.h"
 #include "imgui/imgui.h"
@@ -20,6 +22,7 @@
 #include <iostream>
 #include <random>
 #include <chrono>
+#include <cmath>
 using namespace std;
 using namespace Memory;
 
@@ -50,6 +53,8 @@ extern "C" {
     data->prevMouseDown = false;    //start value
     data->higherOrLower = 0;        //start value
     data->pendingGuess = 0;
+    data->jackpotTimer = 0;     //EFFECTS
+    for(int i = 0; i < GameData::MAX_PARTICLES; i++) data->particles[i].active = false;    //EFFECTS
 
 
   data->equalCardBonus = 1;
@@ -157,8 +162,9 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
   void Update(GameData* data, float dt){
     EditorData* editorData = &data->editor_data;
 
-    
-
+    //EFFECTS
+    UpdateParticles(data, dt);
+    if(data->jackpotTimer > 0) data->jackpotTimer -= dt;
 
 
     if (data->roundIndex < 51)
@@ -274,6 +280,15 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
 
                 data->luckyTokenAmount++;
                 data->scripAmount += (data->scripAmountBetted * data->equalCardBonus);
+
+                //EFFECTS
+                SpawnBurst(data, 1275, 275, 40);   // explosion från kortets mitt (card_pos = {1125, 75, 300, 400})
+                if(data->equalCardBonus == 2){      // två lika kort i rad, sedan rätt gissning
+                    data->jackpotTimer = 2.0f;      // JACKPOTT blinkar i 2 sekunder
+                    SpawnBurst(data, 960, 500, 80); // extra stor explosion
+                    }
+
+
                 data->equalCardBonus = 1;
 
                 data->higherOrLower = 70;
@@ -294,6 +309,15 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
 
                 data->luckyTokenAmount++;
                 data->scripAmount += (data->scripAmountBetted * data->equalCardBonus);
+
+                //EFFECTS
+                 SpawnBurst(data, 1275, 275, 40);   // explosion från kortets mitt (card_pos = {1125, 75, 300, 400})
+                if(data->equalCardBonus == 2){      // två lika kort i rad, sedan rätt gissning
+                    data->jackpotTimer = 2.0f;      // JACKPOTT blinkar i 2 sekunder
+                    SpawnBurst(data, 960, 500, 80); // extra stor explosion
+                }
+
+
                 data->equalCardBonus = 1;
 
                 data->higherOrLower = 71;
@@ -1107,6 +1131,15 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
    //    // Jag måste kolla var någonstans den är i Arrayen
    // }
     SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)(data->higherOrLower), data->spriteBuffer)->texture, NULL, &card_pos2);
+
+    //EFFECTS
+    DrawParticles(data, renderer);
+        if(data->jackpotTimer > 0 && fmodf(data->jackpotTimer, 0.3f) > 0.15f){
+            SDL_FRect jackpotPos {560, 400, 800, 200};
+            SDL_RenderTexture(renderer, GetSprite(SPRITE_ID::Jackpot, data->spriteBuffer)->texture, NULL, &jackpotPos);
+        }
+
+
     if (data->scripAmount <= 0 || data->roundIndex == 51)
     {
        SDL_RenderTexture(renderer, GetSprite((SPRITE_ID::GameOverScreen), data->spriteBuffer)->texture, NULL, &card_pos5); 
