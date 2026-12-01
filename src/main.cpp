@@ -68,9 +68,20 @@ bool LoadDLL(DLL_INFO* info, int depth = 0){
         printf("failed to write temp DLL");
         return false;
     }
+
+    char current_directory[MAX_PATH];
+    GetCurrentDirectoryA(MAX_PATH, current_directory);
+
+    printf("Working directory: %s\n", current_directory);
+    printf("Looking for DLL: %s\n", NAME_OF_DLL);
+
     bool success = CopyFile(NAME_OF_DLL, NAME_OF_TEMP_DLL, false);
 
     if(!success){
+
+        DWORD error = GetLastError();
+        printf("CopyFile failed. Windows error: %lu\n", error);
+
         Sleep(50);
         return LoadDLL(info, depth + 1);   
     }

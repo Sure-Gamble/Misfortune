@@ -9,10 +9,20 @@
 #include "card.h"
 #include "button.h"
 
+struct MainPanel;
+
 struct EditorData{
   float* fps_buffer;
   int fps_buffer_count;
   int fps_buffer_index;
+};
+
+struct ScreenInfo{
+  int monitor_width = 0;
+  int monitor_height = 0;
+  SDL_FRect viewport{};
+  float scale = 1.0f;
+
 };
 
 struct GameData {
@@ -28,6 +38,8 @@ struct GameData {
   Memory::Arena* arena_input;
   Memory::Arena* arena_scratch;
   Camera camera;
+  ScreenInfo screen;
+  MainPanel* mainPanel;
   ImGuiContext* imGui_context;
   const float* dt;  
   float* dt_scaler;

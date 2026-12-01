@@ -52,6 +52,18 @@ void RenderSprite_World(SpriteRenderInfo spriteRenderInfo, SDL_Renderer* rendere
   SDL_RenderTextureRotated(renderer, sprite->texture, &tilesetRect, &rect, 0, 0, flip);
 }
 
+int GetButtonFrame(Button* button) {
+    switch (button->state) {
+    case ButtonState::NEUTRAL:
+        return 0;
+    case ButtonState::HOVER:
+        return 1;
+    case ButtonState::PRESSED:
+        return 2;
+    default:
+        return 0;
+    }
+}
 
 void RenderButton(Button* button, bool is_selected, SDL_Renderer* renderer){
   SDL_Texture* texture =button->sprite->texture;
@@ -60,7 +72,13 @@ void RenderButton(Button* button, bool is_selected, SDL_Renderer* renderer){
   uint8_t colorOverlay = is_selected ? 255: 230;
   SDL_SetTextureBlendMode(texture, SDL_BLENDMODE_BLEND);
   SDL_SetTextureColorMod(texture, colorOverlay, colorOverlay, colorOverlay);
-  SDL_RenderTexture(renderer, button->sprite->texture, NULL, &rect);
+
+  int frame = GetButtonFrame(button);
+  float frame_width = static_cast<float>(button->sprite->width)/button->sprite->sprite_count_x;
+  SDL_FRect src = {frame*frame_width, 0.0f, frame_width, static_cast<float>(button->sprite->height)};
+
+  SDL_RenderTexture(renderer, texture, &src, &rect);
+  //SDL_RenderTexture(renderer, button->sprite->texture, NULL, &rect);
   if(!IsStringEmpty(button->text)){
     float glyph_height = button->font->glyphs['H'].atlasPosition.h / 2.0;
     RenderText(button->font, button->text, renderer, nullptr, rect.x + (rect.w / 2.0), rect.y + (rect.h / 2.0) - glyph_height, Alignment::Centered);
