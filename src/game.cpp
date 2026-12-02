@@ -201,6 +201,28 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
         {
             UpdateButton(&data->buttons[i], data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
         }
+        // Update the six pay-off buttons stored directly in SidePanel.
+        if (data->mainPanel != nullptr) {
+            SidePanel* sidePanel = &data->mainPanel->sidePanel;
+
+            UpdateButton(&sidePanel->pay_off_1, data, mx, my,
+                mouseDown, mousePressedNow, mouseReleasedNow);
+
+            UpdateButton(&sidePanel->pay_off_2, data, mx, my,
+                mouseDown, mousePressedNow, mouseReleasedNow);
+
+            UpdateButton(&sidePanel->pay_off_3, data, mx, my,
+                mouseDown, mousePressedNow, mouseReleasedNow);
+
+            UpdateButton(&sidePanel->pay_off_4, data, mx, my,
+                mouseDown, mousePressedNow, mouseReleasedNow);
+
+            UpdateButton(&sidePanel->pay_off_5, data, mx, my,
+                mouseDown, mousePressedNow, mouseReleasedNow);
+
+            UpdateButton(&sidePanel->pay_off_6, data, mx, my,
+                mouseDown, mousePressedNow, mouseReleasedNow);
+        }
 
 //DELETE
         if(mousePressedNow)
