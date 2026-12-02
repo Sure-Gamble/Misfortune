@@ -69,13 +69,13 @@ SDL_FRect GetElementRect(SDL_FRect parent, NormalizedRect element){
         element.height * parent.h
     };
 }
-
+/*Dead code?
 void DrawMockupElement(SDL_Renderer* renderer, SDL_FRect parent, NormalizedRect layout, Uint8 r, Uint8 g, Uint8 b){
     SDL_FRect rect = GetElementRect(parent, layout);
     SDL_SetRenderDrawColor(renderer, r, g, b, 255);
     SDL_RenderFillRect(renderer, &rect);
 }
-
+*/
 
 SDL_FRect ToScreenRect(NormalizedRect layout){
     return {layout.x * SCREEN_WIDTH, layout.y * SCREEN_HEIGHT, layout.width * SCREEN_WIDTH, layout.height * SCREEN_HEIGHT};
@@ -150,7 +150,7 @@ void RenderSidePanel(SidePanel* side_panel, SDL_Renderer* renderer, FontAtlas* f
 void InitializeGamePanel(GamePanel* game_panel, GameData* data, FontAtlas* font){
 
 	game_panel-> round_counter_texture = GetSprite(SPRITE_ID::Fallback, data->spriteBuffer);
-    game_panel-> covererd_card = GetSprite(SPRITE_ID::Snake, data->spriteBuffer);
+    game_panel-> covererd_card = GetSprite(SPRITE_ID::Back, data->spriteBuffer);
     game_panel-> open_card = GetSprite(SPRITE_ID::Card, data->spriteBuffer);
 
     SDL_FRect parent = game_panel->rect;
@@ -168,7 +168,7 @@ void RenderGamePanel(GamePanel* game_panel, SDL_Renderer* renderer, FontAtlas* f
 
     SDL_RenderTexture(renderer, game_panel->round_counter_texture->texture, nullptr, &game_panel->round_counter_icon_rect);
 	SDL_RenderTexture(renderer, game_panel->covererd_card->texture, nullptr, &game_panel->covererd_card_icon_rect);
-	SDL_RenderTexture(renderer, game_panel->open_card->texture, nullptr, &game_panel->open_card_icon_rect);
+	//SDL_RenderTexture(renderer, game_panel->open_card->texture, nullptr, &game_panel->open_card_icon_rect);
 	RenderButton (&game_panel-> higher_button, false, renderer);
 	RenderButton (&game_panel-> lower_button, false, renderer);
 }

@@ -59,7 +59,7 @@ struct SidePanel : Panel {
 	Button scrip_up;
 	Button scrip_down;
 	Button convert;
-    PANEL_TYPE type = PANEL_TYPE::SIDE_PANEL;
+    //PANEL_TYPE type = PANEL_TYPE::SIDE_PANEL;
 
 };
 	
@@ -110,7 +110,9 @@ struct MainPanel : Panel {
 SDL_FRect ToScreenRect(NormalizedRect layout);
 void RenderPanelMockup(MainPanel* main_panel, SDL_Renderer* renderer);
 void RenderMainPanel(MainPanel* main_panel, SDL_Renderer* renderer, GameData* data, FontAtlas* font, Camera* camera);
-void RenderSidePanel(SidePanel* side_panel, SDL_Renderer* renderer, GameData* data, FontAtlas* font, Camera* camera);
-void RenderGamePanel(GamePanel* game_panel, SDL_Renderer* renderer, GameData* data, FontAtlas* font, Camera* camera);
-void RenderBetPanel(BetPanel* bet_panel, SDL_Renderer* renderer, GameData* data, FontAtlas* font, Camera* camera);
+
+void RenderSidePanel(SidePanel* side_panel, SDL_Renderer* renderer, FontAtlas* font, Camera* camera);
+void RenderGamePanel(GamePanel* game_panel, SDL_Renderer* renderer, FontAtlas* font, Camera* camera);
+void RenderBetPanel(BetPanel* bet_panel, SDL_Renderer* renderer, FontAtlas* font, Camera* camera);
+
 void InitializeLayout (MainPanel* main_panel, GameData* data);

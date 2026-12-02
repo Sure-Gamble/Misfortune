@@ -12,6 +12,8 @@ void ResetFlip(CardFlip* flip){
 	flip->timer = 0.0f;
 	flip->duration = 0.4f;		//sek per flip
 	flip->liftAmount = 0.15f;	//skalning-djup
+	flip->startOffsetX = -200.0f;
+  flip->startOffsetY = 0.0f;
 }
 
 //Startar en flip. Om en flip pågår ignoreras detta.
@@ -55,8 +57,17 @@ void DrawFlip(CardFlip* flip, SDL_Renderer* renderer, SDL_Texture* back, SDL_Tex
 	if(flip->isFlipping && t >= 0.5f) showFront = !showFront;
 
 	//Kortets mittpunkt
-	float cx = rect.x + rect.w / 2.0f;
-	float cy = rect.y + rect.h / 2.0f;
+	//float cx = rect.x + rect.w / 2.0f;
+	//float cy = rect.y + rect.h / 2.0f;
+
+  float slide = 0.0f;
+  if(flip->isFlipping){
+    float inv = 1.0f - t;
+    slide = inv * inv;
+  }
+
+  float cx = rect.x + rect.w / 2.0f + flip->startOffsetX * slide;   // mittpunkt x: startar offset pixlar bort
+  float cy = rect.y + rect.h / 2.0f + flip->startOffsetY * slide;   // mittpunkt y
 
 	//Var ritas kortet?
 	SDL_FRect dst;

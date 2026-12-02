@@ -26,6 +26,14 @@
 using namespace std;
 using namespace Memory;
 
+void StartCardReveal(GameData* data){
+    GamePanel* g = &data->mainPanel->gamePanel;
+    // Startar där korthögen ligger i förhållande till kortets viloplats
+    data->cardFlip.startOffsetX = g->covererd_card_icon_rect.x - g->open_card_icon_rect.x;
+    data->cardFlip.startOffsetY = g->covererd_card_icon_rect.y - g->open_card_icon_rect.y;
+    PlayRevealFlip(&data->cardFlip);
+}
+
 extern "C" {
 
   void SetUpBoilerplate(GameData* data, SDL_Window* window, SDL_Renderer* renderer){
@@ -45,7 +53,7 @@ extern "C" {
   
   void Initialize(GameData* data, SDL_Window* window, SDL_Renderer* renderer){
     SetUpBoilerplate(data, window, renderer);
-  
+    StartCardReveal(data);
 
 
     // Initialize Buttons
@@ -71,7 +79,8 @@ extern "C" {
 
   //FLIPP
   ResetFlip(&data->cardFlip);
-  PlayRevealFlip(&data->cardFlip); //Kort flippar in vid start
+  //PlayRevealFlip(&data->cardFlip); //Kort flippar in vid start
+    StartCardReveal(data);
 
   for (int i = 0; i < data->DECK_SIZE; ++i){
   // Card* card = &data->cards[i];
@@ -161,8 +170,7 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
             default_random_engine(seed));
 
 
-    //TEST
-   std::cout << "flip duration: " << data->cardFlip.duration << std::endl;
+  
   }
 
 
@@ -174,6 +182,24 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
     //EFFECTS
     UpdateParticles(data, dt);
     if(data->jackpotTimer > 0) data->jackpotTimer -= dt;
+
+    //FLIP
+    UpdateFlip(&data->cardFlip, dt);
+
+     // mouse position
+         float mx, my;
+         SDL_MouseButtonFlags flags = SDL_GetMouseState(&mx, &my);
+
+         bool mouseDown          = (flags & SDL_BUTTON_LMASK) !=0;
+         bool mousePressedNow    = mouseDown && !data->prevMouseDown;
+         bool mouseReleasedNow   = !mouseDown && data->prevMouseDown;
+         data->prevMouseDown     = mouseDown;
+
+
+
+        for(int i = 0; i<data->buttonCount; i++){
+        UpdateButton(&data->buttons[i], data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
+        }
 
 
     if (data->roundIndex < 51)
@@ -188,26 +214,6 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
 
         // bool playerPressedUp = data->buttons[0].is_active;
         // bool playerPressedDown = MouseReleased(&data->input, SDL_MOUSEBUTTONDOWN);
-
-
-
-
-         // mouse position
-         float mx, my;
-         SDL_MouseButtonFlags flags = SDL_GetMouseState(&mx, &my);
-
-         bool mouseDown          = (flags & SDL_BUTTON_LMASK) !=0;
-         bool mousePressedNow    = mouseDown && !data->prevMouseDown;
-         bool mouseReleasedNow   = !mouseDown && data->prevMouseDown;
-         data->prevMouseDown     = mouseDown;
-
-         //FLIP
-         UpdateFlip(&data->cardFlip, dt);
-
-        for(int i = 0; i<data->buttonCount; i++)
-        {
-            UpdateButton(&data->buttons[i], data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
-        }
 
 
 
@@ -261,18 +267,20 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
 
                 data->equalCardBonus = 1;
 
-                data->higherOrLower = 70;
+                //data->higherOrLower = 72;
+                data->higherOrLower = (int)SPRITE_ID::Higher; 
             }
             if (playerPressedUp == true && (pickedCardRankIsHigher == false && data->cards[data->roundIndex + 1].isAce == false) && pickedCardRank != currentlyShownCardRank)
             {
                 // Player guessed wrong!
 
                 data->scripAmount -= data->scripAmountBetted;
-                data->scripAmount -= (data->scripAmountBetted * data->equalCardBonus);
+                data->scripAmount -= (data->scripAmountBetted * data->equalCardBonus);  //Why two minus scrip?
 
                 data->equalCardBonus = 1;
 
-                data->higherOrLower = 72;
+                //data->higherOrLower = 74;
+                data->higherOrLower = (int)SPRITE_ID::PlayerGuessedWrong;
             }
             else if (playerPressedDown == true && (pickedCardRankIsLower == true || data->cards[data->roundIndex].isAce == true) && pickedCardRank != currentlyShownCardRank)
             {
@@ -291,24 +299,27 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
 
                 data->equalCardBonus = 1;
 
-                data->higherOrLower = 71;
+                //data->higherOrLower = 73;
+                data->higherOrLower = (int)SPRITE_ID::Lower; 
             }
             else if (playerPressedDown == true && (pickedCardRankIsLower == false && data->cards[data->roundIndex].isAce == false) && pickedCardRank != currentlyShownCardRank)
             {
                 // Player guessed wrong!
 
                 data->scripAmount -= data->scripAmountBetted;
-                data->scripAmount -= (data->scripAmountBetted * data->equalCardBonus);
+                data->scripAmount -= (data->scripAmountBetted * data->equalCardBonus);  //Why two minus scrip?
 
                 data->equalCardBonus = 1;
 
-                data->higherOrLower = 72;
+                //data->higherOrLower = 74;
+                data->higherOrLower = (int)SPRITE_ID::PlayerGuessedWrong;
             }
             else if (pickedCardRank == currentlyShownCardRank)
             {
                     data->equalCardBonus = 2; // Player gets a bonus on their next guess if they get 2 cards of the same rank in a row.
 
-                    data->higherOrLower = 73;
+                    //data->higherOrLower = 75;
+                    data->higherOrLower = (int)SPRITE_ID::BothCardsWereEqual;
                 }
                 data->roundIndex++;
 
@@ -322,7 +333,7 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
     }
 
    
-
+data->pendingGuess = 0; //Stops buttons from working when game over.
          
         
 
@@ -528,14 +539,17 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
     
     SDL_FRect card_pos3 {16, 256, 200, 300};
     SDL_FRect card_pos {1125, 75, 300, 400};
-    SDL_FRect card_pos2 {600, 0, 500, 500};
-    SDL_FRect card_pos4 {0, 0, 1920, 1080};
+    SDL_FRect card_pos2 {400, 0, 500, 500};
+    //SDL_FRect card_pos4 {0, 0, 1920, 1080};
     SDL_FRect card_pos5 {0, 0, 1920, 1080};
     SDL_FRect card_pos6 {0, 0, 1920, 1080};
     
+ for(int i = 0; i < data->buttonCount; i++){
+        if(!data->buttons[i].is_active) continue;
+        RenderButton(&data->buttons[i], true, renderer);   // true = full ljusstyrka, false = lite mörkare (230/255)
+    }
 
-
-
+/*
 // Right Button pic at the right time
     for(int i = 0; i < data->buttonCount; i++){
         Button* b = &data->buttons[i];
@@ -549,7 +563,7 @@ int cols = (s->sprite_count_x < 1) ? 1 : s->sprite_count_x; //I think this is fo
  SDL_FRect src { frameW * (int)b->state, 0, frameW, (float)s->height };
         SDL_RenderTexture(renderer, s->texture, &src, &b->rect);        //Where and how big button
     }
-
+*/
 
 
 
@@ -614,8 +628,7 @@ int cols = (s->sprite_count_x < 1) ? 1 : s->sprite_count_x; //I think this is fo
     //     SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)i, data->spriteBuffer)->texture, NULL, &card_pos);
     // }
 
-//TEST
-    std::cout.setstate(std::ios::failbit);   // tystar utskrifter
+
 
   
    if (data->cards[data->roundIndex].rank == 1 && data->cards[data->roundIndex].suit == 1)
@@ -1102,18 +1115,18 @@ int cols = (s->sprite_count_x < 1) ? 1 : s->sprite_count_x; //I think this is fo
 
    data->drawThePreviousCardOnScreen = data->drawTheCorrectCardOnScreen;
 
-//TEST
-   std::cout.clear();
+
 
    
-    SDL_RenderTexture(renderer, GetSprite((SPRITE_ID::layoutTest), data->spriteBuffer)->texture, NULL, &card_pos4);
+    //SDL_RenderTexture(renderer, GetSprite((SPRITE_ID::layoutTest), data->spriteBuffer)->texture, NULL, &card_pos4);
 
 RenderMainPanel(data->mainPanel, renderer, data, &data->font, &data->camera);
 
     //FLIPP SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)(data->drawTheCorrectCardOnScreen + 1), data->spriteBuffer)->texture, NULL, &card_pos);
     SDL_Texture* backTex  = GetSprite(SPRITE_ID::Back, data->spriteBuffer)->texture;
     SDL_Texture* frontTex = GetSprite((SPRITE_ID)(data->drawTheCorrectCardOnScreen + 1), data->spriteBuffer)->texture;
-    DrawFlip(&data->cardFlip, renderer, backTex, frontTex, card_pos);
+    //DrawFlip(&data->cardFlip, renderer, backTex, frontTex, card_pos);
+    DrawFlip(&data->cardFlip, renderer, backTex, frontTex, data->mainPanel->gamePanel.open_card_icon_rect);
 
 
 
@@ -1123,7 +1136,11 @@ RenderMainPanel(data->mainPanel, renderer, data, &data->font, &data->camera);
    
    //    // Jag måste kolla var någonstans den är i Arrayen
    // }
-    SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)(data->higherOrLower), data->spriteBuffer)->texture, NULL, &card_pos2);
+    //SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)(data->higherOrLower), data->spriteBuffer)->texture, NULL, &card_pos2);
+
+if(data->higherOrLower != 0)
+        SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)(data->higherOrLower), data->spriteBuffer)->texture, NULL, &card_pos2);
+
 
     //EFFECTS
     DrawParticles(data, renderer);
@@ -1146,7 +1163,7 @@ RenderMainPanel(data->mainPanel, renderer, data, &data->font, &data->camera);
     
     for(int i = 0; i<data->buttonCount; i++){
         Button* b = &data-> buttons[i];
-        if(!b->is_active) continue;;
+        if(!b->is_active) continue;
 
         Sprite* s = b->sprite;
         int cols = (s->sprite_count_x < 1) ? 1 : s->sprite_count_x;   // antal rutor i bredd, minst 1
@@ -1161,6 +1178,7 @@ RenderMainPanel(data->mainPanel, renderer, data, &data->font, &data->camera);
     DEV::Draw(data, renderer);
     SDL_RenderPresent(renderer);
 
+/*Dead code:
 
     // Right Button pic at the right time
     for(int i = 0; i < data->buttonCount; i++){
@@ -1216,7 +1234,10 @@ int cols = (s->sprite_count_x < 1) ? 1 : s->sprite_count_x; //I think this is fo
 
     // SDL_RenderTexture(renderer, GetSprite(SPRITE_ID::LowerButton, data->spriteBuffer)->texture, NULL, &lowerButton_pos);
 
+Dead code*/
   }
+
+
 
   void OnQuit(SDL_Renderer* renderer){
     SDL_DestroyRenderer(renderer);
