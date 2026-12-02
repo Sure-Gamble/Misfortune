@@ -107,14 +107,15 @@ static const SpriteDataEntry all_sprite_data[] = {
   {SPRITE_ID::arrow_up, "assets/sprites/buttons/buttons_arrow_up.png", 0, 0, 3, 1},
   {SPRITE_ID::arrow_down, "assets/sprites/buttons/buttons_arrow_down.png", 0, 0, 3, 1},
   {SPRITE_ID::convert, "assets/sprites/buttons/UI_button_converter_offhoveron.png", 0, 0, 3, 1},
-
+  {SPRITE_ID::quota_meter, "assets/sprites/buttons/button_input_wheel_row.png", 0, 0, 6, 1},
+  {SPRITE_ID::coin_slot, "assets/sprites/buttons/Button_keyhole_shimmer.png", 0, 0, 8, 1},
   {SPRITE_ID::scrip_bet, "assets/sprites/buttons/Button_bet_scrip.png", 0, 0, 3, 1},
   {SPRITE_ID::scrip_reset, "assets/sprites/buttons/Button_bet_scrip_reset.png", 0, 0, 3, 1},
   {SPRITE_ID::bet_25, "assets/sprites/buttons/Button_scrip_numbers_25.png", 0, 0, 3, 1},
   {SPRITE_ID::bet_50, "assets/sprites/buttons/Button_scrip_numbers_50.png", 0, 0, 3, 1},
   {SPRITE_ID::bet_75, "assets/sprites/buttons/Button_scrip_numbers_75.png", 0, 0, 3, 1},
   {SPRITE_ID::bet_100, "assets/sprites/buttons/Button_scrip_numbers_100.png", 0, 0, 3, 1},
-  {SPRITE_ID::place_bet_text, "assets/sprites/text_animated/Text_Place_your_bet.png", 0, 0, 2, 1},
+  {SPRITE_ID::place_bet_text, "assets/sprites/text_animated/Text_Place_your_bet_not_blinking.png"},
 
 
   {SPRITE_ID::layoutTest, "assets/sprites/Background.png"},

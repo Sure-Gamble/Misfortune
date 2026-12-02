@@ -41,21 +41,22 @@ namespace ElementLayout{
     constexpr NormalizedRect HIGHER = {0.7956f, 0.6462f, 0.1801f, 0.1662f};
     constexpr NormalizedRect LOWER = {0.7956f, 0.8308f, 0.1801f, 0.1646f};
     // bet panel
-    constexpr NormalizedRect TOKEN_VALUE = {0.016f, 0.082f, 0.055f, 0.145f};
-    constexpr NormalizedRect SCRIP_VALUE = {0.081f, 0.082f, 0.055f, 0.145f};
+    constexpr NormalizedRect TOKEN_VALUE = {0.0179f, 0.0504f, 0.0574f, 0.1637f};
+    constexpr NormalizedRect SCRIP_VALUE = {0.0863f, 0.0504f, 0.0574f, 0.1637f};
     constexpr NormalizedRect TOKEN = {0.016f, 0.245f, 0.055f, 0.735f};
     constexpr NormalizedRect SCRIP = {0.081f, 0.245f, 0.055f, 0.735f};
     constexpr NormalizedRect MAKE_BET_PROMPT = {0.345f, 0.238f, 0.261f, 0.218f};
-    constexpr NormalizedRect VALUE_1 = {0.267f, 0.524f, 0.071f, 0.276f};
-    constexpr NormalizedRect VALUE_2 = {0.344f, 0.524f, 0.071f, 0.276f};
-    constexpr NormalizedRect VALUE_3 = {0.421f, 0.524f, 0.071f, 0.276f};
-    constexpr NormalizedRect VALUE_4 = {0.498f, 0.524f, 0.071f, 0.276f};
-    constexpr NormalizedRect BET_BUTTON = {0.575f, 0.524f, 0.110f, 0.130f};
-    constexpr NormalizedRect RESET_BUTTON = {0.575f, 0.670f, 0.110f, 0.130f};
-    constexpr NormalizedRect BET_INT_1 = {0.820f, 0.432f, 0.032f, 0.252f};
-    constexpr NormalizedRect BET_INT_2 = {0.858f, 0.432f, 0.032f, 0.252f};
-    constexpr NormalizedRect BET_INT_3 = {0.896f, 0.432f, 0.032f, 0.252f};
-    constexpr NormalizedRect BET_INT_4 = {0.934f, 0.432f, 0.032f, 0.252f};
+    constexpr NormalizedRect VALUE_1 = {0.8194f, 0.3806f, 0.0219f, 0.2310f};
+    constexpr NormalizedRect VALUE_2 = {0.8475f, 0.3806f, 0.0219f, 0.2310f};
+    constexpr NormalizedRect VALUE_3 = {0.8767f, 0.3806f, 0.0219f, 0.2310f};
+    constexpr NormalizedRect VALUE_4 = {0.9065f, 0.3806f, 0.0219f, 0.2310f};
+    constexpr NormalizedRect VALUE_5 = {0.9351f, 0.3806f, 0.0219f, 0.2310f};
+    constexpr NormalizedRect BET_BUTTON = {0.575f, 0.424f, 0.110f, 0.130f};
+    constexpr NormalizedRect RESET_BUTTON = {0.575f, 0.570f, 0.110f, 0.130f};
+    constexpr NormalizedRect BET_INT_1 = {0.820f, 0.332f, 0.032f, 0.252f};
+    constexpr NormalizedRect BET_INT_2 = {0.858f, 0.332f, 0.032f, 0.252f};
+    constexpr NormalizedRect BET_INT_3 = {0.896f, 0.332f, 0.032f, 0.252f};
+    constexpr NormalizedRect BET_INT_4 = {0.934f, 0.332f, 0.032f, 0.252f};
     
 }
 
@@ -172,8 +173,8 @@ void RenderGamePanel(GamePanel* game_panel, SDL_Renderer* renderer, FontAtlas* f
 }
 
 void InitializeBetPanel(BetPanel* bet_panel, GameData* data, FontAtlas* font){
-    bet_panel->token_texture = GetSprite(SPRITE_ID::Apple, data->spriteBuffer);
-    bet_panel->scrip_texture = GetSprite(SPRITE_ID::Apple, data->spriteBuffer);
+    //bet_panel->token_texture = GetSprite(SPRITE_ID::Apple, data->spriteBuffer);
+    //bet_panel->scrip_texture = GetSprite(SPRITE_ID::Apple, data->spriteBuffer);
     bet_panel->prompt_bet_texture = GetSprite(SPRITE_ID::place_bet_text, data->spriteBuffer);
 
     SDL_FRect parent = bet_panel->rect;
@@ -208,8 +209,8 @@ void RenderBetPanel(BetPanel* bet_panel, SDL_Renderer* renderer, FontAtlas* font
 
     if (!bet_panel->is_active)return;
     
-    SDL_RenderTexture(renderer, bet_panel->token_texture->texture, nullptr, &bet_panel->token_icon_rect);
-    SDL_RenderTexture(renderer, bet_panel->scrip_texture->texture, nullptr, &bet_panel->scrip_icon_rect);
+    //SDL_RenderTexture(renderer, bet_panel->token_texture->texture, nullptr, &bet_panel->token_icon_rect);
+    //SDL_RenderTexture(renderer, bet_panel->scrip_texture->texture, nullptr, &bet_panel->scrip_icon_rect);
     SDL_RenderTexture(renderer, bet_panel->prompt_bet_texture->texture, nullptr, &bet_panel->prompt_bet_rect);
 
     ValueBox_Display(&bet_panel->token_value, renderer, font, camera);

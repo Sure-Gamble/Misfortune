@@ -108,7 +108,8 @@ enum class SPRITE_ID{
   bet_75,
   bet_100,
   place_bet_text,
-
+  quota_meter,
+  coin_slot,
   buttonTest01,
   button_higher_OFFHOVERON,
   button_lower_OFFHOVERON,
