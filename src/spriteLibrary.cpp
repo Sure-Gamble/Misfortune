@@ -104,6 +104,7 @@ static const SpriteDataEntry all_sprite_data[] = {
 
   {SPRITE_ID::button_higher_OFFHOVERON, "assets/sprites/button_higher_OFFHOVERON.png", 0, 0, 3, 1},
   {SPRITE_ID::button_lower_OFFHOVERON, "assets/sprites/button_lower_OFFHOVERON.png", 0, 0, 3, 1},
+  {SPRITE_ID::Result, "assets/sprites/buttons/result.png", 0, 0, 6, 1},
   {SPRITE_ID::arrow_up, "assets/sprites/buttons/buttons_arrow_up.png", 0, 0, 3, 1},
   {SPRITE_ID::arrow_down, "assets/sprites/buttons/buttons_arrow_down.png", 0, 0, 3, 1},
   {SPRITE_ID::convert, "assets/sprites/buttons/UI_button_converter_offhoveron.png", 0, 0, 3, 1},

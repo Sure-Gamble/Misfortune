@@ -92,6 +92,7 @@ enum class SPRITE_ID{
 
   Higher,
   Lower,
+  Result,
   PlayerGuessedWrong,
   BothCardsWereEqual,
   layoutTest,

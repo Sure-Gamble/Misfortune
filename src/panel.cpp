@@ -41,6 +41,7 @@ namespace ElementLayout{
     constexpr NormalizedRect ROUND_COUNTER = {0.3006f, 0.0415f, 0.2138f, 0.1046f};
     constexpr NormalizedRect COVERED_CARD = {0.1829f, 0.2431f, 0.1808f, 0.5600f};
     constexpr NormalizedRect OPEN_CARD = {0.4326f, 0.2415f, 0.1822f, 0.5662f};
+    constexpr NormalizedRect RESULT = {0.7720f, 0.1053f, 0.2040f, 0.4373f};
     constexpr NormalizedRect HIGHER = {0.7956f, 0.6462f, 0.1801f, 0.1662f};
     constexpr NormalizedRect LOWER = {0.7956f, 0.8308f, 0.1801f, 0.1646f};
     // bet panel
@@ -266,12 +267,14 @@ void InitializeGamePanel(GamePanel* game_panel, GameData* data, FontAtlas* font)
 	game_panel-> round_counter_texture = GetSprite(SPRITE_ID::Fallback, data->spriteBuffer);
     game_panel-> covererd_card = GetSprite(SPRITE_ID::Snake, data->spriteBuffer);
     game_panel-> open_card = GetSprite(SPRITE_ID::Card, data->spriteBuffer);
+    game_panel-> result = GetSprite(SPRITE_ID::Result, data->spriteBuffer);
 
     SDL_FRect parent = game_panel->rect;
 
     game_panel->round_counter_icon_rect = GetElementRect(parent, ElementLayout::ROUND_COUNTER);
     game_panel->covererd_card_icon_rect = GetElementRect(parent, ElementLayout::COVERED_CARD);
     game_panel->open_card_icon_rect = GetElementRect(parent, ElementLayout::OPEN_CARD);
+    game_panel->result_rect = GetElementRect(parent, ElementLayout::RESULT);
 
 	SetupButton (&game_panel-> higher_button, ButtonType::HIGHER, data->spriteBuffer, GetElementRect(parent, ElementLayout::HIGHER), Alignment::Left);
 	SetupButton (&game_panel-> lower_button, ButtonType::LOWER, data->spriteBuffer, GetElementRect(parent, ElementLayout::LOWER), Alignment::Left);
@@ -283,8 +286,17 @@ void RenderGamePanel(GamePanel* game_panel, SDL_Renderer* renderer, FontAtlas* f
     SDL_RenderTexture(renderer, game_panel->round_counter_texture->texture, nullptr, &game_panel->round_counter_icon_rect);
 	SDL_RenderTexture(renderer, game_panel->covererd_card->texture, nullptr, &game_panel->covererd_card_icon_rect);
 	SDL_RenderTexture(renderer, game_panel->open_card->texture, nullptr, &game_panel->open_card_icon_rect);
+    SDL_RenderTexture(renderer, game_panel->result->texture, nullptr, &game_panel->result_rect);
 	RenderButton (&game_panel-> higher_button, false, renderer);
 	RenderButton (&game_panel-> lower_button, false, renderer);
+
+    Button* gamePanelButtons [] = {
+        &game_panel-> higher_button, 
+        &game_panel-> lower_button,
+    };
+
+    DebugDrawButtons(gamePanelButtons, 2, renderer);
+
 }
 
 void InitializeBetPanel(BetPanel* bet_panel, GameData* data, FontAtlas* font){
@@ -345,6 +357,18 @@ void RenderBetPanel(BetPanel* bet_panel, SDL_Renderer* renderer, FontAtlas* font
     ValueBox_Display(&bet_panel->bet_int_3, renderer, font, camera);
     ValueBox_Display(&bet_panel->bet_int_4, renderer, font, camera);
     ValueBox_Display(&bet_panel->bet_int_5, renderer, font, camera);
+
+    Button* betPanelButtons [] = {
+        &bet_panel-> bet_scrip_button,
+        &bet_panel-> reset_bet_button,
+        &bet_panel-> value_1_button,
+        &bet_panel-> value_2_button,
+        &bet_panel-> value_3_button, 
+        &bet_panel-> value_4_button,
+    };
+
+    DebugDrawButtons(betPanelButtons, 6, renderer);
+    
 }
 
 
