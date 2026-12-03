@@ -53,7 +53,7 @@ extern "C" {
   
   void Initialize(GameData* data, SDL_Window* window, SDL_Renderer* renderer){
     SetUpBoilerplate(data, window, renderer);
-    StartCardReveal(data);
+    //StartCardReveal(data);
 
 
     // Initialize Buttons
@@ -226,9 +226,6 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
         // bool playerPressedUp = data->buttons[0].is_active;
         // bool playerPressedDown = KeyPressed(&data->input, SDL_SCANCODE_DOWN);
 
- //TEST
-      if(data->pendingGuess != 0) std::cout << "pendingGuess=" << data->pendingGuess << std::endl;  
-    
 
         
          //bool playerPressedUp = KeyPressed(&data->input, SDL_SCANCODE_UP);
