@@ -43,11 +43,15 @@ struct SidePanel : Panel {
 	ValueBox quota_int_2;
 	ValueBox quota_int_3;
 	ValueBox quota_int_4;
+	ValueBox quota_int_5;
+	Sprite* QuotaMeter;
 	Button pay_off_1;
 	Button pay_off_2;
 	Button pay_off_3;
 	Button pay_off_4;
 	Button pay_off_5;
+	Button pay_off_6;
+	SDL_FRect pay_off_rect;
 	Button coin_slot_button;
 	ValueBox conversion_ratio;
 	ValueBox token_convert;
@@ -68,6 +72,8 @@ struct GamePanel : Panel {
 	SDL_FRect covererd_card_icon_rect;
 	Sprite* open_card;
 	SDL_FRect open_card_icon_rect;
+	Sprite* result;
+	SDL_FRect result_rect;
 	Button higher_button;
 	Button lower_button;
     PANEL_TYPE type = PANEL_TYPE::GAME_PANEL;
@@ -93,6 +99,7 @@ struct BetPanel : Panel {
 	ValueBox bet_int_2;
 	ValueBox bet_int_3;
 	ValueBox bet_int_4;
+	ValueBox bet_int_5;
     PANEL_TYPE type = PANEL_TYPE::BET_PANEL;
 
 };
