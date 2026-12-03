@@ -88,7 +88,7 @@ enum class SPRITE_ID{
   King_of_club,
   King_of_diamond,
   King_of_heart,
-  King_of_spade,
+  King_of_spade, //71
 
   Higher,
   Lower,

@@ -74,7 +74,10 @@ void RenderButton(Button* button, bool is_selected, SDL_Renderer* renderer){
   SDL_SetTextureColorMod(texture, colorOverlay, colorOverlay, colorOverlay);
 
   int frame = GetButtonFrame(button);
-  float frame_width = static_cast<float>(button->sprite->width)/button->sprite->sprite_count_x;
+  int cols = (button->sprite->sprite_count_x < 1) ? 1 : button->sprite->sprite_count_x;  // minst 1, så vi aldrig delar med 0
+  if(frame >= cols) frame = cols - 1;   // bilder med färre rutor än tre visar sin sista ruta
+  float frame_width = static_cast<float>(button->sprite->width) / cols;
+  //float frame_width = static_cast<float>(button->sprite->width)/button->sprite->sprite_count_x;
   SDL_FRect src = {frame*frame_width, 0.0f, frame_width, static_cast<float>(button->sprite->height)};
 
   SDL_RenderTexture(renderer, texture, &src, &rect);

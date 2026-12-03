@@ -10,6 +10,8 @@ struct CardFlip{
 	float timer = 0.0f;
 	float duration = 0.4f;		//hur lång är en flipp i sek?
 	float liftAmount = 0.15;	//scaling för att simulera djup
+	float startOffsetX = -390.0f;   // var kortet startar i förhållande till viloplatsen, i pixlar. Negativt = åt vänster
+  	float startOffsetY = 0.0f;      // samma i y-led. 0 = ingen förflyttning uppåt eller nedåt
 };
 
 void ResetFlip(CardFlip* flip);			//kortets baksida

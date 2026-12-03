@@ -1,3 +1,5 @@
+//panel.cpp
+
 #include "panel.h"
 #include "SDL3/SDL_rect.h"
 #include "SDL3/SDL_render.h"
@@ -72,13 +74,13 @@ SDL_FRect GetElementRect(SDL_FRect parent, NormalizedRect element){
         element.height * parent.h
     };
 }
-
+/*Dead code?
 void DrawMockupElement(SDL_Renderer* renderer, SDL_FRect parent, NormalizedRect layout, Uint8 r, Uint8 g, Uint8 b){
     SDL_FRect rect = GetElementRect(parent, layout);
     SDL_SetRenderDrawColor(renderer, r, g, b, 255);
     SDL_RenderFillRect(renderer, &rect);
 }
-
+*/
 
 SDL_FRect ToScreenRect(NormalizedRect layout){
     return {layout.x * SCREEN_WIDTH, layout.y * SCREEN_HEIGHT, layout.width * SCREEN_WIDTH, layout.height * SCREEN_HEIGHT};
@@ -265,7 +267,7 @@ void RenderSidePanel(SidePanel* side_panel, SDL_Renderer* renderer, FontAtlas* f
 void InitializeGamePanel(GamePanel* game_panel, GameData* data, FontAtlas* font){
 
 	game_panel-> round_counter_texture = GetSprite(SPRITE_ID::Fallback, data->spriteBuffer);
-    game_panel-> covererd_card = GetSprite(SPRITE_ID::Snake, data->spriteBuffer);
+    game_panel-> covererd_card = GetSprite(SPRITE_ID::Back, data->spriteBuffer);
     game_panel-> open_card = GetSprite(SPRITE_ID::Card, data->spriteBuffer);
     game_panel-> result = GetSprite(SPRITE_ID::Result, data->spriteBuffer);
 
