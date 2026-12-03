@@ -218,6 +218,105 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
 
 
 
+         // mouse position
+         float mx, my;
+         SDL_MouseButtonFlags flags = SDL_GetMouseState(&mx, &my);
+
+         bool mouseDown          = (flags & SDL_BUTTON_LMASK) !=0;
+         bool mousePressedNow    = mouseDown && !data->prevMouseDown;
+         bool mouseReleasedNow   = !mouseDown && data->prevMouseDown;
+         data->prevMouseDown     = mouseDown;
+
+         //FLIP
+         UpdateFlip(&data->cardFlip, dt);
+
+         //UPDATE PANEL BUTTONS
+
+        for(int i = 0; i<data->buttonCount; i++)
+        {
+            UpdateButton(&data->buttons[i], data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
+        }
+        // Update the six pay-off buttons stored directly in SidePanel.
+        if (data->mainPanel && data->mainPanel->is_active) {
+            //UpdateButton(&sidePanel->pay_off_1, data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
+            //UpdateButton(&sidePanel->pay_off_2, data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
+            //UpdateButton(&sidePanel->pay_off_3, data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
+            //UpdateButton(&sidePanel->pay_off_4, data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
+            //UpdateButton(&sidePanel->pay_off_5, data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
+            //UpdateButton(&sidePanel->pay_off_6, data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
+
+            SidePanel* side = &data->mainPanel->sidePanel;
+            if (side->is_active)
+                {
+                    Button* sidePanelButtons[] = {
+                        &side->pay_off_1,
+                        &side->pay_off_2,
+                        &side->pay_off_3,
+                        &side->pay_off_4,
+                        &side->pay_off_5,
+                        &side->pay_off_6,
+                        &side->lucky_token_up,
+                        &side->lucky_token_down,
+                        &side->scrip_up,
+                        &side->scrip_down,
+                        &side->convert,
+                    };
+                for (Button* button : sidePanelButtons){
+                    UpdateButton(button, data, mx, my, mouseDown,
+                                mousePressedNow, mouseReleasedNow);
+                    }
+                }
+
+            }
+
+            GamePanel* game = &data->mainPanel->gamePanel;
+
+            if (game->is_active)
+            {
+                Button* gamePanelButtons[] = {
+                    &game->higher_button,
+                    &game->lower_button,
+                };
+
+                for (Button* button : gamePanelButtons)
+                {
+                    UpdateButton(button, data, mx, my, mouseDown,
+                                mousePressedNow, mouseReleasedNow);
+                }
+            }
+
+            BetPanel* bet = &data->mainPanel->betPanel;
+
+            if (bet->is_active)
+            {
+                Button* betPanelButtons[] = {
+                    &bet->bet_scrip_button,
+                    &bet->reset_bet_button,
+                    &bet->value_1_button,
+                    &bet->value_2_button,
+                    &bet->value_3_button,
+                    &bet->value_4_button,
+                };
+
+                for (Button* button : betPanelButtons)
+                {
+                    UpdateButton(button, data, mx, my, mouseDown,
+                                mousePressedNow, mouseReleasedNow);
+                }
+            }
+
+
+//DELETE
+        if(mousePressedNow)
+            std::cout << "mus " << mx << "," << my
+                      << " | knapp0 x=" << data->buttons[0].rect.x << " y=" << data->buttons[0].rect.y
+                      << " w=" << data->buttons[0].rect.w << " h=" << data->buttons[0].rect.h
+                      << " aktiv=" << data->buttons[0].is_active
+                      << " state=" << (int)data->buttons[0].state
+                      << " antal=" << data->buttonCount << std::endl;
+
+
+
         Button* b1 = &data->buttons[0];
         Button* b2 = &data->buttons[1];
 

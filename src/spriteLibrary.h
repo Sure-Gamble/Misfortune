@@ -90,10 +90,11 @@ enum class SPRITE_ID{
   King_of_heart,
   King_of_spade, //71
 
-  Higher,       //72
-  Lower,        //73
-  PlayerGuessedWrong, //74
-  BothCardsWereEqual, //75
+  Higher,
+  Lower,
+  Result,
+  PlayerGuessedWrong,
+  BothCardsWereEqual,
   layoutTest,
   GameOverScreen,
   VictoryScreen,
@@ -108,7 +109,8 @@ enum class SPRITE_ID{
   bet_75,
   bet_100,
   place_bet_text,
-
+  quota_meter,
+  coin_slot,
   buttonTest01,
   button_higher_OFFHOVERON,
   button_lower_OFFHOVERON,

@@ -13,8 +13,8 @@ void ValueBox_INIT(ValueBox* valuebox){
 
 void ValueBox_Display(ValueBox* valuebox, SDL_Renderer* renderer, FontAtlas* font, Camera* camera){
     char string[64];
-    _itoa_s ( valuebox->value, string, 10 );
-    RenderText(font, string, renderer, camera, valuebox->box.x, valuebox->box.y, Alignment::Centered);
+    _itoa_s ( valuebox->value, string, 20 );
+    RenderText(font, string, renderer, camera, valuebox->box.x, valuebox->box.y, Alignment::Left);
 }
 
 void ValueBox_Destroy(ValueBox* valuebox){
