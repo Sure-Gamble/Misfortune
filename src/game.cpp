@@ -635,7 +635,7 @@ data->pendingGuess = 0; //Stops buttons from working when game over.
     
     SDL_FRect card_pos3 {16, 256, 200, 300};
     SDL_FRect card_pos {1125, 75, 300, 400};
-    SDL_FRect card_pos2 {400, 0, 500, 500};
+    SDL_FRect card_pos2 {1200, 40, 500, 500};
     //SDL_FRect card_pos4 {0, 0, 1920, 1080};
     SDL_FRect card_pos5 {0, 0, 1920, 1080};
     SDL_FRect card_pos6 {0, 0, 1920, 1080};
