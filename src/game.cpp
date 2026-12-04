@@ -267,6 +267,16 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
                     }
                 }
 
+                ValueBox* quota_boxes[] = {
+                    &side-> quota_int_1,
+                    &side-> quota_int_2,
+                    &side-> quota_int_3,
+                    &side-> quota_int_4,
+                    &side-> quota_int_5,
+                };
+
+                SetValueBoxDigits(data->quotaOfTokensRequiredToWin, quota_boxes, 5);
+
             }
 
             GamePanel* game = &data->mainPanel->gamePanel;
@@ -303,6 +313,17 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
                     UpdateButton(button, data, mx, my, mouseDown,
                                 mousePressedNow, mouseReleasedNow);
                 }
+
+                ValueBox* total_bet[] = {
+                    &bet->bet_int_1,
+                    &bet->bet_int_2,
+                    &bet->bet_int_3,
+                    &bet->bet_int_4,
+                    &bet->bet_int_5,
+                };
+
+                SetValueBoxDigits(data->scripAmountBetted, total_bet, 5);
+
             }
 
 
@@ -1235,7 +1256,7 @@ RenderMainPanel(data->mainPanel, renderer, data, &data->font, &data->camera);
     //SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)(data->higherOrLower), data->spriteBuffer)->texture, NULL, &card_pos2);
 
 if(data->higherOrLower != 0)
-        SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)(data->higherOrLower), data->spriteBuffer)->texture, NULL, &card_pos2);
+        SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)(data->higherOrLower), data->spriteBuffer)->texture, NULL, &data->mainPanel->gamePanel.result_rect);
 
 
     //EFFECTS

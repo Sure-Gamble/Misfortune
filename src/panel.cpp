@@ -226,11 +226,11 @@ void InitializeSidePanel(SidePanel* side_panel, GameData* data, FontAtlas* font)
 void RenderSidePanel(SidePanel* side_panel, SDL_Renderer* renderer, FontAtlas* font, Camera* camera){
     if (!side_panel->is_active)return;
 
-    ValueBox_Display(&side_panel->quota_int_1, renderer, font, camera);
-    ValueBox_Display(&side_panel->quota_int_2, renderer, font, camera);
-    ValueBox_Display(&side_panel->quota_int_3, renderer, font, camera);
-    ValueBox_Display(&side_panel->quota_int_4, renderer, font, camera);
-    ValueBox_Display(&side_panel->quota_int_5, renderer, font, camera);
+    //ValueBox_Display(&side_panel->quota_int_1, renderer, font, camera);
+    //ValueBox_Display(&side_panel->quota_int_2, renderer, font, camera);
+    //ValueBox_Display(&side_panel->quota_int_3, renderer, font, camera);
+    //ValueBox_Display(&side_panel->quota_int_4, renderer, font, camera);
+    //ValueBox_Display(&side_panel->quota_int_5, renderer, font, camera);
 
     RenderPayOffGroup(side_panel, renderer);    
 
@@ -240,7 +240,7 @@ void RenderSidePanel(SidePanel* side_panel, SDL_Renderer* renderer, FontAtlas* f
     ValueBox_Display(&side_panel->token_convert, renderer, font, camera);
     ValueBox_Display(&side_panel->scrip_convert, renderer, font, camera);
 
-	RenderButton (&side_panel-> lucky_token_up, false, renderer);
+    RenderButton (&side_panel-> lucky_token_up, false, renderer);
 	RenderButton (&side_panel-> lucky_token_down, false, renderer);
 	RenderButton (&side_panel-> scrip_up, false, renderer);
 	RenderButton (&side_panel-> scrip_down, false, renderer);
@@ -260,13 +260,29 @@ void RenderSidePanel(SidePanel* side_panel, SDL_Renderer* renderer, FontAtlas* f
         &side_panel-> convert,
     };
 
-    DebugDrawButtons(sidePanelButtons, 11, renderer);
+    //for (int i = 0; i < 11; i++){
+    //    RenderButton(sidePanelButtons[i], false, renderer);
+    //};
+
+    ValueBox* quota_boxes [] = {
+        &side_panel-> quota_int_1,
+        &side_panel-> quota_int_2,
+        &side_panel-> quota_int_3,
+        &side_panel-> quota_int_4,
+        &side_panel-> quota_int_5,
+    };
+
+    for (int i = 0; i < 5; i++){
+        ValueBox_Display(quota_boxes[i], renderer, font, camera);
+    };
+
+    //DebugDrawButtons(sidePanelButtons, 11, renderer);
 
 }
 
 void InitializeGamePanel(GamePanel* game_panel, GameData* data, FontAtlas* font){
 
-	game_panel-> round_counter_texture = GetSprite(SPRITE_ID::Fallback, data->spriteBuffer);
+	game_panel-> round_counter_texture = GetSprite(SPRITE_ID::RoundCounter, data->spriteBuffer);
     game_panel-> covererd_card = GetSprite(SPRITE_ID::Back, data->spriteBuffer);
     game_panel-> open_card = GetSprite(SPRITE_ID::Card, data->spriteBuffer);
     game_panel-> result = GetSprite(SPRITE_ID::Result, data->spriteBuffer);
@@ -297,7 +313,7 @@ void RenderGamePanel(GamePanel* game_panel, SDL_Renderer* renderer, FontAtlas* f
         &game_panel-> lower_button,
     };
 
-    DebugDrawButtons(gamePanelButtons, 2, renderer);
+    //DebugDrawButtons(gamePanelButtons, 2, renderer);
 
 }
 
@@ -347,18 +363,18 @@ void RenderBetPanel(BetPanel* bet_panel, SDL_Renderer* renderer, FontAtlas* font
     ValueBox_Display(&bet_panel->token_value, renderer, font, camera);
     ValueBox_Display(&bet_panel->scrip_value, renderer, font, camera);
 
-    RenderButton (&bet_panel-> bet_scrip_button, false, renderer);
-	RenderButton (&bet_panel-> reset_bet_button, false, renderer);
-	RenderButton (&bet_panel-> value_1_button, false, renderer);
-	RenderButton (&bet_panel-> value_2_button, false, renderer);
-	RenderButton (&bet_panel-> value_3_button, false, renderer);
-	RenderButton (&bet_panel-> value_4_button, false, renderer);
+    //RenderButton (&bet_panel-> bet_scrip_button, false, renderer);
+	//RenderButton (&bet_panel-> reset_bet_button, false, renderer);
+	//RenderButton (&bet_panel-> value_1_button, false, renderer);
+	//RenderButton (&bet_panel-> value_2_button, false, renderer);
+	//RenderButton (&bet_panel-> value_3_button, false, renderer);
+	//RenderButton (&bet_panel-> value_4_button, false, renderer);
 
-	ValueBox_Display(&bet_panel->bet_int_1, renderer, font, camera);
-    ValueBox_Display(&bet_panel->bet_int_2, renderer, font, camera);
-    ValueBox_Display(&bet_panel->bet_int_3, renderer, font, camera);
-    ValueBox_Display(&bet_panel->bet_int_4, renderer, font, camera);
-    ValueBox_Display(&bet_panel->bet_int_5, renderer, font, camera);
+	//ValueBox_Display(&bet_panel->bet_int_1, renderer, font, camera);
+    //ValueBox_Display(&bet_panel->bet_int_2, renderer, font, camera);
+    //ValueBox_Display(&bet_panel->bet_int_3, renderer, font, camera);
+    //ValueBox_Display(&bet_panel->bet_int_4, renderer, font, camera);
+    //ValueBox_Display(&bet_panel->bet_int_5, renderer, font, camera);
 
     Button* betPanelButtons [] = {
         &bet_panel-> bet_scrip_button,
@@ -369,7 +385,23 @@ void RenderBetPanel(BetPanel* bet_panel, SDL_Renderer* renderer, FontAtlas* font
         &bet_panel-> value_4_button,
     };
 
-    DebugDrawButtons(betPanelButtons, 6, renderer);
+    for (int i = 0; i < 6; i++){
+        RenderButton(betPanelButtons[i], false, renderer);
+    };
+
+    ValueBox* total_bet [] = {
+        &bet_panel-> bet_int_1,
+        &bet_panel-> bet_int_2,
+        &bet_panel-> bet_int_3,
+        &bet_panel-> bet_int_4,
+        &bet_panel-> bet_int_5,
+    };
+
+    for (int i = 0; i < 5; i++){
+        ValueBox_Display(total_bet[i], renderer, font, camera);
+    };
+
+    //DebugDrawButtons(betPanelButtons, 6, renderer);
     
 }
 

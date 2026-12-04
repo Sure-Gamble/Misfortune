@@ -101,7 +101,7 @@ static const SpriteDataEntry all_sprite_data[] = {
   {SPRITE_ID::layoutTest, "assets/sprites/Background.png"},
   {SPRITE_ID::GameOverScreen, "assets/sprites/gameOverScreen.png"},
   {SPRITE_ID::VictoryScreen, "assets/sprites/victoryScreen.png"},
-
+  {SPRITE_ID::RoundCounter, "assets/sprites/round_counter/text_Round1.png"},
   {SPRITE_ID::button_higher_OFFHOVERON, "assets/sprites/button_higher_OFFHOVERON.png", 0, 0, 3, 1},
   {SPRITE_ID::button_lower_OFFHOVERON, "assets/sprites/button_lower_OFFHOVERON.png", 0, 0, 3, 1},
   {SPRITE_ID::Result, "assets/sprites/buttons/result.png", 0, 0, 6, 1},

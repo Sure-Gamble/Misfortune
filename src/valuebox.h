@@ -16,3 +16,4 @@ struct ValueBox{
 void ValueBox_INIT(ValueBox* valuebox);
 void ValueBox_Display(ValueBox* valuebox, SDL_Renderer* renderer, FontAtlas* font, Camera* camera);
 void ValueBox_Destroy(ValueBox* valuebox);
+void SetValueBoxDigits(int value, ValueBox** boxes, int boxCount);
