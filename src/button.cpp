@@ -4,6 +4,7 @@
 #include "gameState.h"
 #include "rendering.h"
 #include "spriteLibrary.h"
+#include "convertControl.h"
 
 
 bool IsHoveredOver(Button* button, float x, float y){
@@ -118,6 +119,11 @@ void SetupButton(Button* button, ButtonType type, Sprite* spriteBuffer, SDL_FRec
   button->text = text;
 }
 
+static void SetBet(GameData* data, int amount){
+  if(amount > data->scripAmount) amount = data->scripAmount;    //du kan inte betta mer än du har
+  data->scripAmountBetted = amount;
+}
+
 void PressButton(Button *button, GameData *data){
   if(button == nullptr){
     return;
@@ -137,12 +143,16 @@ void PressButton(Button *button, GameData *data){
     data->pendingGuess = 2;   // spelaren gissar lägre
     break;
   case ButtonType::TOKEN_MORE:
+    AdjustSellTokens(data, +1);
     break;
   case ButtonType::TOKEN_LESS:
+    AdjustSellTokens(data, -1);
     break;
   case ButtonType::SCRIP_MORE:
+    AdjustBuyTokens(data, +1);
     break;
   case ButtonType::SCRIP_LESS:
+    AdjustBuyTokens(data, -1);
     break;
   case ButtonType::QUOTA_1:
     break;
@@ -157,18 +167,24 @@ void PressButton(Button *button, GameData *data){
   case ButtonType::QUOTA_6:
     break;
   case ButtonType::BET_25:
+    SetBet(data, 25);
     break;
   case ButtonType::BET_50:
+    SetBet(data, 50);
     break;
   case ButtonType::BET_75:
+    SetBet(data, 75);
     break;
   case ButtonType::BET_100:
+    SetBet(data, 100);
     break;   
   case ButtonType::RESET:
+    SetBet(data, 25);   //Tillbaka till startbet
     break;
   case ButtonType::CONFIRM_BET:
     break;
   case ButtonType::CONVERT:
+    ConfirmConversion(data);
     break;
   case ButtonType::COIN_SLOT:
     break;
@@ -194,7 +210,7 @@ int GetActiveButtonCount(Button *buttons, int count){
 void UpdateButton(Button* b, GameData* data, float mx, float my, bool mouseDown, bool mousePressedNow, bool mouseReleasedNow){
   if(b == nullptr || !b->is_active) return;
 
-  bool hovered = IsHoveredOver(b, mx, my);
+  bool hovered = IsHoveredOver(b, mx, my);  //Är musen över?
 
 //Mouse press aborted.
   if(!hovered){
@@ -203,12 +219,14 @@ void UpdateButton(Button* b, GameData* data, float mx, float my, bool mouseDown,
     return;
   }
 
-  if(mousePressedNow) b->armed = true;
+  if(mousePressedNow) b->armed = true;    //knapp tryckt
   
-  b->state = (mouseDown && b->armed)  ? ButtonState::PRESSED : ButtonState::HOVER; //Pressed only if pressed on button, else hoover
+  b->state = (mouseDown && b->armed)  ? ButtonState::PRESSED  // bild 2 om du håller ner
+                                      : ButtonState::HOVER;   // bild 1 om du bara är över
 
-//pressed only if mouse released over button
-if(mouseReleasedNow && b->armed){
+
+if(mouseReleasedNow && b->armed){   //pressed only if mouse released over button
+
   PressButton(b, data);
   b->armed = false;
   }

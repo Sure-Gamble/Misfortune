@@ -9,7 +9,8 @@
 #include "card.h"
 #include "button.h"
 #include "effects.h"
-#include "cardFlip.h" 
+#include "cardFlip.h"
+#include "converter.h" 
 
 struct MainPanel;
 
@@ -77,5 +78,10 @@ struct GameData {
 
   // flipp
   CardFlip cardFlip;                      // NYTT: flipp-animationen för kortet
+
+  //Converterstuff
+  Converter converter;
+  int convertSellTokens = 0;
+  int convertBuyTokens  = 0;
  };
 

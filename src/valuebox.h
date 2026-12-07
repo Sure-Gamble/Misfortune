@@ -5,6 +5,7 @@
 #include "SDL3/SDL_surface.h"
 #include "SDL_TTF/SDL_ttf.h"
 #include "camera.h"
+#include "fontLibrary.h"
 
 struct ValueBox{
     SDL_FRect box;
