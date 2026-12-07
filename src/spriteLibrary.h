@@ -98,6 +98,7 @@ enum class SPRITE_ID{
   layoutTest,
   GameOverScreen,
   VictoryScreen,
+  RoundCounter,
 
   arrow_up,
   arrow_down,

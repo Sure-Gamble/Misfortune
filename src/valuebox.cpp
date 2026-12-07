@@ -21,3 +21,11 @@ void ValueBox_Display(ValueBox* valuebox, SDL_Renderer* renderer, FontAtlas* fon
 void ValueBox_Destroy(ValueBox* valuebox){
 
 }
+
+void SetValueBoxDigits(int value, ValueBox** boxes, int boxCount){
+    for (int i = boxCount - 1; i >= 0; i--)
+    {
+        boxes[i]->value = value % 10;
+        value /= 10;
+    }
+}
