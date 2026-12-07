@@ -223,7 +223,7 @@ void InitializeSidePanel(SidePanel* side_panel, GameData* data, FontAtlas* font)
 	SetupButton (&side_panel-> convert, ButtonType::CONVERT, data->spriteBuffer, GetElementRect(parent, ElementLayout::CONVERT), Alignment::Left);
 }
 
-void RenderSidePanel(SidePanel* side_panel, SDL_Renderer* renderer, FontAtlas* font, Camera* camera){
+void RenderSidePanel(SidePanel* side_panel, SDL_Renderer* renderer, GameData* data, FontAtlas* font, Camera* camera){
     if (!side_panel->is_active)return;
 
     //ValueBox_Display(&side_panel->quota_int_1, renderer, font, camera);
@@ -262,7 +262,7 @@ void RenderSidePanel(SidePanel* side_panel, SDL_Renderer* renderer, FontAtlas* f
 
     //for (int i = 0; i < 11; i++){
     //    RenderButton(sidePanelButtons[i], false, renderer);
-    //};
+    //};  THAT WILL MAKE PAY OFF BUTTONS TO APPEAR
 
     ValueBox* quota_boxes [] = {
         &side_panel-> quota_int_1,
@@ -352,7 +352,7 @@ void InitializeBetPanel(BetPanel* bet_panel, GameData* data, FontAtlas* font){
     ValueBox_INIT(&bet_panel->bet_int_5);
 }
 
-void RenderBetPanel(BetPanel* bet_panel, SDL_Renderer* renderer, FontAtlas* font, Camera* camera){
+void RenderBetPanel(BetPanel* bet_panel, SDL_Renderer* renderer, GameData* data, FontAtlas* font, Camera* camera){
 
     if (!bet_panel->is_active)return;
     
@@ -444,8 +444,8 @@ void RenderMainPanel(MainPanel* main_panel, SDL_Renderer* renderer, GameData* da
     RenderPanel(&main_panel->sidePanel, renderer);
     RenderPanel(&main_panel->gamePanel, renderer);
     RenderPanel(&main_panel->betPanel, renderer);
-    RenderSidePanel(&main_panel->sidePanel, renderer, font, camera);
+    RenderSidePanel(&main_panel->sidePanel, renderer, data, font, camera);
     RenderGamePanel(&main_panel->gamePanel, renderer, font, camera);
-    RenderBetPanel(&main_panel->betPanel, renderer, font, camera);
+    RenderBetPanel(&main_panel->betPanel, renderer, data, font, camera);
     
 }
