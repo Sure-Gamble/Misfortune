@@ -12,12 +12,14 @@
 #include "effects.h"
 #include "fontLibrary.h"
 #include "gameState.h"
+#include "panelControl.h"
 #include "imgui/imgui.h"
 #include "imgui/imgui_internal.h"
 #include "input.h"
 #include "spriteLibrary.h"
 #include "card.h"
 #include "panel.h"
+#include "convertControl.h"
 #include <emmintrin.h>
 #include <iostream>
 #include <random>
@@ -64,6 +66,8 @@ extern "C" {
     data->higherOrLower = 0;        //start value
     data->pendingGuess = 0;
     data->jackpotTimer = 0;     //EFFECTS
+    data->converter.SetRate(100);   //Växlingskurs, 1 Lucky mot 100 scrip
+    ResetConversion(data);
     for(int i = 0; i < GameData::MAX_PARTICLES; i++) data->particles[i].active = false;    //EFFECTS
 
 
@@ -129,8 +133,7 @@ extern "C" {
     std::cout << "\n";
    // std::cout << data->cards[51].rank;
 
-
-    
+   
 
 // std::cout << "hello!";
 // std::cout << data->cards[3].suit;
@@ -193,7 +196,7 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
          bool mouseDown          = (flags & SDL_BUTTON_LMASK) !=0;
          bool mousePressedNow    = mouseDown && !data->prevMouseDown;
          bool mouseReleasedNow   = !mouseDown && data->prevMouseDown;
-         data->prevMouseDown     = mouseDown;
+         data->prevMouseDown     = mouseDown;   //spara till nästa frame
 
 
 
@@ -201,6 +204,8 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
         UpdateButton(&data->buttons[i], data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
         }
 
+    UpdatePanelButtons(data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
+    UpdatePanelValues(data);
 
     if (data->roundIndex < 51)
     {
@@ -656,7 +661,7 @@ data->pendingGuess = 0; //Stops buttons from working when game over.
     
     SDL_FRect card_pos3 {16, 256, 200, 300};
     SDL_FRect card_pos {1125, 75, 300, 400};
-    SDL_FRect card_pos2 {400, 0, 500, 500};
+    SDL_FRect card_pos2 {1200, 40, 500, 500};
     //SDL_FRect card_pos4 {0, 0, 1920, 1080};
     SDL_FRect card_pos5 {0, 0, 1920, 1080};
     SDL_FRect card_pos6 {0, 0, 1920, 1080};

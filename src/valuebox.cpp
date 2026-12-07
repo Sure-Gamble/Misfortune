@@ -5,6 +5,7 @@
 #include "valuebox.h"
 #include "rendering.h"
 #include <cstdlib>
+#include <cstdio>
 
 
 void ValueBox_INIT(ValueBox* valuebox){
@@ -13,7 +14,7 @@ void ValueBox_INIT(ValueBox* valuebox){
 
 void ValueBox_Display(ValueBox* valuebox, SDL_Renderer* renderer, FontAtlas* font, Camera* camera){
     char string[64];
-    _itoa_s ( valuebox->value, string, 20 );
+    snprintf(string, sizeof(string), "%d", valuebox->value);   // %d = decimalt heltal
     RenderText(font, string, renderer, camera, valuebox->box.x, valuebox->box.y, Alignment::Left);
 }
 

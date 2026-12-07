@@ -17,9 +17,6 @@ struct Converter
 
 	bool SellLuckyCoins(Wallet* wallet, int luckyCoinAmount) const;
 	//Svarar på om du kan sälja lucky coins
-
-	void SpendScrip(Wallet* wallet, int scripAmount);
-
 	
 };
 
