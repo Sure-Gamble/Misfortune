@@ -93,6 +93,9 @@ void DEV::Draw(GameData* data, SDL_Renderer* renderer){
   ImGui::Text("equalCardBonus: %d", data->equalCardBonus);
   ImGui::Text("roundIndex: %d", data->roundIndex);
   ImGui::Text("levelIndex: %d", data->levelIndex);
+  ImGui::Text("perkDaredevilActiveForPlayer: %d", data->perkDaredevilActiveForPlayer);
+  ImGui::Text("perkPadishahActiveForPlayer: %d", data->perkPadishahActiveForPlayer);
+  ImGui::Text("perkHeartattackActiveForPlayer: %d", data->perkHeartattackActiveForPlayer);
 
   ImGui::End();
 

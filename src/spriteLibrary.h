@@ -96,10 +96,37 @@ enum class SPRITE_ID{
   layoutTest,
   GameOverScreen,
   VictoryScreen,
+  ShopScreen,
+  ShopPerk1,
+  ShopPerk2,
+  ShopPerk3,
+
+  Perk_Daredevil,
+  Perk_Padishah,
+  Perk_Heartattack,
+  TestPerk4,
+  TestPerk5,
+  TestPerk6,
+  TestPerk7,
+  TestPerk8,
+  TestPerk9,
+  TestPerk10,
+  TestPerk11,
+  TestPerk12,
 
   buttonTest01,
   button_higher_OFFHOVERON,
-  button_lower_OFFHOVERON
+  button_lower_OFFHOVERON,
+
+  Level_1,
+  Level_2,
+  Level_3,
+  Level_4,
+  Level_5,
+  Level_6,
+  Level_7,
+  Level_8,
+  Level_9
 };
 
 const int NOT_SET = -1;

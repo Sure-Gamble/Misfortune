@@ -6,5 +6,3 @@ struct Card{
 	bool has_been_played;
 	bool isAce;
 };
-
-void ShuffleDeck(Card* cards[52]);

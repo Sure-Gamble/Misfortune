@@ -4,6 +4,7 @@
 #include "gameState.h"
 #include "rendering.h"
 #include "spriteLibrary.h"
+#include "gameState.h"
 
 bool IsHoveredOver(Button* button, float x, float y){
   if(button == nullptr) return false;

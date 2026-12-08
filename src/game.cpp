@@ -20,6 +20,7 @@
 #include <iostream>
 #include <random>
 #include <chrono>
+#include <string>
 using namespace std;
 using namespace Memory;
 
@@ -58,10 +59,80 @@ extern "C" {
   data->scripAmount = 100;  
   data->scripAmountBetted = 25;
   data->roundIndex = 0;
-  data->levelIndex = 0;
+  data->levelIndex = 1;
   data->threeCorrectGuessesInARow = 0;
   data->drawTheCorrectCardOnScreen = 0;
   data->drawThePreviousCardOnScreen = 0;
+  data->timeToGoToTheShop = false;
+  data->shopIndex = 0;
+
+  data->perksAvailableInShop[0].spriteID = 81;
+  data->perksAvailableInShop[0].name = "Daredevil";
+  data->perksAvailableInShop[0].isActiveForPlayer = false;
+
+  data->perksAvailableInShop[1].spriteID = 82;
+  data->perksAvailableInShop[1].name = "Padishah";
+  data->perksAvailableInShop[1].isActiveForPlayer = false;
+
+  data->perksAvailableInShop[2].spriteID = 83;
+  data->perksAvailableInShop[2].name = "Heartattack";
+  data->perksAvailableInShop[2].isActiveForPlayer = false;
+
+  data->perksAvailableInShop[3].spriteID = 84;
+  data->perksAvailableInShop[3].name = "test4";
+  data->perksAvailableInShop[3].isActiveForPlayer = false;
+
+  data->perksAvailableInShop[4].spriteID = 85;
+  data->perksAvailableInShop[4].name = "test5";
+  data->perksAvailableInShop[4].isActiveForPlayer = false;
+
+  data->perksAvailableInShop[5].spriteID = 86;
+  data->perksAvailableInShop[5].name = "test6";
+  data->perksAvailableInShop[5].isActiveForPlayer = false;
+
+  data->perksAvailableInShop[6].spriteID = 87;
+  data->perksAvailableInShop[6].name = "test7";
+  data->perksAvailableInShop[6].isActiveForPlayer = false;
+
+  data->perksAvailableInShop[7].spriteID = 88;
+  data->perksAvailableInShop[7].name = "test8";
+  data->perksAvailableInShop[7].isActiveForPlayer = false;
+
+  data->perksAvailableInShop[8].spriteID = 89;
+  data->perksAvailableInShop[8].name = "test9";
+  data->perksAvailableInShop[8].isActiveForPlayer = false;
+
+  data->perksAvailableInShop[9].spriteID = 90;
+  data->perksAvailableInShop[9].name = "test10";
+  data->perksAvailableInShop[9].isActiveForPlayer = false;
+
+  data->perksAvailableInShop[10].spriteID = 91;
+  data->perksAvailableInShop[10].name = "test11";
+  data->perksAvailableInShop[10].isActiveForPlayer = false;
+
+  data->perksAvailableInShop[11].spriteID = 92;
+  data->perksAvailableInShop[11].name = "test12";
+  data->perksAvailableInShop[11].isActiveForPlayer = false;
+
+
+ // To obtain a time-based seed
+    unsigned seed = std::chrono::system_clock::now().time_since_epoch().count();;
+
+    int n = sizeof(data->perksAvailableInShop) / sizeof(data->perksAvailableInShop[0]);
+
+    // Shuffling our array
+    shuffle(data->perksAvailableInShop, data->perksAvailableInShop + n,
+            default_random_engine(seed));
+
+
+    for (int i = 0; i < data->AMOUNT_OF_PERKS_PLAYER_CAN_HAVE_AT_ONCE; ++i)
+    {
+        data->perksShownToPlayerInShop[i].spriteID = data->perksAvailableInShop[i].spriteID;
+        data->perksShownToPlayerInShop[i].name = data->perksAvailableInShop[i].name;
+        data->perksShownToPlayerInShop[i].isActiveForPlayer = data->perksAvailableInShop[i].isActiveForPlayer;
+    }
+
+
 
   for (int i = 0; i < data->DECK_SIZE; ++i){
   // Card* card = &data->cards[i];
@@ -95,9 +166,9 @@ extern "C" {
 
 
     // To obtain a time-based seed
-    unsigned seed = std::chrono::system_clock::now().time_since_epoch().count();;
+     seed = std::chrono::system_clock::now().time_since_epoch().count();;
 
-    int n = sizeof(data->cards) / sizeof(data->cards[0]);
+     n = sizeof(data->cards) / sizeof(data->cards[0]);
 
     // Shuffling our array
     shuffle(data->cards, data->cards + n,
@@ -151,6 +222,177 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
             default_random_engine(seed));
   }
 
+  void AssignCardsToPlayersAndOpponentsHands(GameData* data){
+
+    for (int i = 0; i < data->HAND_SIZE * 2; ++i)
+    {
+        if (i < 5)
+        {
+           data->cardsInPlayersHand[i] = data->cards[i];
+        }
+        
+        if (i >= 5 && i < 10)
+        {
+           data->cardsInOpponentsHand[i - 5] = data->cards[i];
+        }
+    }
+  }
+
+  void ShufflePerksAvailableInShop(GameData* data){
+    // To obtain a time-based seed
+    unsigned seed = std::chrono::system_clock::now().time_since_epoch().count();;
+
+    int n = sizeof(data->perksAvailableInShop) / sizeof(data->perksAvailableInShop[0]);
+
+    // Shuffling our array
+    shuffle(data->perksAvailableInShop, data->perksAvailableInShop + n,
+            default_random_engine(seed));
+  }
+
+   void OnCorrectGuess(GameData* data)
+    {
+        data->luckyTokenAmount++;
+        data->scripAmount += (data->scripAmountBetted * data->equalCardBonus);
+        data->equalCardBonus = 1;
+        data->threeCorrectGuessesInARow++;
+
+
+        if (data->perkDaredevilActiveForPlayer == true)
+        {
+           int roundedNumber = round((data->scripAmountBetted * data->equalCardBonus) * 1.15);
+           data->scripAmount += roundedNumber - (data->scripAmountBetted * data->equalCardBonus);
+        }
+    
+        if (data->perkPadishahActiveForPlayer == true)
+        {
+            if (data->cards[data->roundIndex + 1].rank == 13)
+            {
+                data->luckyTokenAmount++;
+            }          
+        }
+
+        if (data->perkHeartattackActiveForPlayer == true)
+        {
+           if (data->cards[data->roundIndex + 1].suit == 3)
+           {
+             data->luckyTokenAmount += 3;
+           }
+        }
+    }
+
+    void OnInCorrectGuess(GameData* data)
+    {
+        data->scripAmount -= (data->scripAmountBetted * data->equalCardBonus);
+        data->equalCardBonus = 1;
+        data->threeCorrectGuessesInARow = 0;
+
+
+        if (data->perkDaredevilActiveForPlayer == true)
+        {
+           data->luckyTokenAmount--;
+        }
+
+        if (data->perkHeartattackActiveForPlayer == true)
+        {
+           data->luckyTokenAmount--;
+        }
+    }
+
+    void ActivatePerk(GameData* data, int choice)
+    {
+          if (data->perksShownToPlayerInShop[choice].spriteID == 81)
+          {
+             data->perkDaredevilActiveForPlayer = true;
+        
+            
+          }
+
+          if (data->perksShownToPlayerInShop[choice].spriteID == 82)
+          {
+             data->perkPadishahActiveForPlayer = true;
+        
+           
+          }
+
+          if (data->perksShownToPlayerInShop[choice].spriteID == 83)
+          {
+             data->perkHeartattackActiveForPlayer = true;
+        
+           
+          }
+
+          if (data->perksShownToPlayerInShop[choice].spriteID == 84)
+          {
+             data->testPerk4ActiveForPlayer = true;   
+        
+            
+          }
+
+          if (data->perksShownToPlayerInShop[choice].spriteID == 85)
+          {
+             data->testPerk5ActiveForPlayer = true;
+        
+             
+          }
+
+          if (data->perksShownToPlayerInShop[choice].spriteID == 86)
+          {
+             data->testPerk6ActiveForPlayer = true;
+        
+            
+          }
+
+          if (data->perksShownToPlayerInShop[choice].spriteID == 87)
+          {
+             data->testPerk7ActiveForPlayer = true;
+        
+            
+          }
+
+          if (data->perksShownToPlayerInShop[choice].spriteID == 88)
+          {
+             data->testPerk8ActiveForPlayer = true;  
+        
+            
+          }
+
+          if (data->perksShownToPlayerInShop[choice].spriteID == 89)
+          {
+             data->testPerk9ActiveForPlayer = true;
+        
+            
+          }
+
+          if (data->perksShownToPlayerInShop[choice].spriteID == 90)
+          {
+             data->testPerk10ActiveForPlayer = true;
+        
+            
+          }
+
+          if (data->perksShownToPlayerInShop[choice].spriteID == 91)
+          {
+             data->testPerk11ActiveForPlayer = true;
+        
+            
+          }
+
+          if (data->perksShownToPlayerInShop[choice].spriteID == 92)
+          {
+              data->testPerk12ActiveForPlayer = true;
+        
+            
+          }
+
+           data->perksAvailableInShop[choice].isActiveForPlayer = true;
+    }
+
+void DrawTheCorrectCardOnScreen(GameData* data){
+    
+}
+
+
+
   void Update(GameData* data, float dt){
     EditorData* editorData = &data->editor_data;
 
@@ -158,178 +400,262 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
 
 
 
-    if (data->roundIndex < 51 || data->luckyTokenAmount < data->quotaOfTokensRequiredToWin)
-    {
-        if (data->scripAmount > 0 || data->luckyTokenAmount < data->quotaOfTokensRequiredToWin)
-        {
-         int currentlyShownCardRank = data->cards[data->roundIndex].rank;
-         int pickedCardRank = data->cards[data->roundIndex + 1].rank; // will crash if deck does not contain any cards!
+
+    AssignCardsToPlayersAndOpponentsHands(data);
 
 
 
-         bool convertLuckyTokensToScrip = KeyPressed(&data->input, SDL_SCANCODE_S);
-
-         if (convertLuckyTokensToScrip == true && data->luckyTokenAmount >= 1)
-         {
-             data->luckyTokenAmount -= 1;
-             data->scripAmount += 25;
-         }
-
-         bool convertScripToLuckyTokens = KeyPressed(&data->input, SDL_SCANCODE_L);
-
-         if (convertScripToLuckyTokens == true && data->scripAmount >= 25)
-         {
-             data->luckyTokenAmount += 1;
-             data->scripAmount -= 25;
-         }
 
 
 
-         bool playerIncreasedBet = KeyPressed(&data->input, SDL_SCANCODE_RIGHT);
-         bool playerDecreasedBet = KeyPressed(&data->input, SDL_SCANCODE_LEFT);
 
-         if (playerIncreasedBet == true || playerDecreasedBet == true)
-         {
-            if (playerIncreasedBet == true && playerDecreasedBet == false)
-            {
-             data->scripAmountBetted += 25;
-            }
-            else if (playerIncreasedBet == false && playerDecreasedBet == true) 
-            {
-             data->scripAmountBetted -= 25;
-            }
-         }
 
-         if (data->scripAmountBetted > 100)
-         {
-            data->scripAmountBetted = 100;
-         }
 
-         if (data->scripAmountBetted < 0)
-         {
-            data->scripAmountBetted = 0;
-         }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//     if (data->roundIndex < 51 && data->luckyTokenAmount < data->quotaOfTokensRequiredToWin && data->timeToGoToTheShop == false && (data->scripAmount > 0 || data->luckyTokenAmount > 0))
+//     {
+//         if (data->scripAmount > 0 || data->luckyTokenAmount > 0 || data->luckyTokenAmount < data->quotaOfTokensRequiredToWin)
+//         {
+
+//          int currentlyShownCardRank = data->cards[data->roundIndex].rank;
+//          int pickedCardRank = data->cards[data->roundIndex + 1].rank; // will crash if deck does not contain any cards!
+
+
+
+//          bool convertLuckyTokensToScrip = KeyPressed(&data->input, SDL_SCANCODE_S);
+
+//          if (convertLuckyTokensToScrip == true && data->luckyTokenAmount >= 1)
+//          {
+//              data->luckyTokenAmount -= 1;
+//              data->scripAmount += 25;
+//          }
+
+//          bool convertScripToLuckyTokens = KeyPressed(&data->input, SDL_SCANCODE_L);
+
+//          if (convertScripToLuckyTokens == true && data->scripAmount >= 25)
+//          {
+//              data->luckyTokenAmount += 1;
+//              data->scripAmount -= 25;
+//          }
+
+
+
+//          bool playerIncreasedBet = KeyPressed(&data->input, SDL_SCANCODE_RIGHT);
+//          bool playerDecreasedBet = KeyPressed(&data->input, SDL_SCANCODE_LEFT);
+
+//      if (playerIncreasedBet == true || playerDecreasedBet == true)
+//      {
+//         if (playerIncreasedBet == true && playerDecreasedBet == false)
+//          {
+//              data->scripAmountBetted += 25;
+//          }
+   
+//          if (playerIncreasedBet == false && playerDecreasedBet == true) 
+//          {
+//              data->scripAmountBetted -= 25;
+//          }
+//      }
+
+//     if (data->scripAmountBetted > 100)
+//     {
+//         data->scripAmountBetted = 100;
+//     }
+
+//     if (data->scripAmountBetted < 0)
+//     {
+//         data->scripAmountBetted = 0;
+//     }
+
+
+
+
+
+
+//          // mouse position
+//     float mx, my;
+//     SDL_MouseButtonFlags flags = SDL_GetMouseState(&mx, &my);
+
+//     bool mouseDown          = (flags & SDL_BUTTON_LMASK) !=0;
+//     bool mousePressedNow    = mouseDown && !data->prevMouseDown;
+//     bool mouseReleasedNow   = !mouseDown && data->prevMouseDown;
+//     data->prevMouseDown     = mouseDown;
+
+//     for(int i = 0; i<data->buttonCount; i++)
+//     {
+//         UpdateButton(&data->buttons[i], data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
+//     }
+
+
+
+
+
 
        
 
-        
-
-
-         // mouse position
-         float mx, my;
-         SDL_MouseButtonFlags flags = SDL_GetMouseState(&mx, &my);
-
-         bool mouseDown          = (flags & SDL_BUTTON_LMASK) !=0;
-         bool mousePressedNow    = mouseDown && !data->prevMouseDown;
-         bool mouseReleasedNow   = !mouseDown && data->prevMouseDown;
-         data->prevMouseDown     = mouseDown;
-
-        for(int i = 0; i<data->buttonCount; i++)
-        {
-            UpdateButton(&data->buttons[i], data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
-        }
 
 
 
-        Button* b1 = &data->buttons[0];
-        Button* b2 = &data->buttons[1];
+
+//     bool playerPressedUp = KeyPressed(&data->input, SDL_SCANCODE_UP);
+//     bool playerPressedDown = KeyPressed(&data->input, SDL_SCANCODE_DOWN);
 
 
 
-        // bool playerPressedUp = data->buttons[0].is_active;
-        // bool playerPressedDown = KeyPressed(&data->input, SDL_SCANCODE_DOWN);
+//     bool pickedCardRankIsHigher = pickedCardRank > currentlyShownCardRank;
+//     bool pickedCardRankIsLower = pickedCardRank < currentlyShownCardRank;
 
-        
-    
+//     if (playerPressedUp == true && playerPressedDown == true)
+//     {
+//      playerPressedUp = true;
+//      playerPressedDown = false;
+//  }
 
-        
-         bool playerPressedUp = KeyPressed(&data->input, SDL_SCANCODE_UP);
-         bool playerPressedDown = KeyPressed(&data->input, SDL_SCANCODE_DOWN);
+//  if(playerPressedUp == true || playerPressedDown == true && data->timeToGoToTheShop == false && data->roundIndex < 51 && (data->scripAmount > 0 || data->luckyTokenAmount > 0))
+//  {
+//     if (playerPressedUp == true && (pickedCardRankIsHigher == true || data->cards[data->roundIndex + 1].isAce == true) && pickedCardRank != currentlyShownCardRank)
+//     {
+//                 // Player guessed right!
+
+//         OnCorrectGuess(data);
+
+//         data->higherOrLower = 70;
+//     }
+//     if (playerPressedUp == true && (pickedCardRankIsHigher == false && data->cards[data->roundIndex + 1].isAce == false) && pickedCardRank != currentlyShownCardRank)
+//     {
+//                 // Player guessed wrong!
+
+//         OnInCorrectGuess(data);
+
+//         data->higherOrLower = 72;
+//     }
+//     else if (playerPressedDown == true && (pickedCardRankIsLower == true || data->cards[data->roundIndex].isAce == true) && pickedCardRank != currentlyShownCardRank)
+//     {
+//                 // Player guessed right!
+
+//         OnCorrectGuess(data);
+
+//         data->higherOrLower = 71;
+//     }
+//     else if (playerPressedDown == true && (pickedCardRankIsLower == false && data->cards[data->roundIndex].isAce == false) && pickedCardRank != currentlyShownCardRank)
+//     {
+//                 // Player guessed wrong!
+
+//         OnInCorrectGuess(data);
+
+//         data->higherOrLower = 72;
+//     }
+//     else if (pickedCardRank == currentlyShownCardRank)
+//     {
+//         data->equalCardBonus = 2; // Player gets a bonus on their next guess if they get 2 cards of the same rank in a row.
+//         data->higherOrLower = 73;
+//     }       
+
+//     data->roundIndex++;
+                
+//             if (data->threeCorrectGuessesInARow == 3)
+//             {
+//                data->scripAmount += 25;
+//                data->threeCorrectGuessesInARow = 0;
+//             }
+//         }  
+//     }    
+// }
 
 
 
-         bool pickedCardRankIsHigher = pickedCardRank > currentlyShownCardRank;
-         bool pickedCardRankIsLower = pickedCardRank < currentlyShownCardRank;
 
-         if (playerPressedUp == true && playerPressedDown == true)
-         {
-             playerPressedUp = true;
-             playerPressedDown = false;
-         }
 
-         if(playerPressedUp == true || playerPressedDown == true)
-         {
-            if (playerPressedUp == true && (pickedCardRankIsHigher == true || data->cards[data->roundIndex + 1].isAce == true) && pickedCardRank != currentlyShownCardRank)
-            {
-                // Player guessed right!
 
-                data->luckyTokenAmount++;
-                data->scripAmount += (data->scripAmountBetted * data->equalCardBonus);
-                data->equalCardBonus = 1;
-                data->threeCorrectGuessesInARow++;
-
-                data->higherOrLower = 70;
-            }
-            if (playerPressedUp == true && (pickedCardRankIsHigher == false && data->cards[data->roundIndex + 1].isAce == false) && pickedCardRank != currentlyShownCardRank)
-            {
-                // Player guessed wrong!
-
-                data->scripAmount -= (data->scripAmountBetted * data->equalCardBonus);
-                data->equalCardBonus = 1;
-                data->threeCorrectGuessesInARow = 0;
-
-                data->higherOrLower = 72;
-            }
-            else if (playerPressedDown == true && (pickedCardRankIsLower == true || data->cards[data->roundIndex].isAce == true) && pickedCardRank != currentlyShownCardRank)
-            {
-                // Player guessed right!
-
-                data->luckyTokenAmount++;
-                data->scripAmount += (data->scripAmountBetted * data->equalCardBonus);
-                data->equalCardBonus = 1;
-                data->threeCorrectGuessesInARow++;
-
-                data->higherOrLower = 71;
-            }
-            else if (playerPressedDown == true && (pickedCardRankIsLower == false && data->cards[data->roundIndex].isAce == false) && pickedCardRank != currentlyShownCardRank)
-            {
-                // Player guessed wrong!
-
-                data->scripAmount -= (data->scripAmountBetted * data->equalCardBonus);
-                data->equalCardBonus = 1;
-                data->threeCorrectGuessesInARow = 0;
-
-                data->higherOrLower = 72;
-            }
-            else if (pickedCardRank == currentlyShownCardRank)
-            {
-                    data->equalCardBonus = 2; // Player gets a bonus on their next guess if they get 2 cards of the same rank in a row.
-
-                    data->higherOrLower = 73;
-                }
-                data->roundIndex++;
-            }  
-            if (data->threeCorrectGuessesInARow == 3)
-            {
-                data->scripAmount += 25;
-                data->threeCorrectGuessesInARow = 0;
-            }
-        }
-    }
-    
-    if (data->roundIndex > 50 || data->luckyTokenAmount >= data->quotaOfTokensRequiredToWin)
+    if (data->luckyTokenAmount >= data->quotaOfTokensRequiredToWin)
     {
-       data->levelIndex++;
-       data->roundIndex = 0;
-       data->luckyTokenAmount = 0;
-       data->quotaOfTokensRequiredToWin += 10;
-       ShuffleDeck(data);
-      // data->levelDifficultyModifier += 10;
+     data->levelIndex++;
+     data->shopIndex++;
+     data->roundIndex = 0;
+     data->luckyTokenAmount = 0;
+     data->scripAmount = 100;
+     data->quotaOfTokensRequiredToWin += 5;
+     ShuffleDeck(data);
     }
-         
-        
 
-       
+ if (data->shopIndex == 3)
+ {
+    data->timeToGoToTheShop = true;
+ }
+
+if (data->timeToGoToTheShop == true)
+{
+    bool pickedPerk1 = KeyPressed(&data->input, SDL_SCANCODE_1);
+    bool pickedPerk2 = KeyPressed(&data->input, SDL_SCANCODE_2);
+    bool pickedPerk3 = KeyPressed(&data->input, SDL_SCANCODE_3);
+
+    if (pickedPerk1 == true || pickedPerk2 == true || pickedPerk3 == true)
+    {
+    
+        if (pickedPerk1 == true && pickedPerk2 == false && pickedPerk3 == false)
+        {
+          ActivatePerk(data, 0);
+        }
+    
+        else if (pickedPerk1 == false && pickedPerk2 == true && pickedPerk3 == false)
+        {
+          ActivatePerk(data, 1);
+        }
+    
+        else if (pickedPerk1 == false && pickedPerk2 == false && pickedPerk3 == true) 
+        {
+          ActivatePerk(data, 2);  
+        } 
+
+    ShufflePerksAvailableInShop(data);
+
+    int i2 = 0;
+
+    for (int i = 0; i < data->AMOUNT_OF_PERKS_IN_GAME; ++i)
+    {
+       if (data->perksAvailableInShop[i].isActiveForPlayer == false && i2 < data->AMOUNT_OF_PERKS_PLAYER_CAN_HAVE_AT_ONCE)
+       {          
+                data->perksShownToPlayerInShop[i2].spriteID = data->perksAvailableInShop[i].spriteID;
+                data->perksShownToPlayerInShop[i2].name = data->perksAvailableInShop[i].name;
+                data->perksShownToPlayerInShop[i2].isActiveForPlayer = data->perksAvailableInShop[i].isActiveForPlayer;        
+            
+            i2++;
+       }
+    }
+    
+     data->timeToGoToTheShop = false;
+     data->shopIndex = 0;
+    }
+
+
+}   
 
        
 
@@ -530,16 +856,35 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
 // int deck_y = data->cards->has_been_played = false;
     
     SDL_FRect card_pos3 {16, 256, 200, 300};
-    SDL_FRect card_pos {1125, 75, 300, 400};
-    SDL_FRect card_pos2 {600, 0, 500, 500};
-    SDL_FRect card_pos4 {0, 0, 1920, 1080};
+    
+    SDL_FRect cardInPlayersHand_pos {300, 650, 200, 200};
+    SDL_FRect cardInPlayersHand_pos2 {450, 650, 200, 200};
+    SDL_FRect cardInPlayersHand_pos3 {600, 650, 200, 200};
+    SDL_FRect cardInPlayersHand_pos4 {750, 650, 200, 200};
+    SDL_FRect cardInPlayersHand_pos5 {900, 650, 200, 200};
+
+    SDL_FRect middleCard_pos {600, 350, 200, 200};
+
+    SDL_FRect cardInOpponentsHand_pos {300, 50, 200, 200};
+    SDL_FRect cardInOpponentsHand_pos2 {450, 50, 200, 200};
+    SDL_FRect cardInOpponentsHand_pos3 {600, 50, 200, 200};
+    SDL_FRect cardInOpponentsHand_pos4 {750, 50, 200, 200};
+    SDL_FRect cardInOpponentsHand_pos5 {900, 50, 200, 200};
+
+    SDL_FRect layoutTest {0, 0, 1920, 1080};
     SDL_FRect card_pos5 {0, 0, 1920, 1080};
     SDL_FRect card_pos6 {0, 0, 1920, 1080};
-    
 
+    SDL_FRect level_pos {0, 0, 150, 150};
+    SDL_FRect shop_pos {0, 0, 1920, 1080};
 
+    SDL_FRect perk_1_pos {300, 800, 300, 300};    
+    SDL_FRect perk_2_pos {600, 800, 300, 300};
+    SDL_FRect perk_3_pos {900, 800, 300, 300};
 
-
+    SDL_FRect perk_above_1_pos {300, 500, 300, 300};    
+    SDL_FRect perk_above_2_pos {600, 500, 300, 300};
+    SDL_FRect perk_above_3_pos {900, 500, 300, 300};
 
 
 
@@ -1093,15 +1438,75 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
 
 
    
-    SDL_RenderTexture(renderer, GetSprite((SPRITE_ID::layoutTest), data->spriteBuffer)->texture, NULL, &card_pos4);
-    SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)(data->drawTheCorrectCardOnScreen + 1), data->spriteBuffer)->texture, NULL, &card_pos);
-   // if (data->roundIndex > 0)
-   // {
-   //    SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)(data->drawTheCorrectCardOnScreen + 1), data->spriteBuffer)->texture, NULL, &card_pos3);
-   
-   //    // Jag måste kolla var någonstans den är i Arrayen
-   // }
-    SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)(data->higherOrLower), data->spriteBuffer)->texture, NULL, &card_pos2);
+    SDL_RenderTexture(renderer, GetSprite((SPRITE_ID::layoutTest), data->spriteBuffer)->texture, NULL, &layoutTest);
+   // SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)(data->drawTheCorrectCardOnScreen + 1), data->spriteBuffer)->texture, NULL, &card_pos);
+   // SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)(data->higherOrLower), data->spriteBuffer)->texture, NULL, &card_pos2);
+
+
+
+
+
+
+     SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)(data->drawTheCorrectCardOnScreen + 1), data->spriteBuffer)->texture, NULL, &cardInPlayersHand_pos);
+     SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)(data->drawTheCorrectCardOnScreen + 1), data->spriteBuffer)->texture, NULL, &cardInPlayersHand_pos2);
+     SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)(data->drawTheCorrectCardOnScreen + 1), data->spriteBuffer)->texture, NULL, &cardInPlayersHand_pos3);
+     SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)(data->drawTheCorrectCardOnScreen + 1), data->spriteBuffer)->texture, NULL, &cardInPlayersHand_pos4);
+     SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)(data->drawTheCorrectCardOnScreen + 1), data->spriteBuffer)->texture, NULL, &cardInPlayersHand_pos5);
+     
+     SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)(data->drawTheCorrectCardOnScreen + 1), data->spriteBuffer)->texture, NULL, &middleCard_pos);
+
+     SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)(data->drawTheCorrectCardOnScreen + 1), data->spriteBuffer)->texture, NULL, &cardInOpponentsHand_pos);
+     SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)(data->drawTheCorrectCardOnScreen + 1), data->spriteBuffer)->texture, NULL, &cardInOpponentsHand_pos2);
+     SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)(data->drawTheCorrectCardOnScreen + 1), data->spriteBuffer)->texture, NULL, &cardInOpponentsHand_pos3);
+     SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)(data->drawTheCorrectCardOnScreen + 1), data->spriteBuffer)->texture, NULL, &cardInOpponentsHand_pos4);
+     SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)(data->drawTheCorrectCardOnScreen + 1), data->spriteBuffer)->texture, NULL, &cardInOpponentsHand_pos5);
+
+
+
+
+
+
+    
+
+    switch (data->levelIndex)
+    {
+    case 1:
+        SDL_RenderTexture(renderer, GetSprite((SPRITE_ID::Level_1), data->spriteBuffer)->texture, NULL, &level_pos);
+        break;
+
+    case 2:
+        SDL_RenderTexture(renderer, GetSprite((SPRITE_ID::Level_2), data->spriteBuffer)->texture, NULL, &level_pos);
+        break;
+
+    case 3:
+        SDL_RenderTexture(renderer, GetSprite((SPRITE_ID::Level_3), data->spriteBuffer)->texture, NULL, &level_pos);
+        break;
+    
+    case 4:
+        SDL_RenderTexture(renderer, GetSprite((SPRITE_ID::Level_4), data->spriteBuffer)->texture, NULL, &level_pos);
+        break;
+
+    case 5:
+        SDL_RenderTexture(renderer, GetSprite((SPRITE_ID::Level_5), data->spriteBuffer)->texture, NULL, &level_pos);
+        break;
+    
+    case 6:
+        SDL_RenderTexture(renderer, GetSprite((SPRITE_ID::Level_6), data->spriteBuffer)->texture, NULL, &level_pos);
+        break;
+    
+    case 7:
+        SDL_RenderTexture(renderer, GetSprite((SPRITE_ID::Level_7), data->spriteBuffer)->texture, NULL, &level_pos);
+        break;
+    
+    case 8:
+        SDL_RenderTexture(renderer, GetSprite((SPRITE_ID::Level_8), data->spriteBuffer)->texture, NULL, &level_pos);
+        break;
+        
+    case 9:
+        SDL_RenderTexture(renderer, GetSprite((SPRITE_ID::Level_9), data->spriteBuffer)->texture, NULL, &level_pos);
+        break;
+    }
+    
     
     
 
@@ -1120,15 +1525,28 @@ int cols = (s->sprite_count_x < 1) ? 1 : s->sprite_count_x; //I think this is fo
         SDL_RenderTexture(renderer, s->texture, &src, &b->rect);        //Where and how big button
     }
 
-    if (data->scripAmount <= 0)
+
+
+    if (data->roundIndex > 50 || (data->scripAmount <= 0 && data->luckyTokenAmount <= 0))
     {
        SDL_RenderTexture(renderer, GetSprite((SPRITE_ID::GameOverScreen), data->spriteBuffer)->texture, NULL, &card_pos5); 
     }
-    if (data->luckyTokenAmount >= data->quotaOfTokensRequiredToWin && data->levelIndex == 3)
+    // if (data->levelIndex >= 4)
+    // {
+    //    SDL_RenderTexture(renderer, GetSprite((SPRITE_ID::VictoryScreen), data->spriteBuffer)->texture, NULL, &card_pos6); 
+    // }
+    if (data->timeToGoToTheShop == true)
     {
-       SDL_RenderTexture(renderer, GetSprite((SPRITE_ID::VictoryScreen), data->spriteBuffer)->texture, NULL, &card_pos6); 
+       SDL_RenderTexture(renderer, GetSprite((SPRITE_ID::ShopScreen), data->spriteBuffer)->texture, NULL, &shop_pos);  
+
+       SDL_RenderTexture(renderer, GetSprite((SPRITE_ID::ShopPerk1), data->spriteBuffer)->texture, NULL, &perk_1_pos); 
+       SDL_RenderTexture(renderer, GetSprite((SPRITE_ID::ShopPerk2), data->spriteBuffer)->texture, NULL, &perk_2_pos);
+       SDL_RenderTexture(renderer, GetSprite((SPRITE_ID::ShopPerk3), data->spriteBuffer)->texture, NULL, &perk_3_pos);
+
+       SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)(data->perksShownToPlayerInShop[0].spriteID), data->spriteBuffer)->texture, NULL, &perk_above_1_pos); 
+       SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)(data->perksShownToPlayerInShop[1].spriteID), data->spriteBuffer)->texture, NULL, &perk_above_2_pos);
+       SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)(data->perksShownToPlayerInShop[2].spriteID), data->spriteBuffer)->texture, NULL, &perk_above_3_pos);       
     }
-    
 
      // SDL_RenderTexture(renderer, GetSprite(SPRITE_ID::Ace_of_diamond, data->spriteBuffer)->texture, NULL, &card_pos); card_pos.x += card_pos.w;
      // SDL_RenderTexture(renderer, GetSprite(SPRITE_ID::Ace_of_diamond, data->spriteBuffer)->texture, NULL, &card_pos); card_pos.x += card_pos.w;
