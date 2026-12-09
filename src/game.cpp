@@ -19,6 +19,7 @@
 #include "spriteLibrary.h"
 #include "card.h"
 #include "panel.h"
+#include "shop.h"
 #include "convertControl.h"
 #include <emmintrin.h>
 #include <iostream>
@@ -176,11 +177,24 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
   
   }
 
-
-
+void OnLevelCleared(GameData* data){
+    data->levelIndex++;
+    data->roundIndex = 0;
+    data->luckyTokenAmount = 0;
+    data->scripAmount = 100;
+    data->quotaOfTokensRequiredToWin += 5;
+    ShuffleDeck(data);
+    PlayRevealFlip(&data->cardFlip);   // första kortet på nya nivån flippar in
+    ShopOnLevelCleared(data);          // räknar nivån och öppnar butiken var tredje gång
+}
 
   void Update(GameData* data, float dt){
     EditorData* editorData = &data->editor_data;
+
+//TEST
+    if(KeyPressed(&data->input, SDL_SCANCODE_B)) OpenShop(data);               // öppnar butiken direkt
+    if(KeyPressed(&data->input, SDL_SCANCODE_N)) OnLevelCleared(data);         // simulerar en klarad nivå
+
 
     //EFFECTS
     UpdateParticles(data, dt);
@@ -348,13 +362,6 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
 
 
 
-        // bool playerPressedUp = data->buttons[0].is_active;
-        // bool playerPressedDown = KeyPressed(&data->input, SDL_SCANCODE_DOWN);
-
-
-        
-         //bool playerPressedUp = KeyPressed(&data->input, SDL_SCANCODE_UP);
-         //bool playerPressedDown = KeyPressed(&data->input, SDL_SCANCODE_DOWN);
 
          bool playerPressedUp   = KeyPressed(&data->input, SDL_SCANCODE_UP)   || data->pendingGuess == 1;
          bool playerPressedDown = KeyPressed(&data->input, SDL_SCANCODE_DOWN) || data->pendingGuess == 2;
@@ -445,6 +452,10 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
                 }
                 data->roundIndex++;
 
+    if(data->timeToGoToTheShop == false && data->luckyTokenAmount >= data->quotaOfTokensRequiredToWin){
+        OnLevelCleared(data);
+    }
+
 //TEST
     std::cout << "roundIndex=" << data->roundIndex << " rank=" << data->cards[data->roundIndex].rank << std::endl;
 
@@ -454,6 +465,9 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
         }
     }
 
+    if(data->timeToGoToTheShop){
+        data->pendingGuess = 0;   // inga gissningar medan butiken är öppen
+    }
    
 data->pendingGuess = 0; //Stops buttons from working when game over.
          
