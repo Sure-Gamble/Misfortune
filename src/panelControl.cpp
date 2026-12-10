@@ -20,23 +20,20 @@ static void SetDigits5(ValueBox* d1, ValueBox* d2, ValueBox* d3, ValueBox* d4, V
 void UpdatePanelButtons(GameData *data, float mx, float my, bool mouseDown, bool mousePressedNow, bool mouseReleasedNow){
 	if(data->mainPanel == nullptr) return;
 
-  	BetPanel* b = &data->mainPanel->betPanel;
-  	SidePanel* s = &data->mainPanel->sidePanel;
+	if(data->timeToGoToTheShop) return;   // inga klick medan butiken är öppen
 
-  	Button* panelButtons[] = {
-  		&b->value_1_button,
-  		&b->value_2_button,
-  		&b->value_3_button,
-  		&b->value_4_button,
-  		&b->reset_bet_button,
-  		&b->bet_scrip_button,
+	BetPanel*  b = &data->mainPanel->betPanel;
+	SidePanel* s = &data->mainPanel->sidePanel;
+	GamePanel* g = &data->mainPanel->gamePanel;
 
-  		&s->lucky_token_up,
-  		&s->lucky_token_down,
-  		&s->scrip_up,
-  		&s->scrip_down,
-  		&s->convert
-  	};
+	Button* panelButtons[] = {
+		&b->value_1_button, &b->value_2_button, &b->value_3_button, &b->value_4_button,
+		&b->reset_bet_button, &b->bet_scrip_button,
+		&s->lucky_token_up, &s->lucky_token_down, &s->scrip_up, &s->scrip_down, &s->convert,
+		&s->pay_off_1, &s->pay_off_2, &s->pay_off_3, &s->pay_off_4, &s->pay_off_5, &s->pay_off_6,   // NYTT
+		&g->higher_button, &g->lower_button                                                           // NYTT
+	};
+	
   	for(Button* btn : panelButtons){
   		UpdateButton(btn, data, mx, my,mouseDown, mousePressedNow, mouseReleasedNow);
   		//Istället för flera UpdateButton-funktioner
@@ -55,8 +52,10 @@ void UpdatePanelValues(GameData *data){
 //plånbok och betting
   b->token_value.value = data->luckyTokenAmount;
   b->scrip_value.value = data->scripAmount;
-  SetDigits5(&b->bet_int_1, &b->bet_int_2, &b->bet_int_3, &b->bet_int_4, &b->bet_int_5,
-             data->scripAmountBetted);
+	ValueBox* betBoxes[]   = { &b->bet_int_1, &b->bet_int_2, &b->bet_int_3, &b->bet_int_4, &b->bet_int_5 };
+	ValueBox* quotaBoxes[] = { &s->quota_int_1, &s->quota_int_2, &s->quota_int_3, &s->quota_int_4, &s->quota_int_5 };
+	SetValueBoxDigits(data->scripAmountBetted, betBoxes, 5);
+	SetValueBoxDigits(data->quotaOfTokensRequiredToWin, quotaBoxes, 5);
 
 
 	int tokens = data->convertSellTokens + data->convertBuyTokens;   // bara en av dem är större än 0

@@ -11,7 +11,9 @@
 #include "effects.h"
 #include "cardFlip.h"
 #include "converter.h"
-#include "shop.h"
+#include "gamePhase.h"
+//#include "shop.h"
+#include "perks.h"
 
 struct MainPanel;
 
@@ -92,8 +94,8 @@ struct GameData {
 
   static const int AMOUNT_OF_PERKS_IN_GAME = 12;
   static const int AMOUNT_OF_PERKS_PLAYER_CAN_HAVE_AT_ONCE = 3;
-  Perk perksAvailableInShop[AMOUNT_OF_PERKS_IN_GAME];               // hela listan, blandas
-  Perk perksShownToPlayerInShop[AMOUNT_OF_PERKS_PLAYER_CAN_HAVE_AT_ONCE];   // de tre som visas just nu
+  Perks perksAvailableInShop[AMOUNT_OF_PERKS_IN_GAME];               // hela listan, blandas
+  Perks perksShownToPlayerInShop[AMOUNT_OF_PERKS_PLAYER_CAN_HAVE_AT_ONCE];   // de tre som visas just nu
   
   bool perkDaredevilActiveForPlayer= false;
   bool perkPadishahActiveForPlayer =  false;
@@ -107,5 +109,14 @@ struct GameData {
   bool testPerk10ActiveForPlayer = false;
   bool testPerk11ActiveForPlayer = false;
   bool testPerk12ActiveForPlayer = false;
+
+//PhaseStuff
+  GamePhase     phase        = GamePhase::INTRO;
+  GameplayPhase gameplayPhase = GameplayPhase::DISCARD;
+  float         phaseTimer   = 0.0f;   // sekunder sedan fasen började
+  int           betRound     = 0;      // 0 = första insatsen, 1 = andra
+  bool          paused       = false;
+
+
  };
 

@@ -1,53 +1,72 @@
-//shop.cpp
-
+// shop.cpp
 #include "shop.h"
 #include "gameState.h"
 #include "spriteLibrary.h"
 #include "input.h"
+#include "rendering.h"
 #include "SDL3/SDL_scancode.h"
 #include <algorithm>
 #include <chrono>
+#include <cstdio>
 #include <random>
 
 using namespace std;
 
-static const int PERK_COUNT = 12;	// ska vara samma som AMOUNT_OF_PERKS_IN_GAME
+static const int PERK_COUNT = 12;               // ska vara samma som AMOUNT_OF_PERKS_IN_GAME
+static const int DEFAULT_PERK_COST = 100;       // pris för alla perks tills de får egna
+
 static_assert(PERK_COUNT == GameData::AMOUNT_OF_PERKS_IN_GAME, "Perk-listan i shop.cpp måste vara lika lång som AMOUNT_OF_PERKS_IN_GAME");
 
+// Startvärden. GameData ligger i en arena, så vi sätter allt uttryckligen.
 void InitShop(GameData* data){
     data->timeToGoToTheShop = false;
     data->shopIndex = 0;
 
-    data->perkDaredevilActiveForPlayer 	= false;
-    data->perkPadishahActiveForPlayer 	= false;
+    data->perkDaredevilActiveForPlayer = false;
+    data->perkPadishahActiveForPlayer = false;
     data->perkHeartattackActiveForPlayer = false;
-    data->testPerk4ActiveForPlayer 		= false;
-    data->testPerk5ActiveForPlayer 		= false;
-    data->testPerk6ActiveForPlayer 		= false;
-    data->testPerk7ActiveForPlayer 		= false;
-    data->testPerk8ActiveForPlayer 		= false;
-    data->testPerk9ActiveForPlayer 		= false;
-    data->testPerk10ActiveForPlayer 	= false;
-    data->testPerk11ActiveForPlayer 	= false;
-    data->testPerk12ActiveForPlayer 	= false;
+    data->testPerk4ActiveForPlayer = false;
+    data->testPerk5ActiveForPlayer = false;
+    data->testPerk6ActiveForPlayer = false;
+    data->testPerk7ActiveForPlayer = false;
+    data->testPerk8ActiveForPlayer = false;
+    data->testPerk9ActiveForPlayer = false;
+    data->testPerk10ActiveForPlayer = false;
+    data->testPerk11ActiveForPlayer = false;
+    data->testPerk12ActiveForPlayer = false;
 
-    // Samma tolv perks som i kollegans Initialize(). Numren är PLATSHÅLLARE (se punkt 1 ovan).
-    static const int   perkSpriteIDs[PERK_COUNT] = { 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92 };
-    static const char* perkNames[PERK_COUNT]     = { "Daredevil", "Padishah", "Heartattack", "test4", "test5", "test6",
-                                                     "test7", "test8", "test9", "test10", "test11", "test12" };
-for(int i = 0; i < PERK_COUNT; i++){
-    data->perksAvailableInShop[i].spriteID = perkSpriteIDs[i];
-    data->perksAvailableInShop[i].name = perkNames[i];
-    data->perksAvailableInShop[i].isActiveForPlayer = false;
-}
+    static const int perkSpriteIDs[PERK_COUNT] = {
+        (int)SPRITE_ID::Perk_Daredevil,
+        (int)SPRITE_ID::Perk_Padishah,
+        (int)SPRITE_ID::Perk_Heartattack,
+        (int)SPRITE_ID::TestPerk4,
+        (int)SPRITE_ID::TestPerk5,
+        (int)SPRITE_ID::TestPerk6,
+        (int)SPRITE_ID::TestPerk7,
+        (int)SPRITE_ID::TestPerk8,
+        (int)SPRITE_ID::TestPerk9,
+        (int)SPRITE_ID::TestPerk10,
+        (int)SPRITE_ID::TestPerk11,
+        (int)SPRITE_ID::TestPerk12,
+    };
+    static const char* perkNames[PERK_COUNT] = {
+        "Daredevil", "Padishah", "Heartattack", "test4", "test5", "test6",
+        "test7", "test8", "test9", "test10", "test11", "test12"
+    };
 
-ShufflePerksAvailableInShop(data);
+    for(int i = 0; i < PERK_COUNT; ++i){
+        data->perksAvailableInShop[i].spriteID = perkSpriteIDs[i];
+        data->perksAvailableInShop[i].name = perkNames[i];
+        data->perksAvailableInShop[i].isActiveForPlayer = false;
+    }
 
-// De tre första efter blandningen visas i butiken
-for(int i = 0; i < data->AMOUNT_OF_PERKS_PLAYER_CAN_HAVE_AT_ONCE; ++i){
-    data->perksShownToPlayerInShop[i].spriteID = data->perksAvailableInShop[i].spriteID;
-    data->perksShownToPlayerInShop[i].name = data->perksAvailableInShop[i].name;
-    data->perksShownToPlayerInShop[i].isActiveForPlayer = data->perksAvailableInShop[i].isActiveForPlayer;
+    ShufflePerksAvailableInShop(data);
+
+    // De tre första efter blandningen visas i butiken
+    for(int i = 0; i < data->AMOUNT_OF_PERKS_PLAYER_CAN_HAVE_AT_ONCE; ++i){
+        data->perksShownToPlayerInShop[i].spriteID = data->perksAvailableInShop[i].spriteID;
+        data->perksShownToPlayerInShop[i].name = data->perksAvailableInShop[i].name;
+        data->perksShownToPlayerInShop[i].isActiveForPlayer = data->perksAvailableInShop[i].isActiveForPlayer;
     }
 }
 
@@ -64,37 +83,31 @@ void ActivatePerk(GameData* data, int choice){
     int id = data->perksShownToPlayerInShop[choice].spriteID;
 
     switch(id){
-        case 81: data->perkDaredevilActiveForPlayer = true;
-        	break;
-        case 82: data->perkPadishahActiveForPlayer = true;
-        	break;
-        case 83: data->perkHeartattackActiveForPlayer = true;
-        	break;
-        case 84: data->testPerk4ActiveForPlayer = true;
-        	break;
-        case 85: data->testPerk5ActiveForPlayer = true;
-        	break;
-        case 86: data->testPerk6ActiveForPlayer = true;
-        	break;
-        case 87: data->testPerk7ActiveForPlayer = true;
-        	break;
-        case 88: data->testPerk8ActiveForPlayer = true;
-        	break;
-        case 89: data->testPerk9ActiveForPlayer = true;
-        	break;
-        case 90: data->testPerk10ActiveForPlayer = true;
-        	break;
-        case 91: data->testPerk11ActiveForPlayer = true;
-        	break;
-        case 92: data->testPerk12ActiveForPlayer = true;
-        	break;
+        case (int)SPRITE_ID::Perk_Daredevil:   data->perkDaredevilActiveForPlayer   = true; break;
+        case (int)SPRITE_ID::Perk_Padishah:    data->perkPadishahActiveForPlayer    = true; break;
+        case (int)SPRITE_ID::Perk_Heartattack: data->perkHeartattackActiveForPlayer = true; break;
+        case (int)SPRITE_ID::TestPerk4:  data->testPerk4ActiveForPlayer  = true; break;
+        case (int)SPRITE_ID::TestPerk5:  data->testPerk5ActiveForPlayer  = true; break;
+        case (int)SPRITE_ID::TestPerk6:  data->testPerk6ActiveForPlayer  = true; break;
+        case (int)SPRITE_ID::TestPerk7:  data->testPerk7ActiveForPlayer  = true; break;
+        case (int)SPRITE_ID::TestPerk8:  data->testPerk8ActiveForPlayer  = true; break;
+        case (int)SPRITE_ID::TestPerk9:  data->testPerk9ActiveForPlayer  = true; break;
+        case (int)SPRITE_ID::TestPerk10: data->testPerk10ActiveForPlayer = true; break;
+        case (int)SPRITE_ID::TestPerk11: data->testPerk11ActiveForPlayer = true; break;
+        case (int)SPRITE_ID::TestPerk12: data->testPerk12ActiveForPlayer = true; break;
     }
 
-    // ENDA ÄNDRINGEN mot Daniels logik: markera rätt perk i listan.
-    // Förut stod perksAvailableInShop[choice], men choice är platsen i butiken och inte platsen i listan.
-    // Det stämde bara första gången, innan listan blandats om.
+    // Markera rätt perk i listan (choice är platsen i butiken, inte platsen i listan)
     for(int i = 0; i < PERK_COUNT; ++i){
         if(data->perksAvailableInShop[i].spriteID == id) data->perksAvailableInShop[i].isActiveForPlayer = true;
+    }
+}
+
+int GetPerkCost(int spriteID){
+    switch(spriteID){
+        // Individuella priser läggs in här, en rad per perk, t.ex.:
+        // case (int)SPRITE_ID::Perk_Daredevil: return 150;
+        default: return DEFAULT_PERK_COST;
     }
 }
 
@@ -111,6 +124,13 @@ void ShopOnLevelCleared(GameData* data){
 void UpdateShop(GameData* data){
     if(data->timeToGoToTheShop == false) return;
 
+    // Hoppa över butiken utan att köpa något
+    if(KeyPressed(&data->input, SDL_SCANCODE_SPACE)){
+        data->timeToGoToTheShop = false;
+        data->shopIndex = 0;
+        return;
+    }
+
     bool pickedPerk1 = KeyPressed(&data->input, SDL_SCANCODE_1);
     bool pickedPerk2 = KeyPressed(&data->input, SDL_SCANCODE_2);
     bool pickedPerk3 = KeyPressed(&data->input, SDL_SCANCODE_3);
@@ -121,6 +141,13 @@ void UpdateShop(GameData* data){
     else if(!pickedPerk1 && !pickedPerk2 && pickedPerk3) choice = 2;
 
     if(choice == -1) return;   // ingen (eller flera samtidigt): butiken står kvar öppen
+
+    // Kostnaden. Har spelaren inte råd händer ingenting och butiken står kvar öppen.
+    int cost = GetPerkCost(data->perksShownToPlayerInShop[choice].spriteID);
+    if(data->scripAmount < cost) return;
+
+    data->scripAmount -= cost;
+    if(data->scripAmountBetted > data->scripAmount) data->scripAmountBetted = data->scripAmount;
 
     ActivatePerk(data, choice);
     ShufflePerksAvailableInShop(data);
@@ -143,7 +170,6 @@ void UpdateShop(GameData* data){
 void DrawShop(GameData* data, SDL_Renderer* renderer){
     if(data->timeToGoToTheShop == false) return;
 
-    // Samma rektanglar som i kollegans Draw(), hårdkodade för 1920 x 1080
     SDL_FRect shop_pos { 0, 0, 1920, 1080 };
     SDL_FRect perk_pos[3]       = { {300, 800, 300, 300}, {600, 800, 300, 300}, {900, 800, 300, 300} };   // ramarna
     SDL_FRect perk_above_pos[3] = { {300, 500, 300, 300}, {600, 500, 300, 300}, {900, 500, 300, 300} };   // perk-bilderna
@@ -153,7 +179,38 @@ void DrawShop(GameData* data, SDL_Renderer* renderer){
 
     for(int i = 0; i < 3; ++i){
         SDL_RenderTexture(renderer, GetSprite(frames[i], data->spriteBuffer)->texture, NULL, &perk_pos[i]);
-        SDL_Texture* perkTex = GetSprite((SPRITE_ID)(data->perksShownToPlayerInShop[i].spriteID), data->spriteBuffer)->texture;
+
+        int id   = data->perksShownToPlayerInShop[i].spriteID;
+        int cost = GetPerkCost(id);
+        bool canAfford = data->scripAmount >= cost;
+
+        SDL_Texture* perkTex = GetSprite((SPRITE_ID)id, data->spriteBuffer)->texture;
+        Uint8 shade = canAfford ? 255 : 110;                      // mörkare om spelaren inte har råd
+        SDL_SetTextureColorMod(perkTex, shade, shade, shade);
         SDL_RenderTexture(renderer, perkTex, NULL, &perk_above_pos[i]);
+        SDL_SetTextureColorMod(perkTex, 255, 255, 255);           // nollställ, texturen delas med andra ritningar
+
+        // Priset, mitt i ramen. y är textens överkant. Justera efter din bild.
+        char costText[16];
+        snprintf(costText, sizeof(costText), "%d", cost);
+        RenderText(&data->font, costText, renderer, nullptr,
+                   perk_pos[i].x + perk_pos[i].w / 2.0f, perk_pos[i].y + 40.0f, Alignment::Centered);
+    }
+}
+
+// En rad ikoner för perks spelaren har
+void DrawOwnedPerks(GameData* data, SDL_Renderer* renderer){
+    const float size   = 64.0f;     // storlek per ikon, i pixlar
+    const float startX = 380.0f;    // var raden börjar, x. Justera efter din layout
+    const float startY = 20.0f;     // var raden börjar, y
+
+    int shown = 0;                  // antal ikoner ritade hittills
+    for(int i = 0; i < PERK_COUNT; ++i){
+        if(!data->perksAvailableInShop[i].isActiveForPlayer) continue;   // bara perks spelaren har
+
+        SDL_FRect r { startX + shown * (size + 8.0f), startY, size, size };
+        SDL_Texture* tex = GetSprite((SPRITE_ID)data->perksAvailableInShop[i].spriteID, data->spriteBuffer)->texture;
+        SDL_RenderTexture(renderer, tex, NULL, &r);
+        shown++;
     }
 }
