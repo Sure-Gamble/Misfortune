@@ -8,19 +8,20 @@
 #include "SDL3/SDL_video.h"
 #include "audioSystem.h"
 #include "button.h"
+#include "card.h"
+#include "convertControl.h"
 #include "dev_gui.h"
 #include "effects.h"
 #include "fontLibrary.h"
 #include "gameState.h"
-#include "panelControl.h"
 #include "imgui/imgui.h"
 #include "imgui/imgui_internal.h"
 #include "input.h"
-#include "spriteLibrary.h"
-#include "card.h"
 #include "panel.h"
+#include "panelControl.h"
+#include "perkEffects.h"
+#include "spriteLibrary.h"
 #include "shop.h"
-#include "convertControl.h"
 #include <emmintrin.h>
 #include <iostream>
 #include <random>
@@ -35,6 +36,33 @@ void StartCardReveal(GameData* data){
     data->cardFlip.startOffsetX = g->covererd_card_icon_rect.x - g->open_card_icon_rect.x;
     data->cardFlip.startOffsetY = g->covererd_card_icon_rect.y - g->open_card_icon_rect.y;
     PlayRevealFlip(&data->cardFlip);
+}
+
+void OnCorrectGuess(GameData* data){
+    int  winnings = data->scripAmountBetted * data->equalCardBonus;   // räknas ut INNAN bonusen nollställs
+    bool jackpot  = (data->equalCardBonus == 2);                      // två lika kort i rad, sedan rätt gissning
+
+    data->luckyTokenAmount++;
+    data->scripAmount += winnings;
+    data->equalCardBonus = 1;
+    data->threeCorrectGuessesInARow++;
+
+    //EFFECTS
+    SpawnBurst(data, 1275, 275, 40);              // explosion från kortets mitt
+    if(jackpot){
+        data->jackpotTimer = 2.0f;                // JACKPOTT blinkar i 2 sekunder
+        SpawnBurst(data, 960, 500, 80);           // extra stor explosion
+    }
+
+    PerksOnCorrectGuess(data, winnings, data->cards[data->roundIndex + 1]);   // kortet som just drogs
+}
+
+void OnInCorrectGuess(GameData* data){
+    data->scripAmount -= data->scripAmountBetted * data->equalCardBonus;
+    data->equalCardBonus = 1;
+    data->threeCorrectGuessesInARow = 0;
+
+    PerksOnIncorrectGuess(data);
 }
 
 extern "C" {
@@ -83,6 +111,12 @@ extern "C" {
   data->threeCorrectGuessesInARow = 0;
   data->levelIndex = 1;
   InitShop(data);
+
+  //Test av perk
+#ifdef _DEBUG   // TEST-TOOLS: bara i debugbygget
+    data->perkDaredevilActiveForPlayer = true;
+#endif
+
 
   //FLIPP
   ResetFlip(&data->cardFlip);
@@ -194,8 +228,10 @@ void OnLevelCleared(GameData* data){
     EditorData* editorData = &data->editor_data;
 
 //TEST
+#ifdef _DEBUG   // TEST-TOOLS
     if(KeyPressed(&data->input, SDL_SCANCODE_B)) OpenShop(data);               // öppnar butiken direkt
     if(KeyPressed(&data->input, SDL_SCANCODE_N)) OnLevelCleared(data);         // simulerar en klarad nivå
+#endif
 
 
     //EFFECTS
@@ -366,81 +402,43 @@ void OnLevelCleared(GameData* data){
             {
                 // Player guessed right!
 
-                data->luckyTokenAmount++;
-                data->scripAmount += (data->scripAmountBetted * data->equalCardBonus);
-
-                //EFFECTS
-                SpawnBurst(data, 1275, 275, 40);   // explosion från kortets mitt (card_pos = {1125, 75, 300, 400})
-                if(data->equalCardBonus == 2){      // två lika kort i rad, sedan rätt gissning
-                    data->jackpotTimer = 2.0f;      // JACKPOTT blinkar i 2 sekunder
-                    SpawnBurst(data, 960, 500, 80); // extra stor explosion
-                    }
-
-
-                data->equalCardBonus = 1;
-
-                //data->higherOrLower = 72;
-                data->higherOrLower = (int)SPRITE_ID::Higher; 
+                OnCorrectGuess(data);
+                data->higherOrLower = (int)SPRITE_ID::Higher;
             }
             if (playerPressedUp == true && (pickedCardRankIsHigher == false && data->cards[data->roundIndex + 1].isAce == false) && pickedCardRank != currentlyShownCardRank)
             {
                 // Player guessed wrong!
 
-                data->scripAmount -= data->scripAmountBetted;
-                data->scripAmount -= (data->scripAmountBetted * data->equalCardBonus);  //Why two minus scrip?
-
-                data->equalCardBonus = 1;
-
-                //data->higherOrLower = 74;
+                OnInCorrectGuess(data);
                 data->higherOrLower = (int)SPRITE_ID::PlayerGuessedWrong;
             }
             else if (playerPressedDown == true && (pickedCardRankIsLower == true || data->cards[data->roundIndex].isAce == true) && pickedCardRank != currentlyShownCardRank)
             {
                 // Player guessed right!
 
-                data->luckyTokenAmount++;
-                data->scripAmount += (data->scripAmountBetted * data->equalCardBonus);
-
-                //EFFECTS
-                 SpawnBurst(data, 1275, 275, 40);   // explosion från kortets mitt (card_pos = {1125, 75, 300, 400})
-                if(data->equalCardBonus == 2){      // två lika kort i rad, sedan rätt gissning
-                    data->jackpotTimer = 2.0f;      // JACKPOTT blinkar i 2 sekunder
-                    SpawnBurst(data, 960, 500, 80); // extra stor explosion
-                }
-
-
-                data->equalCardBonus = 1;
-
-                //data->higherOrLower = 73;
-                data->higherOrLower = (int)SPRITE_ID::Lower; 
+                OnCorrectGuess(data);
+                data->higherOrLower = (int)SPRITE_ID::Lower;
             }
             else if (playerPressedDown == true && (pickedCardRankIsLower == false && data->cards[data->roundIndex].isAce == false) && pickedCardRank != currentlyShownCardRank)
             {
                 // Player guessed wrong!
 
-                data->scripAmount -= data->scripAmountBetted;
-                data->scripAmount -= (data->scripAmountBetted * data->equalCardBonus);  //Why two minus scrip?
-
-                data->equalCardBonus = 1;
-
-                //data->higherOrLower = 74;
+                OnInCorrectGuess(data);
                 data->higherOrLower = (int)SPRITE_ID::PlayerGuessedWrong;
             }
             else if (pickedCardRank == currentlyShownCardRank)
             {
                     data->equalCardBonus = 2; // Player gets a bonus on their next guess if they get 2 cards of the same rank in a row.
 
-                    //data->higherOrLower = 75;
                     data->higherOrLower = (int)SPRITE_ID::BothCardsWereEqual;
-                }
+            }
                 data->roundIndex++;
 
     if(data->timeToGoToTheShop == false && data->luckyTokenAmount >= data->quotaOfTokensRequiredToWin){
         OnLevelCleared(data);
     }
 
-//TEST
-    std::cout << "roundIndex=" << data->roundIndex << " rank=" << data->cards[data->roundIndex].rank << std::endl;
+
 
                 //FLIPP
                 PlayRevealFlip(&data->cardFlip);    //Nytt kort baksida till framsida
