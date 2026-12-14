@@ -66,6 +66,11 @@ namespace ElementLayout{
     
 }
 
+namespace Colors{
+    constexpr SDL_Color brown_1 = {77, 41, 34, 255};
+    constexpr SDL_Color brown_2 = {60, 27, 31, 255};
+}
+
 SDL_FRect GetElementRect(SDL_FRect parent, NormalizedRect element){
     return {
         parent.x + element.x * parent.w,
@@ -236,9 +241,9 @@ void RenderSidePanel(SidePanel* side_panel, SDL_Renderer* renderer, GameData* da
 
     RenderButton (&side_panel-> coin_slot_button, false, renderer);
 
-    ValueBox_Display(&side_panel->conversion_ratio, renderer, font, camera);
-    ValueBox_Display(&side_panel->token_convert, renderer, font, camera);
-    ValueBox_Display(&side_panel->scrip_convert, renderer, font, camera);
+    ValueBox_Display(&side_panel->conversion_ratio, renderer, font, Colors::brown_1, camera);
+    ValueBox_Display(&side_panel->token_convert, renderer, font, Colors::brown_1, camera);
+    ValueBox_Display(&side_panel->scrip_convert, renderer, font, Colors::brown_1, camera);
 
     RenderButton (&side_panel-> lucky_token_up, false, renderer);
 	RenderButton (&side_panel-> lucky_token_down, false, renderer);
@@ -273,7 +278,7 @@ void RenderSidePanel(SidePanel* side_panel, SDL_Renderer* renderer, GameData* da
     };
 
     for (int i = 0; i < 5; i++){
-        ValueBox_Display(quota_boxes[i], renderer, font, camera);
+        ValueBox_Display(quota_boxes[i], renderer, font, Colors::brown_1, camera);
     };
 
     //DebugDrawButtons(sidePanelButtons, 11, renderer);
@@ -360,8 +365,8 @@ void RenderBetPanel(BetPanel* bet_panel, SDL_Renderer* renderer, GameData* data,
     //SDL_RenderTexture(renderer, bet_panel->scrip_texture->texture, nullptr, &bet_panel->scrip_icon_rect);
     SDL_RenderTexture(renderer, bet_panel->prompt_bet_texture->texture, nullptr, &bet_panel->prompt_bet_rect);
 
-    ValueBox_Display(&bet_panel->token_value, renderer, font, camera);
-    ValueBox_Display(&bet_panel->scrip_value, renderer, font, camera);
+    ValueBox_Display(&bet_panel->token_value, renderer, font,  Colors::brown_1, camera);
+    ValueBox_Display(&bet_panel->scrip_value, renderer, font, Colors::brown_1, camera);
 
     //RenderButton (&bet_panel-> bet_scrip_button, false, renderer);
 	//RenderButton (&bet_panel-> reset_bet_button, false, renderer);
@@ -398,7 +403,7 @@ void RenderBetPanel(BetPanel* bet_panel, SDL_Renderer* renderer, GameData* data,
     };
 
     for (int i = 0; i < 5; i++){
-        ValueBox_Display(total_bet[i], renderer, font, camera);
+        ValueBox_Display(total_bet[i], renderer, font, Colors::brown_2, camera);
     };
 
     //DebugDrawButtons(betPanelButtons, 6, renderer);
