@@ -9,6 +9,7 @@
 #include "spriteLibrary.h"
 #include "card.h"
 #include "button.h"
+#include <vector>
 
 struct EditorData{
   float* fps_buffer;
@@ -39,14 +40,21 @@ struct GameData {
   Card cards[DECK_SIZE];
   
   static const int HAND_SIZE = 5;
+
   Card cardsInPlayersHand[HAND_SIZE];
+  int playersPlayedCard;
+
   Card cardsInOpponentsHand[HAND_SIZE];
-  
+  std::vector<Card> cardsInOpponentsHandVector;
+  int opponentsPlayedCard;
+
   Perks perksAvailableInShop[12];
   Perks perksShownToPlayerInShop[3];
 
   int roundIndex;
+  int deckIndex;
   int levelIndex;
+  int playerChoice;
   int drawTheCorrectCardOnScreen;
   int drawThePreviousCardOnScreen;
   int higherOrLower;

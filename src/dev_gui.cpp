@@ -96,6 +96,32 @@ void DEV::Draw(GameData* data, SDL_Renderer* renderer){
   ImGui::Text("perkDaredevilActiveForPlayer: %d", data->perkDaredevilActiveForPlayer);
   ImGui::Text("perkPadishahActiveForPlayer: %d", data->perkPadishahActiveForPlayer);
   ImGui::Text("perkHeartattackActiveForPlayer: %d", data->perkHeartattackActiveForPlayer);
+  ImGui::Text("cardsInPlayersHand[0].cardImageNumber: %d", data->cardsInPlayersHand[0].cardImageNumber);
+  ImGui::Text("cardsInPlayersHand[0].rank: %d", data->cardsInPlayersHand[0].rank);
+  ImGui::Text("cardsInPlayersHand[0].suit: %d", data->cardsInPlayersHand[0].suit);
+  ImGui::Text("cardsInPlayersHand[1].cardImageNumber: %d", data->cardsInPlayersHand[1].cardImageNumber);
+  ImGui::Text("cardsInPlayersHand[1].rank: %d", data->cardsInPlayersHand[1].rank);
+  ImGui::Text("cardsInPlayersHand[1].suit: %d", data->cardsInPlayersHand[1].suit);
+
+  ImGui::Text("cardsInOpponentsHand[0].cardImageNumber: %d", data->cardsInOpponentsHand[0].cardImageNumber);
+  ImGui::Text("cardsInOpponentsHand[0].rank: %d", data->cardsInOpponentsHand[0].rank);
+  ImGui::Text("cardsInOpponentsHand[0].suit: %d", data->cardsInOpponentsHand[0].suit);
+  ImGui::Text("cardsInOpponentsHand[1].cardImageNumber: %d", data->cardsInOpponentsHand[1].cardImageNumber);
+  ImGui::Text("cardsInOpponentsHand[1].rank: %d", data->cardsInOpponentsHand[1].rank);
+  ImGui::Text("cardsInOpponentsHand[1].suit: %d", data->cardsInOpponentsHand[1].suit);
+
+  ImGui::Text("data->cardsInOpponentsHandVector[0].rank: %d", data->cardsInOpponentsHandVector[0].rank);
+  ImGui::Text("data->cardsInOpponentsHandVector[0].suit: %d", data->cardsInOpponentsHandVector[0].suit);
+  ImGui::Text("data->cardsInOpponentsHandVector[1].rank: %d", data->cardsInOpponentsHandVector[1].rank);
+  ImGui::Text("data->cardsInOpponentsHandVector[1].suit: %d", data->cardsInOpponentsHandVector[1].suit);
+  ImGui::Text("data->cardsInOpponentsHandVector[2].rank: %d", data->cardsInOpponentsHandVector[2].rank);
+  ImGui::Text("data->cardsInOpponentsHandVector[2].suit: %d", data->cardsInOpponentsHandVector[2].suit);
+  ImGui::Text("data->cardsInOpponentsHandVector[3].rank: %d", data->cardsInOpponentsHandVector[3].rank);
+  ImGui::Text("data->cardsInOpponentsHandVector[3].suit: %d", data->cardsInOpponentsHandVector[3].suit);
+  ImGui::Text("data->cardsInOpponentsHandVector[4].rank: %d", data->cardsInOpponentsHandVector[4].rank);
+  ImGui::Text("data->cardsInOpponentsHandVector[4].suit: %d", data->cardsInOpponentsHandVector[4].suit);
+
+  ImGui::Text("drawTheCorrectCardOnScreen: %d", data->drawTheCorrectCardOnScreen);
 
   ImGui::End();
 
