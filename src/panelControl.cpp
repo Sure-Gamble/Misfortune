@@ -22,6 +22,7 @@ void UpdatePanelButtons(GameData *data, float mx, float my, bool mouseDown, bool
 
   	BetPanel* b = &data->mainPanel->betPanel;
   	SidePanel* s = &data->mainPanel->sidePanel;
+	GamePanel* g = &data->mainPanel->gamePanel;
 
   	Button* panelButtons[] = {
   		&b->value_1_button,
@@ -35,7 +36,10 @@ void UpdatePanelButtons(GameData *data, float mx, float my, bool mouseDown, bool
   		&s->lucky_token_down,
   		&s->scrip_up,
   		&s->scrip_down,
-  		&s->convert
+  		&s->convert,
+
+		&g->higher_button,
+		&g->lower_button,
   	};
   	for(Button* btn : panelButtons){
   		UpdateButton(btn, data, mx, my,mouseDown, mousePressedNow, mouseReleasedNow);

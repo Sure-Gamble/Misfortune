@@ -59,9 +59,9 @@ extern "C" {
 
 
     // Initialize Buttons
-    SetupButton(&data->buttons[0], ButtonType::HIGHER, data->spriteBuffer, SDL_FRect{1750, 540, 300, 120}, Alignment::Centered, nullptr, "");
-    SetupButton(&data->buttons[1], ButtonType::LOWER, data->spriteBuffer, SDL_FRect{1750, 660, 300, 120}, Alignment::Centered, nullptr, "");
-    data->buttonCount = 2;
+    //SetupButton(&data->buttons[0], ButtonType::HIGHER, data->spriteBuffer, SDL_FRect{1750, 540, 300, 120}, Alignment::Centered, nullptr, "");
+    //SetupButton(&data->buttons[1], ButtonType::LOWER, data->spriteBuffer, SDL_FRect{1750, 660, 300, 120}, Alignment::Centered, nullptr, "");
+    data->buttonCount = 20;
     data->prevMouseDown = false;    //start value
     data->higherOrLower = 0;        //start value
     data->pendingGuess = 0;
@@ -237,99 +237,7 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
 
          //UPDATE PANEL BUTTONS
 
-        for(int i = 0; i<data->buttonCount; i++)
-        {
-            UpdateButton(&data->buttons[i], data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
-        }
-        // Update the six pay-off buttons stored directly in SidePanel.
-        if (data->mainPanel && data->mainPanel->is_active) {
-            //UpdateButton(&sidePanel->pay_off_1, data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
-            //UpdateButton(&sidePanel->pay_off_2, data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
-            //UpdateButton(&sidePanel->pay_off_3, data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
-            //UpdateButton(&sidePanel->pay_off_4, data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
-            //UpdateButton(&sidePanel->pay_off_5, data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
-            //UpdateButton(&sidePanel->pay_off_6, data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
 
-            SidePanel* side = &data->mainPanel->sidePanel;
-            if (side->is_active)
-                {
-                    Button* sidePanelButtons[] = {
-                        &side->pay_off_1,
-                        &side->pay_off_2,
-                        &side->pay_off_3,
-                        &side->pay_off_4,
-                        &side->pay_off_5,
-                        &side->pay_off_6,
-                        &side->lucky_token_up,
-                        &side->lucky_token_down,
-                        &side->scrip_up,
-                        &side->scrip_down,
-                        &side->convert,
-                    };
-                for (Button* button : sidePanelButtons){
-                    UpdateButton(button, data, mx, my, mouseDown,
-                                mousePressedNow, mouseReleasedNow);
-                    }
-                }
-
-                ValueBox* quota_boxes[] = {
-                    &side-> quota_int_1,
-                    &side-> quota_int_2,
-                    &side-> quota_int_3,
-                    &side-> quota_int_4,
-                    &side-> quota_int_5,
-                };
-
-                SetValueBoxDigits(data->quotaOfTokensRequiredToWin, quota_boxes, 5);
-
-            }
-
-            GamePanel* game = &data->mainPanel->gamePanel;
-
-            if (game->is_active)
-            {
-                Button* gamePanelButtons[] = {
-                    &game->higher_button,
-                    &game->lower_button,
-                };
-
-                for (Button* button : gamePanelButtons)
-                {
-                    UpdateButton(button, data, mx, my, mouseDown,
-                                mousePressedNow, mouseReleasedNow);
-                }
-            }
-
-            BetPanel* bet = &data->mainPanel->betPanel;
-
-            if (bet->is_active)
-            {
-                Button* betPanelButtons[] = {
-                    &bet->bet_scrip_button,
-                    &bet->reset_bet_button,
-                    &bet->value_1_button,
-                    &bet->value_2_button,
-                    &bet->value_3_button,
-                    &bet->value_4_button,
-                };
-
-                for (Button* button : betPanelButtons)
-                {
-                    UpdateButton(button, data, mx, my, mouseDown,
-                                mousePressedNow, mouseReleasedNow);
-                }
-
-                ValueBox* total_bet[] = {
-                    &bet->bet_int_1,
-                    &bet->bet_int_2,
-                    &bet->bet_int_3,
-                    &bet->bet_int_4,
-                    &bet->bet_int_5,
-                };
-
-                SetValueBoxDigits(data->scripAmountBetted, total_bet, 5);
-
-            }
 
 
 //DELETE
