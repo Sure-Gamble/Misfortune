@@ -10,7 +10,10 @@
 #include "button.h"
 #include "effects.h"
 #include "cardFlip.h"
-#include "converter.h" 
+#include "converter.h"
+#include "gamePhase.h"
+//#include "shop.h"
+#include "perks.h"
 
 struct MainPanel;
 
@@ -84,5 +87,37 @@ struct GameData {
   Converter converter;
   int convertSellTokens = 0;
   int convertBuyTokens  = 0;
+
+
+  //ShopStuff
+  bool timeToGoToTheShop;
+  int shopIndex;    // räknar klarade nivåer, vid 3 öppnas butiken
+
+  static const int AMOUNT_OF_PERKS_IN_GAME = 12;
+  static const int AMOUNT_OF_PERKS_PLAYER_CAN_HAVE_AT_ONCE = 3;
+  Perks perksAvailableInShop[AMOUNT_OF_PERKS_IN_GAME];               // hela listan, blandas
+  Perks perksShownToPlayerInShop[AMOUNT_OF_PERKS_PLAYER_CAN_HAVE_AT_ONCE];   // de tre som visas just nu
+  
+  bool perkDaredevilActiveForPlayer= false;
+  bool perkPadishahActiveForPlayer =  false;
+  bool perkHeartattackActiveForPlayer = false;
+  bool testPerk4ActiveForPlayer = false;
+  bool testPerk5ActiveForPlayer = false;
+  bool testPerk6ActiveForPlayer = false;
+  bool testPerk7ActiveForPlayer = false;
+  bool testPerk8ActiveForPlayer = false;
+  bool testPerk9ActiveForPlayer = false;
+  bool testPerk10ActiveForPlayer = false;
+  bool testPerk11ActiveForPlayer = false;
+  bool testPerk12ActiveForPlayer = false;
+
+//PhaseStuff
+  GamePhase     phase        = GamePhase::INTRO;
+  GameplayPhase gameplayPhase = GameplayPhase::DISCARD;
+  float         phaseTimer   = 0.0f;   // sekunder sedan fasen började
+  int           betRound     = 0;      // 0 = första insatsen, 1 = andra
+  bool          paused       = false;
+
+
  };
 
