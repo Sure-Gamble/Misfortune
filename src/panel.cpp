@@ -1,5 +1,3 @@
-//panel.cpp
-
 #include "panel.h"
 #include "SDL3/SDL_rect.h"
 #include "SDL3/SDL_render.h"
@@ -66,6 +64,11 @@ namespace ElementLayout{
     
 }
 
+namespace Colors{
+    constexpr SDL_Color brown_1 = {77, 41, 34, 255};
+    constexpr SDL_Color brown_2 = {60, 27, 31, 255};
+}
+
 SDL_FRect GetElementRect(SDL_FRect parent, NormalizedRect element){
     return {
         parent.x + element.x * parent.w,
@@ -74,13 +77,6 @@ SDL_FRect GetElementRect(SDL_FRect parent, NormalizedRect element){
         element.height * parent.h
     };
 }
-/*Dead code?
-void DrawMockupElement(SDL_Renderer* renderer, SDL_FRect parent, NormalizedRect layout, Uint8 r, Uint8 g, Uint8 b){
-    SDL_FRect rect = GetElementRect(parent, layout);
-    SDL_SetRenderDrawColor(renderer, r, g, b, 255);
-    SDL_RenderFillRect(renderer, &rect);
-}
-*/
 
 SDL_FRect ToScreenRect(NormalizedRect layout){
     return {layout.x * SCREEN_WIDTH, layout.y * SCREEN_HEIGHT, layout.width * SCREEN_WIDTH, layout.height * SCREEN_HEIGHT};
@@ -226,19 +222,13 @@ void InitializeSidePanel(SidePanel* side_panel, GameData* data, FontAtlas* font)
 void RenderSidePanel(SidePanel* side_panel, SDL_Renderer* renderer, GameData* data, FontAtlas* font, Camera* camera){
     if (!side_panel->is_active)return;
 
-    //ValueBox_Display(&side_panel->quota_int_1, renderer, font, camera);
-    //ValueBox_Display(&side_panel->quota_int_2, renderer, font, camera);
-    //ValueBox_Display(&side_panel->quota_int_3, renderer, font, camera);
-    //ValueBox_Display(&side_panel->quota_int_4, renderer, font, camera);
-    //ValueBox_Display(&side_panel->quota_int_5, renderer, font, camera);
-
     RenderPayOffGroup(side_panel, renderer);    
 
     RenderButton (&side_panel-> coin_slot_button, false, renderer);
 
-    ValueBox_Display(&side_panel->conversion_ratio, renderer, font, camera);
-    ValueBox_Display(&side_panel->token_convert, renderer, font, camera);
-    ValueBox_Display(&side_panel->scrip_convert, renderer, font, camera);
+    ValueBox_Display(&side_panel->conversion_ratio, renderer, font, Colors::brown_1, camera);
+    ValueBox_Display(&side_panel->token_convert, renderer, font, Colors::brown_1, camera);
+    ValueBox_Display(&side_panel->scrip_convert, renderer, font, Colors::brown_1, camera);
 
     RenderButton (&side_panel-> lucky_token_up, false, renderer);
 	RenderButton (&side_panel-> lucky_token_down, false, renderer);
@@ -273,11 +263,9 @@ void RenderSidePanel(SidePanel* side_panel, SDL_Renderer* renderer, GameData* da
     };
 
     for (int i = 0; i < 5; i++){
-        ValueBox_Display(quota_boxes[i], renderer, font, camera);
+        ValueBox_Display(quota_boxes[i], renderer, font, Colors::brown_1, camera);
     };
-
     //DebugDrawButtons(sidePanelButtons, 11, renderer);
-
 }
 
 void InitializeGamePanel(GamePanel* game_panel, GameData* data, FontAtlas* font){
@@ -312,14 +300,10 @@ void RenderGamePanel(GamePanel* game_panel, SDL_Renderer* renderer, FontAtlas* f
         &game_panel-> higher_button, 
         &game_panel-> lower_button,
     };
-
     //DebugDrawButtons(gamePanelButtons, 2, renderer);
-
 }
 
 void InitializeBetPanel(BetPanel* bet_panel, GameData* data, FontAtlas* font){
-    //bet_panel->token_texture = GetSprite(SPRITE_ID::Apple, data->spriteBuffer);
-    //bet_panel->scrip_texture = GetSprite(SPRITE_ID::Apple, data->spriteBuffer);
     bet_panel->prompt_bet_texture = GetSprite(SPRITE_ID::place_bet_text, data->spriteBuffer);
 
     SDL_FRect parent = bet_panel->rect;
@@ -355,26 +339,11 @@ void InitializeBetPanel(BetPanel* bet_panel, GameData* data, FontAtlas* font){
 void RenderBetPanel(BetPanel* bet_panel, SDL_Renderer* renderer, GameData* data, FontAtlas* font, Camera* camera){
 
     if (!bet_panel->is_active)return;
-    
-    //SDL_RenderTexture(renderer, bet_panel->token_texture->texture, nullptr, &bet_panel->token_icon_rect);
-    //SDL_RenderTexture(renderer, bet_panel->scrip_texture->texture, nullptr, &bet_panel->scrip_icon_rect);
+
     SDL_RenderTexture(renderer, bet_panel->prompt_bet_texture->texture, nullptr, &bet_panel->prompt_bet_rect);
 
-    ValueBox_Display(&bet_panel->token_value, renderer, font, camera);
-    ValueBox_Display(&bet_panel->scrip_value, renderer, font, camera);
-
-    //RenderButton (&bet_panel-> bet_scrip_button, false, renderer);
-	//RenderButton (&bet_panel-> reset_bet_button, false, renderer);
-	//RenderButton (&bet_panel-> value_1_button, false, renderer);
-	//RenderButton (&bet_panel-> value_2_button, false, renderer);
-	//RenderButton (&bet_panel-> value_3_button, false, renderer);
-	//RenderButton (&bet_panel-> value_4_button, false, renderer);
-
-	//ValueBox_Display(&bet_panel->bet_int_1, renderer, font, camera);
-    //ValueBox_Display(&bet_panel->bet_int_2, renderer, font, camera);
-    //ValueBox_Display(&bet_panel->bet_int_3, renderer, font, camera);
-    //ValueBox_Display(&bet_panel->bet_int_4, renderer, font, camera);
-    //ValueBox_Display(&bet_panel->bet_int_5, renderer, font, camera);
+    ValueBox_Display(&bet_panel->token_value, renderer, font,  Colors::brown_1, camera);
+    ValueBox_Display(&bet_panel->scrip_value, renderer, font, Colors::brown_1, camera);
 
     Button* betPanelButtons [] = {
         &bet_panel-> bet_scrip_button,
@@ -384,11 +353,9 @@ void RenderBetPanel(BetPanel* bet_panel, SDL_Renderer* renderer, GameData* data,
         &bet_panel-> value_3_button, 
         &bet_panel-> value_4_button,
     };
-
     for (int i = 0; i < 6; i++){
         RenderButton(betPanelButtons[i], false, renderer);
     };
-
     ValueBox* total_bet [] = {
         &bet_panel-> bet_int_1,
         &bet_panel-> bet_int_2,
@@ -398,18 +365,12 @@ void RenderBetPanel(BetPanel* bet_panel, SDL_Renderer* renderer, GameData* data,
     };
 
     for (int i = 0; i < 5; i++){
-        ValueBox_Display(total_bet[i], renderer, font, camera);
+        ValueBox_Display(total_bet[i], renderer, font, Colors::brown_2, camera);
     };
-
     //DebugDrawButtons(betPanelButtons, 6, renderer);
-    
 }
 
-
-
-
 void InitializeLayout (MainPanel* main_panel, GameData* data){
-
     main_panel->type = PANEL_TYPE::MAIN_PANEL;
     main_panel->is_active = true;
     main_panel->sprite = GetSprite(SPRITE_ID::layoutTest, data->spriteBuffer);
@@ -417,19 +378,16 @@ void InitializeLayout (MainPanel* main_panel, GameData* data){
     // SIDE PANEL BASE
     main_panel->sidePanel.type = PANEL_TYPE::SIDE_PANEL;
     main_panel->sidePanel.is_active = true;
-    //main_panel->sidePanel.sprite = GetSprite(SPRITE_ID::Ground, data->spriteBuffer);
     main_panel->sidePanel.rect = ToScreenRect(PanelLayouts::SIDE_PANEL);
     //
     // GAME PANEL BASE
     main_panel->gamePanel.type = PANEL_TYPE::GAME_PANEL;
     main_panel->gamePanel.is_active = true;
-    //main_panel->gamePanel.sprite = GetSprite(SPRITE_ID::Ground, data->spriteBuffer);
     main_panel->gamePanel.rect = ToScreenRect(PanelLayouts::GAME_PANEL);
     //
     // BET PANEL BASE
     main_panel->betPanel.type = PANEL_TYPE::BET_PANEL;
     main_panel->betPanel.is_active = true;
-    //main_panel->betPanel.sprite = GetSprite(SPRITE_ID::Ground, data->spriteBuffer);
     main_panel->betPanel.rect = ToScreenRect(PanelLayouts::BET_PANEL);
     //
 

@@ -36,7 +36,8 @@ struct GameData {
   Input input;
   Sprite* spriteBuffer;
   AudioSystem audio;
-  FontAtlas font; // not relevant
+  FontAtlas font;
+  //FontAtlas font_matrix;
   bool running;
   Memory::Arena* arena_main;
   Memory::Arena* arena_images;

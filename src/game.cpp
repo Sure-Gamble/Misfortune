@@ -73,7 +73,7 @@ extern "C" {
     InitializeAudioSystem(&data->audio, data->arena_main);
     AssetManagement::LoadAllSFX(&data->audio);
     AssetManagement::LoadAllSprites(data->spriteBuffer, renderer);
-    AssetManagement::LoadFont(renderer, "assets/fonts/ByteBounce.ttf", &data->font, 48);
+    AssetManagement::LoadFont(renderer, "assets/fonts/Bernard MT Condensed Regular.ttf", &data->font, 48);
     InitializeLayout(data->mainPanel, data);
     data->imGui_context = ImGui::GetCurrentContext();
 
@@ -88,9 +88,9 @@ extern "C" {
 
 
     // Initialize Buttons
-    SetupButton(&data->buttons[0], ButtonType::HIGHER, data->spriteBuffer, SDL_FRect{1750, 540, 300, 120}, Alignment::Centered, nullptr, "");
-    SetupButton(&data->buttons[1], ButtonType::LOWER, data->spriteBuffer, SDL_FRect{1750, 660, 300, 120}, Alignment::Centered, nullptr, "");
-    data->buttonCount = 2;
+    //SetupButton(&data->buttons[0], ButtonType::HIGHER, data->spriteBuffer, SDL_FRect{1750, 540, 300, 120}, Alignment::Centered, nullptr, "");
+    //SetupButton(&data->buttons[1], ButtonType::LOWER, data->spriteBuffer, SDL_FRect{1750, 660, 300, 120}, Alignment::Centered, nullptr, "");
+    data->buttonCount = 20;
     data->prevMouseDown = false;    //start value
     data->higherOrLower = 0;        //start value
     data->pendingGuess = 0;
@@ -375,9 +375,6 @@ void OnLevelCleared(GameData* data){
                     &bet->bet_int_5,
                 };
 
-                SetValueBoxDigits(data->scripAmountBetted, total_bet, 5);
-
-            }
 
 
 

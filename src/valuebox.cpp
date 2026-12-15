@@ -6,16 +6,24 @@
 #include "rendering.h"
 #include <cstdlib>
 #include <cstdio>
-
+#include <SDL3/SDL.h>
 
 void ValueBox_INIT(ValueBox* valuebox){
     valuebox->value = 6; // for playtesting
 }
 
-void ValueBox_Display(ValueBox* valuebox, SDL_Renderer* renderer, FontAtlas* font, Camera* camera){
+void ValueBox_Display(ValueBox* valuebox, SDL_Renderer* renderer, FontAtlas* font, SDL_Color color, Camera* camera){
+    // edited to accept color for font
     char string[64];
     snprintf(string, sizeof(string), "%d", valuebox->value);   // %d = decimalt heltal
+
+    SDL_SetTextureColorMod(font->atlasTexture, color.r, color.g, color.b);
+    SDL_SetTextureAlphaMod(font->atlasTexture, color.a);
+
     RenderText(font, string, renderer, camera, valuebox->box.x, valuebox->box.y, Alignment::Left);
+
+    SDL_SetTextureColorMod(font->atlasTexture, 255, 255, 255);
+    SDL_SetTextureAlphaMod(font->atlasTexture, 255);
 }
 
 void ValueBox_Destroy(ValueBox* valuebox){
