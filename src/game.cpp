@@ -628,6 +628,7 @@ data->pendingGuess = 0; //Stops buttons from working when game over.
 //         }
 //     }
 // }
+    }
 }    
 
    void Draw(GameData* data, SDL_Renderer* renderer){
@@ -1195,3 +1196,4 @@ if(data->higherOrLower != 0)
   }
 
 }
+
