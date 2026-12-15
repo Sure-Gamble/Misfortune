@@ -1,0 +1,156 @@
+// cardRules.cpp
+#include "cardRules.h"
+#include "gameState.h"
+#include "panel.h"
+#include "input.h"
+#include "spriteLibrary.h"
+#include "SDL3/SDL_scancode.h"
+
+// Delar ut fem kort var. Anroparen ska ha blandat leken och satt deckIndex.
+void DealHands(GameData* data){
+    for(int i = 0; i < data->HAND_SIZE; ++i){
+        data->cardsInPlayersHand[i] = data->cards[data->deckIndex++];
+        data->cardsInPlayersHand[i].has_been_played = false;
+    }
+    for(int i = 0; i < data->HAND_SIZE; ++i){
+        data->cardsInOpponentsHand[i] = data->cards[data->deckIndex++];
+        data->cardsInOpponentsHand[i].has_been_played = false;
+    }
+    data->playerChoice = 0;
+    data->playersPlayedCard = 0;
+    data->opponentsPlayedCard = 0;
+}
+
+bool HandsAreEmpty(const GameData* data){
+    for(int i = 0; i < data->HAND_SIZE; ++i){
+        if(!data->cardsInPlayersHand[i].has_been_played) return false;
+    }
+    return true;
+}
+
+// Motståndarens val, i kollegans prioritetsordning:
+// samma färg (högre, lika, lägre), sedan annan färg (lägre, lika, högre). Returnerar -1 om inga kort finns kvar.
+static int ChooseOpponentCard(const GameData* data, const Card& p){
+    struct Pass { bool sameSuit; int rel; };           // rel: 1 = högre, 0 = lika, -1 = lägre
+    static const Pass passes[6] = {
+        {true, 1}, {true, 0}, {true, -1},
+        {false, -1}, {false, 0}, {false, 1}
+    };
+    for(const Pass& pass : passes){
+        for(int i = 0; i < data->HAND_SIZE; ++i){
+            const Card& o = data->cardsInOpponentsHand[i];
+            if(o.has_been_played) continue;
+            if((o.suit == p.suit) != pass.sameSuit) continue;
+            int rel = (o.rank > p.rank) - (o.rank < p.rank);
+            if(rel == pass.rel) return i;
+        }
+    }
+    return -1;
+}
+
+static TrickOutcome DiscardOrPlay(GameData* data, bool play){
+    TrickOutcome out;
+    int idx = data->playerChoice - 1;
+    if(idx < 0 || idx >= data->HAND_SIZE) return out;
+
+    Card& chosen = data->cardsInPlayersHand[idx];
+    if(chosen.has_been_played) return out;             // kortet är redan spelat
+
+    if(play){
+        int o = ChooseOpponentCard(data, chosen);
+        if(o < 0) return out;                          // motståndaren har inga kort kvar
+        Card& answer = data->cardsInOpponentsHand[o];
+
+        data->playersPlayedCard   = chosen.cardImageNumber;
+        data->opponentsPlayedCard = answer.cardImageNumber;
+        out.playerCard   = chosen;
+        out.opponentCard = answer;
+        chosen.has_been_played = true;
+        answer.has_been_played = true;
+
+        // PLATSHÅLLARE?: högst rank vinner. Ersätt med era riktiga regler.
+        if(chosen.rank > answer.rank)      out.result = TrickResult::PLAYER_WINS;
+        else if(chosen.rank < answer.rank) out.result = TrickResult::OPPONENT_WINS;
+        else                               out.result = TrickResult::TIE;
+    }
+    else{
+        if(data->deckIndex + 2 > data->DECK_SIZE) return out;     // leken är slut
+
+        chosen = data->cards[data->deckIndex++];                  // spelaren byter kortet
+        chosen.has_been_played = false;
+
+        int lowest = -1;                                          // motståndaren kastar sitt lägsta kort
+        for(int i = 0; i < data->HAND_SIZE; ++i){
+            const Card& o = data->cardsInOpponentsHand[i];
+            if(!o.has_been_played && (lowest < 0 || o.rank < data->cardsInOpponentsHand[lowest].rank)) lowest = i;
+        }
+        if(lowest >= 0){
+            data->cardsInOpponentsHand[lowest] = data->cards[data->deckIndex++];
+            data->cardsInOpponentsHand[lowest].has_been_played = false;
+        }
+    }
+
+    data->playerChoice = 0;
+    return out;
+}
+
+TrickOutcome HandleCardInput(GameData* data){
+    TrickOutcome out;
+    if(data->timeToGoToTheShop) return out;            // tangent 1-3 används också i butiken
+
+    bool p = KeyPressed(&data->input, SDL_SCANCODE_P);
+    bool d = KeyPressed(&data->input, SDL_SCANCODE_D);
+
+    if(data->playerChoice > 0){
+        if(p && !d)      out = DiscardOrPlay(data, true);
+        else if(d && !p) out = DiscardOrPlay(data, false);
+    }
+
+    static const SDL_Scancode keys[5] = { SDL_SCANCODE_1, SDL_SCANCODE_2, SDL_SCANCODE_3, SDL_SCANCODE_4, SDL_SCANCODE_5 };
+    for(int i = 0; i < 5; ++i){
+        if(KeyPressed(&data->input, keys[i])) data->playerChoice = i + 1;
+    }
+    return out;
+}
+
+// Ritar händerna i spelpanelens yta, så att layouten följer panelen.
+void DrawHands(GameData* data, SDL_Renderer* renderer){
+    if(data->mainPanel == nullptr) return;
+    const bool SHOW_OPPONENTS_CARDS = true;            // false = motståndarens kort ritas med baksidan
+
+    SDL_FRect area = data->mainPanel->gamePanel.rect;
+    float cardW   = area.w * 0.10f;                    // kortbredd, 10 % av spelpanelen
+    float cardH   = cardW * 4.0f / 3.0f;               // kortformat 3:4
+    float gap     = cardW * 0.20f;
+    float handW   = data->HAND_SIZE * cardW + (data->HAND_SIZE - 1) * gap;
+    float startX  = area.x + (area.w - handW) / 2.0f;
+    float topY    = area.y + area.h * 0.05f;
+    float bottomY = area.y + area.h - cardH - area.h * 0.05f;
+    float midY    = area.y + (area.h - cardH) / 2.0f;
+    float centerX = area.x + area.w / 2.0f;
+
+    for(int i = 0; i < data->HAND_SIZE; ++i){                       // motståndarens hand, uppe
+        const Card& c = data->cardsInOpponentsHand[i];
+        if(c.has_been_played) continue;
+        SDL_FRect r { startX + i * (cardW + gap), topY, cardW, cardH };
+        SPRITE_ID id = SHOW_OPPONENTS_CARDS ? (SPRITE_ID)c.cardImageNumber : SPRITE_ID::Back;
+        SDL_RenderTexture(renderer, GetSprite(id, data->spriteBuffer)->texture, NULL, &r);
+    }
+
+    for(int i = 0; i < data->HAND_SIZE; ++i){                       // spelarens hand, nere
+        const Card& c = data->cardsInPlayersHand[i];
+        if(c.has_been_played) continue;
+        SDL_FRect r { startX + i * (cardW + gap), bottomY, cardW, cardH };
+        if(data->playerChoice == i + 1) r.y -= cardH * 0.15f;       // valt kort lyfts
+        SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)c.cardImageNumber, data->spriteBuffer)->texture, NULL, &r);
+    }
+
+    if(data->playersPlayedCard > 0){                                // spelade kort i mitten
+        SDL_FRect r { centerX - cardW - gap, midY, cardW, cardH };
+        SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)data->playersPlayedCard, data->spriteBuffer)->texture, NULL, &r);
+    }
+    if(data->opponentsPlayedCard > 0){
+        SDL_FRect r { centerX + gap, midY, cardW, cardH };
+        SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)data->opponentsPlayedCard, data->spriteBuffer)->texture, NULL, &r);
+    }
+}

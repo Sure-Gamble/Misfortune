@@ -58,8 +58,8 @@ struct GameData {
   int roundIndex;
   int levelIndex;
   int levelDifficultyModifier;
-  int drawTheCorrectCardOnScreen;
-  int drawThePreviousCardOnScreen;
+  //int drawTheCorrectCardOnScreen;
+  //int drawThePreviousCardOnScreen;
   int higherOrLower;
   int scripAmount;
   int scripAmountBetted;
@@ -118,6 +118,14 @@ struct GameData {
   int           betRound     = 0;      // 0 = första insatsen, 1 = andra
   bool          paused       = false;
 
+
+  static const int HAND_SIZE = 5;           // antal kort i varje hand
+  Card cardsInPlayersHand[HAND_SIZE];       // spelarens hand
+  Card cardsInOpponentsHand[HAND_SIZE];     // motståndarens hand
+  int deckIndex;            // nästa kort att dra ur leken
+  int playerChoice;         // 0 = inget valt, 1 till 5 = valt kort
+  int playersPlayedCard;    // bildnummer för spelarens spelade kort
+  int opponentsPlayedCard;  // bildnummer för motståndarens spelade kort
 
  };
 

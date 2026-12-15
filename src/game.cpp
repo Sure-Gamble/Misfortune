@@ -9,6 +9,7 @@
 #include "audioSystem.h"
 #include "button.h"
 #include "card.h"
+#include "cardRules.h"
 #include "convertControl.h"
 #include "dev_gui.h"
 #include "effects.h"
@@ -38,7 +39,7 @@ void StartCardReveal(GameData* data){
     PlayRevealFlip(&data->cardFlip);
 }
 
-void OnCorrectGuess(GameData* data){
+void OnCorrectGuess(GameData* data, const Card& card){
     int  winnings = data->scripAmountBetted * data->equalCardBonus;   // räknas ut INNAN bonusen nollställs
     bool jackpot  = (data->equalCardBonus == 2);                      // två lika kort i rad, sedan rätt gissning
 
@@ -54,7 +55,7 @@ void OnCorrectGuess(GameData* data){
         SpawnBurst(data, 960, 500, 80);           // extra stor explosion
     }
 
-    PerksOnCorrectGuess(data, winnings, data->cards[data->roundIndex + 1]);   // kortet som just drogs
+    PerksOnCorrectGuess(data, winnings, card);    // kortet som just drogs
 }
 
 void OnInCorrectGuess(GameData* data){
@@ -90,7 +91,7 @@ extern "C" {
     // Initialize Buttons
     //SetupButton(&data->buttons[0], ButtonType::HIGHER, data->spriteBuffer, SDL_FRect{1750, 540, 300, 120}, Alignment::Centered, nullptr, "");
     //SetupButton(&data->buttons[1], ButtonType::LOWER, data->spriteBuffer, SDL_FRect{1750, 660, 300, 120}, Alignment::Centered, nullptr, "");
-    data->buttonCount = 20;
+    data->buttonCount = 0;
     data->prevMouseDown = false;    //start value
     data->higherOrLower = 0;        //start value
     data->pendingGuess = 0;
@@ -106,8 +107,8 @@ extern "C" {
   data->scripAmount = 1000;  
   data->scripAmountBetted = 25;
   data->roundIndex = 0;
-  data->drawTheCorrectCardOnScreen = 0;
-  data->drawThePreviousCardOnScreen = 0;
+  //data->drawTheCorrectCardOnScreen = 0;
+  //data->drawThePreviousCardOnScreen = 0;
   data->threeCorrectGuessesInARow = 0;
   data->levelIndex = 1;
   InitShop(data);
@@ -123,35 +124,18 @@ extern "C" {
   //PlayRevealFlip(&data->cardFlip); //Kort flippar in vid start
     StartCardReveal(data);
 
-  for (int i = 0; i < data->DECK_SIZE; ++i){
-  // Card* card = &data->cards[i];
-
-  data->cards[i].suit = i % 4 + 1;
-  data->cards[i].rank = i % 13 + 1; 
-  data->cards[i].has_been_played = false;
-  data->cards[i].isAce = false;
-
-  if (data->cards[i].rank == 1)
-  {
-      data->cards[i].isAce = true;
-  }
-
-  // card[i].suit = i % 4 + 1; // 4 suits
-  // card[i].rank = i % 13 + 1; // 13 values
-  // card[i].has_been_played = false;
-
-  // std::cout << "New Card";
-  // std::cout << "\n";
-  // std::cout << card[i].suit;
-  // std::cout << "\n";
-  // std::cout << "\n";
-  // std::cout << card[i].rank;
-  // std::cout << "\n";
-  // std::cout << "\n";
-  // std::cout << card[i].has_been_played;
-  // std::cout << "\n";
-  // std::cout << "\n";
-};
+    int k = 0;                                     // plats i leken, 0 till 51
+    for(int r = 0; r < 13; ++r){                   // r = 0 är ess, 1 till 12 är 2 till kung
+        for(int s = 1; s <= 4; ++s){               // färg 1 till 4
+            Card& c = data->cards[k];
+            c.rank = (r == 0) ? 14 : r + 1;        // ess räknas högst
+            c.suit = s;
+            c.has_been_played = false;
+            c.isAce = (r == 0);
+            c.cardImageNumber = (int)SPRITE_ID::Ace_of_club + k;
+            k++;
+        }
+    }
 
 
     // To obtain a time-based seed
@@ -170,7 +154,8 @@ extern "C" {
     std::cout << "\n";
    // std::cout << data->cards[51].rank;
 
-   
+    data->deckIndex = 0;   // nästa kort att dra ur leken
+    DealHands(data);       // fem kort var till spelaren och motståndaren
 
 // std::cout << "hello!";
 // std::cout << data->cards[3].suit;
@@ -220,9 +205,37 @@ void OnLevelCleared(GameData* data){
     data->scripAmount = 100;
     data->quotaOfTokensRequiredToWin += 5;
     ShuffleDeck(data);
+    data->deckIndex = 0;
+    DealHands(data);
     PlayRevealFlip(&data->cardFlip);   // första kortet på nya nivån flippar in
     ShopOnLevelCleared(data);          // räknar nivån och öppnar butiken var tredje gång
 }
+
+void ApplyTrickOutcome(GameData* data, const TrickOutcome& t){
+    switch(t.result){
+        case TrickResult::PLAYER_WINS:
+            OnCorrectGuess(data, t.playerCard);
+            data->higherOrLower = (int)SPRITE_ID::Higher;
+            break;
+        case TrickResult::OPPONENT_WINS:
+            OnInCorrectGuess(data);
+            data->higherOrLower = (int)SPRITE_ID::PlayerGuessedWrong;
+            break;
+        case TrickResult::TIE:
+            data->equalCardBonus = 2;                         // bonus på nästa vinst, som förut
+            data->higherOrLower = (int)SPRITE_ID::BothCardsWereEqual;
+            break;
+        default:
+            return;
+    }
+    if(data->luckyTokenAmount >= data->quotaOfTokensRequiredToWin) OnLevelCleared(data);
+}
+
+
+
+
+
+
 
   void Update(GameData* data, float dt){
     EditorData* editorData = &data->editor_data;
@@ -260,376 +273,26 @@ void OnLevelCleared(GameData* data){
 
     UpdatePanelButtons(data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
     UpdatePanelValues(data);
+    bool shopWasOpen = data->timeToGoToTheShop;
     UpdateShop(data);
 
-    if (data->timeToGoToTheShop == false && data->roundIndex < 51)
-    {
-        if (data->scripAmount > 0 || data->luckyTokenAmount > data->quotaOfTokensRequiredToWin)
-        {
-         int currentlyShownCardRank = data->cards[data->roundIndex].rank;
-         int pickedCardRank = data->cards[data->roundIndex + 1].rank; // will crash if deck does not contain any cards!
 
+    // Duellen: tangent 1-5 väljer kort, P spelar, D kastar
+    if(!shopWasOpen && data->timeToGoToTheShop == false && data->scripAmount > 0){
+        TrickOutcome outcome = HandleCardInput(data);
+        ApplyTrickOutcome(data, outcome);
 
-         // mouse position
-        /* float mx, my;
-         SDL_MouseButtonFlags flags = SDL_GetMouseState(&mx, &my);
-
-         bool mouseDown          = (flags & SDL_BUTTON_LMASK) !=0;
-         bool mousePressedNow    = mouseDown && !data->prevMouseDown;
-         bool mouseReleasedNow   = !mouseDown && data->prevMouseDown;
-         data->prevMouseDown     = mouseDown;
-*/
-
-         //FLIP
-        // UpdateFlip(&data->cardFlip, dt);
-
-         //UPDATE PANEL BUTTONS
-/*
-        for(int i = 0; i<data->buttonCount; i++)
-        {
-            UpdateButton(&data->buttons[i], data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
-        }
-        // Update the six pay-off buttons stored directly in SidePanel.
-        if (data->mainPanel && data->mainPanel->is_active) {
-            //UpdateButton(&sidePanel->pay_off_1, data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
-            //UpdateButton(&sidePanel->pay_off_2, data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
-            //UpdateButton(&sidePanel->pay_off_3, data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
-            //UpdateButton(&sidePanel->pay_off_4, data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
-            //UpdateButton(&sidePanel->pay_off_5, data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
-            //UpdateButton(&sidePanel->pay_off_6, data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
-
-            SidePanel* side = &data->mainPanel->sidePanel;
-            if (side->is_active)
-                {
-                    Button* sidePanelButtons[] = {
-                        &side->pay_off_1,
-                        &side->pay_off_2,
-                        &side->pay_off_3,
-                        &side->pay_off_4,
-                        &side->pay_off_5,
-                        &side->pay_off_6,
-                        &side->lucky_token_up,
-                        &side->lucky_token_down,
-                        &side->scrip_up,
-                        &side->scrip_down,
-                        &side->convert,
-                    };
-                for (Button* button : sidePanelButtons){
-                    UpdateButton(button, data, mx, my, mouseDown,
-                                mousePressedNow, mouseReleasedNow);
-                    }
-                }
-
-                ValueBox* quota_boxes[] = {
-                    &side-> quota_int_1,
-                    &side-> quota_int_2,
-                    &side-> quota_int_3,
-                    &side-> quota_int_4,
-                    &side-> quota_int_5,
-                };
-
-                SetValueBoxDigits(data->quotaOfTokensRequiredToWin, quota_boxes, 5);
-
+        // PLATSHÅLLARE: när händerna är slut delas nya ut. Leken blandas om när den inte räcker.
+        if(data->timeToGoToTheShop == false && HandsAreEmpty(data)){
+            if(data->deckIndex + data->HAND_SIZE * 2 > data->DECK_SIZE){
+                ShuffleDeck(data);
+                data->deckIndex = 0;
             }
-*/
-            GamePanel* game = &data->mainPanel->gamePanel;
-
-            if (game->is_active)
-            {
-                Button* gamePanelButtons[] = {
-                    &game->higher_button,
-                    &game->lower_button,
-                };
-
-                for (Button* button : gamePanelButtons)
-                {
-                    UpdateButton(button, data, mx, my, mouseDown,
-                                mousePressedNow, mouseReleasedNow);
-                }
-            }
-
-            BetPanel* bet = &data->mainPanel->betPanel;
-
-            if (bet->is_active)
-            {
-                Button* betPanelButtons[] = {
-                    &bet->bet_scrip_button,
-                    &bet->reset_bet_button,
-                    &bet->value_1_button,
-                    &bet->value_2_button,
-                    &bet->value_3_button,
-                    &bet->value_4_button,
-                };
-
-                for (Button* button : betPanelButtons)
-                {
-                    UpdateButton(button, data, mx, my, mouseDown,
-                                mousePressedNow, mouseReleasedNow);
-                }
-
-                ValueBox* total_bet[] = {
-                    &bet->bet_int_1,
-                    &bet->bet_int_2,
-                    &bet->bet_int_3,
-                    &bet->bet_int_4,
-                    &bet->bet_int_5,
-                };
-
-
-
-
-
-         bool playerPressedUp   = KeyPressed(&data->input, SDL_SCANCODE_UP)   || data->pendingGuess == 1;
-         bool playerPressedDown = KeyPressed(&data->input, SDL_SCANCODE_DOWN) || data->pendingGuess == 2;
-         data->pendingGuess = 0;   // gissningen är konsumerad, så den inte räknas två gånger
-
-
-         bool pickedCardRankIsHigher = pickedCardRank > currentlyShownCardRank;
-         bool pickedCardRankIsLower = pickedCardRank < currentlyShownCardRank;
-
-         if (playerPressedUp == true && playerPressedDown == true)
-         {
-             playerPressedUp = true;
-             playerPressedDown = false;
-         }
-
-         if(playerPressedUp == true || playerPressedDown == true)
-         {
-            if (playerPressedUp == true && (pickedCardRankIsHigher == true || data->cards[data->roundIndex + 1].isAce == true) && pickedCardRank != currentlyShownCardRank)
-            {
-                // Player guessed right!
-
-                OnCorrectGuess(data);
-                data->higherOrLower = (int)SPRITE_ID::Higher;
-            }
-            if (playerPressedUp == true && (pickedCardRankIsHigher == false && data->cards[data->roundIndex + 1].isAce == false) && pickedCardRank != currentlyShownCardRank)
-            {
-                // Player guessed wrong!
-
-                OnInCorrectGuess(data);
-                data->higherOrLower = (int)SPRITE_ID::PlayerGuessedWrong;
-            }
-            else if (playerPressedDown == true && (pickedCardRankIsLower == true || data->cards[data->roundIndex].isAce == true) && pickedCardRank != currentlyShownCardRank)
-            {
-                // Player guessed right!
-
-                OnCorrectGuess(data);
-                data->higherOrLower = (int)SPRITE_ID::Lower;
-            }
-            else if (playerPressedDown == true && (pickedCardRankIsLower == false && data->cards[data->roundIndex].isAce == false) && pickedCardRank != currentlyShownCardRank)
-            {
-                // Player guessed wrong!
-
-                OnInCorrectGuess(data);
-                data->higherOrLower = (int)SPRITE_ID::PlayerGuessedWrong;
-            }
-            else if (pickedCardRank == currentlyShownCardRank)
-            {
-                    data->equalCardBonus = 2; // Player gets a bonus on their next guess if they get 2 cards of the same rank in a row.
-
-                    data->higherOrLower = (int)SPRITE_ID::BothCardsWereEqual;
-            }
-                data->roundIndex++;
-
-    if(data->timeToGoToTheShop == false && data->luckyTokenAmount >= data->quotaOfTokensRequiredToWin){
-        OnLevelCleared(data);
-    }
-
-
-
-                //FLIPP
-                PlayRevealFlip(&data->cardFlip);    //Nytt kort baksida till framsida
-            }  
+            DealHands(data);
         }
     }
-
-    if(data->timeToGoToTheShop){
-        data->pendingGuess = 0;   // inga gissningar medan butiken är öppen
-    }
-   
-data->pendingGuess = 0; //Stops buttons from working when game over.
-         
-        
-
-       
-
-       
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-         // if(KeyPressed(&data->input, SDL_SCANCODE_UP) && pickedCardRank > currentlyShownCardRank)
-         // {
-
-         //     // increase the score here
-
-         //    data->roundIndex++;
-
-         //     std::cout << "\n";
-         //     std::cout << "The picked card was higher than the shown one! You win!";
-         //     std::cout << "\n";
-         //     std::cout << "test";
-
-            
-         // }
-
-         // if (KeyPressed(&data->input, SDL_SCANCODE_DOWN) && pickedCardRank < currentlyShownCardRank)
-         // {
-
-         //     data->roundIndex++;
-
-         //     // game over here(?)
-
-         //     std::cout << "\n";
-         //     std::cout << "The picked card was lower than the shown one! You lose!";
-         //     std::cout << "\n";
-
-             
-         // }
-
-
-
-    // fetch pointers
-    
-
-//     int i = 0;
-//     while(i < data->DECK_SIZE)
-//     {
-//       int currentlyShownCardRank = data->cards[i].rank;
-//       int pickedCardRank = data->cards[i + 1].rank; // will crash if deck does not contain any cards!
-
-//       int currentlyShownCardSuit = data->cards[i].suit;
-//       int pickedCardSuit = data->cards[i + 1].suit;
-
-//       if (data->cards[i].has_been_played == false)
-//       {
-
-//        // std::cout << "\n";
-//        // std::cout << currentlyShownCardRank;
-//        // std::cout << "\n";
-//        // std::cout << pickedCardRank;
-
-
-
-//         //  bool higherOrLower = SDL_WaitEvent(KeyPressed(&data->input, SDL_SCANCODE_UP));
-
-
-
-//         if(KeyPressed(&data->input, SDL_SCANCODE_UP) && pickedCardRank > currentlyShownCardRank)
-//         {
-
-//             // increase the score here
-
-//             std::cout << "\n";
-//             std::cout << "The picked card was higher than the shown one! You win!";
-//             std::cout << "\n";
-//             std::cout << "test";
-
-//             data->cards[i].has_been_played = true;
-//             i++;
-//         }
-
-//         if (KeyPressed(&data->input, SDL_SCANCODE_DOWN) && pickedCardRank <= currentlyShownCardRank)
-//         {
-
-//             // game over here(?)
-
-//             std::cout << "\n";
-//             std::cout << "The picked card was lower than the shown one! You lose!";
-//             std::cout << "\n";
-
-//             data->cards[i].has_been_played = true;        
-
-
-//         }
-//     }  
-// }
-
-
-
-//     for (int i = 0; i < data->DECK_SIZE; i++)
-//     {
-//       int currentlyShownCardRank = data->cards[i].rank;
-//       int pickedCardRank = data->cards[i + 1].rank; // will crash if deck does not contain any cards!
-
-//       int currentlyShownCardSuit = data->cards[i].suit;
-//       int pickedCardSuit = data->cards[i + 1].suit;
-
-//       if (data->cards[i].has_been_played == false)
-//       {
-
-//        // std::cout << "\n";
-//        // std::cout << currentlyShownCardRank;
-//        // std::cout << "\n";
-//        // std::cout << pickedCardRank;
-
-
-
-//        //  bool higherOrLower = SDL_WaitEvent(KeyPressed(&data->input, SDL_SCANCODE_UP));
-
-
-
-//         if(KeyPressed(&data->input, SDL_SCANCODE_UP) && pickedCardRank > currentlyShownCardRank)
-//         {
-
-//             // increase the score here
-
-//             std::cout << "\n";
-//             std::cout << "The picked card was higher than the shown one! You win!";
-//             std::cout << "\n";
-//             std::cout << "test";
-
-            
-//         }
-
-//         if(KeyPressed(&data->input, SDL_SCANCODE_DOWN) && pickedCardRank < currentlyShownCardRank)
-//         {
-
-//             // game over here(?)
-
-//             std::cout << "\n";
-//             std::cout << "The picked card was lower than the shown one! You lose!";
-//             std::cout << "\n";
-
-            
-
-
-//         }
-//     }
-// }
-    }
-}    
+    data->pendingGuess = 0;   // den gamla gissningen används inte längre
+  }  
 
    void Draw(GameData* data, SDL_Renderer* renderer){
      DEV::PreDraw(data->imGui_context);
@@ -648,7 +311,7 @@ data->pendingGuess = 0; //Stops buttons from working when game over.
 
 
 
-
+/*
   
    if (data->cards[data->roundIndex].rank == 1 && data->cards[data->roundIndex].suit == 1)
    {
@@ -1132,17 +795,20 @@ data->pendingGuess = 0; //Stops buttons from working when game over.
    }
 
 
+
    data->drawThePreviousCardOnScreen = data->drawTheCorrectCardOnScreen;
 
-
+*/
 
 RenderMainPanel(data->mainPanel, renderer, data, &data->font, &data->camera);
 
+DrawHands(data, renderer);
+
     //FLIPP SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)(data->drawTheCorrectCardOnScreen + 1), data->spriteBuffer)->texture, NULL, &card_pos);
-    SDL_Texture* backTex  = GetSprite(SPRITE_ID::Back, data->spriteBuffer)->texture;
-    SDL_Texture* frontTex = GetSprite((SPRITE_ID)(data->drawTheCorrectCardOnScreen + 1), data->spriteBuffer)->texture;
+    //SDL_Texture* backTex  = GetSprite(SPRITE_ID::Back, data->spriteBuffer)->texture;
+    //SDL_Texture* frontTex = GetSprite((SPRITE_ID)(data->drawTheCorrectCardOnScreen + 1), data->spriteBuffer)->texture;
     //DrawFlip(&data->cardFlip, renderer, backTex, frontTex, card_pos);
-    DrawFlip(&data->cardFlip, renderer, backTex, frontTex, data->mainPanel->gamePanel.open_card_icon_rect);
+    //DrawFlip(&data->cardFlip, renderer, backTex, frontTex, data->mainPanel->gamePanel.open_card_icon_rect);
 
 
 if(data->higherOrLower != 0)
@@ -1195,5 +861,5 @@ if(data->higherOrLower != 0)
     SDL_DestroyRenderer(renderer);
   }
 
-}
 
+}
