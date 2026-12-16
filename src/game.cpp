@@ -229,6 +229,9 @@ void ApplyTrickOutcome(GameData* data, const TrickOutcome& t){
         default:
             return;
     }
+
+    PerksOnCardPlayed(data, t.playerCard);
+
     if(data->luckyTokenAmount >= data->quotaOfTokensRequiredToWin) OnLevelCleared(data);
 }
 

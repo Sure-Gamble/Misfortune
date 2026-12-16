@@ -6,5 +6,6 @@
 struct GameData;
 
 // Grundreglerna har redan delat ut vinsten. winnings = det scrip spelaren fick, nextCard = kortet som drogs.
-void PerksOnCorrectGuess(GameData* data, int winnings, const Card& nextCard);
+void PerksOnCorrectGuess(GameData* data, int winnings, const Card& card);
 void PerksOnIncorrectGuess(GameData* data);
+void PerksOnCardPlayed(GameData* data, const Card& card);   // körs när spelaren spelat ett kort
