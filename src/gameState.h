@@ -97,15 +97,16 @@ struct GameData {
   static const int AMOUNT_OF_PERKS_PLAYER_CAN_HAVE_AT_ONCE = 3;
   Perks perksAvailableInShop[AMOUNT_OF_PERKS_IN_GAME];               // hela listan, blandas
   Perks perksShownToPlayerInShop[AMOUNT_OF_PERKS_PLAYER_CAN_HAVE_AT_ONCE];   // de tre som visas just nu
-  
-  bool perkDaredevilActiveForPlayer= false;
-  bool perkPadishahActiveForPlayer =  false;
-  bool perkHeartattackActiveForPlayer = false;
-  bool testPerk4ActiveForPlayer = false;
-  bool testPerk5ActiveForPlayer = false;
-  bool testPerk6ActiveForPlayer = false;
-  bool testPerk7ActiveForPlayer = false;
-  bool testPerk8ActiveForPlayer = false;
+ 
+  bool perkTheCrownActiveForPlayer = false; 
+  bool perkCrystalBallActiveForPlayer= false;
+  bool perkHorseShoeActiveForPlayer = false;
+  bool perkLadyBugActiveForPlayer = false;
+  bool perkLucky7ActiveForPlayer =  false;
+  bool perkLuckyCoinActiveForPlayer = false;
+  bool perkLuckyStarActiveForPlayer = false;
+  bool perkRabbitsFootActiveForPlayer = false;
+
   bool testPerk9ActiveForPlayer = false;
   bool testPerk10ActiveForPlayer = false;
   bool testPerk11ActiveForPlayer = false;

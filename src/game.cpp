@@ -115,7 +115,7 @@ extern "C" {
 
   //Test av perk
 #ifdef _DEBUG   // TEST-TOOLS: bara i debugbygget
-    data->perkDaredevilActiveForPlayer = true;
+    data->perkTheCrownActiveForPlayer = true;
 #endif
 
 
@@ -124,6 +124,7 @@ extern "C" {
   //PlayRevealFlip(&data->cardFlip); //Kort flippar in vid start
     StartCardReveal(data);
 
+//HÄR FÅR KORTEN RÄTT SPRITE
     int k = 0;                                     // plats i leken, 0 till 51
     for(int r = 0; r < 13; ++r){                   // r = 0 är ess, 1 till 12 är 2 till kung
         for(int s = 1; s <= 4; ++s){               // färg 1 till 4

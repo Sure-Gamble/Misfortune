@@ -282,8 +282,8 @@ void InitializeGamePanel(GamePanel* game_panel, GameData* data, FontAtlas* font)
     game_panel->open_card_icon_rect = GetElementRect(parent, ElementLayout::OPEN_CARD);
     game_panel->result_rect = GetElementRect(parent, ElementLayout::RESULT);
 
-	SetupButton (&game_panel-> higher_button, ButtonType::HIGHER, data->spriteBuffer, GetElementRect(parent, ElementLayout::HIGHER), Alignment::Left);
-	SetupButton (&game_panel-> lower_button, ButtonType::LOWER, data->spriteBuffer, GetElementRect(parent, ElementLayout::LOWER), Alignment::Left);
+	//SetupButton (&game_panel-> higher_button, ButtonType::HIGHER, data->spriteBuffer, GetElementRect(parent, ElementLayout::HIGHER), Alignment::Left);
+	//SetupButton (&game_panel-> lower_button, ButtonType::LOWER, data->spriteBuffer, GetElementRect(parent, ElementLayout::LOWER), Alignment::Left);
 }
 
 void RenderGamePanel(GamePanel* game_panel, SDL_Renderer* renderer, FontAtlas* font, Camera* camera){
@@ -293,12 +293,12 @@ void RenderGamePanel(GamePanel* game_panel, SDL_Renderer* renderer, FontAtlas* f
 	SDL_RenderTexture(renderer, game_panel->covererd_card->texture, nullptr, &game_panel->covererd_card_icon_rect);
 	SDL_RenderTexture(renderer, game_panel->open_card->texture, nullptr, &game_panel->open_card_icon_rect);
     SDL_RenderTexture(renderer, game_panel->result->texture, nullptr, &game_panel->result_rect);
-	RenderButton (&game_panel-> higher_button, false, renderer);
-	RenderButton (&game_panel-> lower_button, false, renderer);
+	//RenderButton (&game_panel-> higher_button, false, renderer);
+	//RenderButton (&game_panel-> lower_button, false, renderer);
 
     Button* gamePanelButtons [] = {
-        &game_panel-> higher_button, 
-        &game_panel-> lower_button,
+    //    &game_panel-> higher_button, 
+    //    &game_panel-> lower_button,
     };
     //DebugDrawButtons(gamePanelButtons, 2, renderer);
 }

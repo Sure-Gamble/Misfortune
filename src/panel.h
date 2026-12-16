@@ -76,8 +76,8 @@ struct GamePanel : Panel {
 	SDL_FRect open_card_icon_rect;
 	Sprite* result;
 	SDL_FRect result_rect;
-	Button higher_button;
-	Button lower_button;
+	//Button higher_button;
+	//Button lower_button;
     PANEL_TYPE type = PANEL_TYPE::GAME_PANEL;
     
 };

@@ -31,7 +31,7 @@ void UpdatePanelButtons(GameData *data, float mx, float my, bool mouseDown, bool
 		&b->reset_bet_button, &b->bet_scrip_button,
 		&s->lucky_token_up, &s->lucky_token_down, &s->scrip_up, &s->scrip_down, &s->convert,
 		&s->pay_off_1, &s->pay_off_2, &s->pay_off_3, &s->pay_off_4, &s->pay_off_5, &s->pay_off_6,   // NYTT
-		&g->higher_button, &g->lower_button                                                           // NYTT
+		//&g->higher_button, &g->lower_button                                                           // NYTT
 	};
 	
   	for(Button* btn : panelButtons){
