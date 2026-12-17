@@ -394,7 +394,7 @@ void RenderMainPanel(MainPanel* main_panel, GameData* data, SDL_Renderer* render
     RenderWonHands(&main_panel->wonHands, data, renderer, font, camera);
     RenderCounter(&main_panel->counter, data, renderer, font, camera);
     RenderDeckBox(&main_panel->deckBox, data, renderer, font, camera);
-
+/*
     //cpu1
 
     SDL_RenderTextureRotated(renderer, main_panel->cpu_1_1->texture, nullptr, &main_panel->cpu_1_1_rect, 90.0, nullptr, SDL_FLIP_NONE);
@@ -423,7 +423,7 @@ void RenderMainPanel(MainPanel* main_panel, GameData* data, SDL_Renderer* render
     SDL_RenderTexture(renderer, main_panel->player_3->texture, nullptr, &main_panel->player_3_rect);
     SDL_RenderTexture(renderer, main_panel->player_4->texture, nullptr, &main_panel->player_4_rect);
     SDL_RenderTexture(renderer, main_panel->player_5->texture, nullptr, &main_panel->player_5_rect);
-
+*/
     //elements
     SDL_RenderTexture(renderer, main_panel->cpu_1_show->texture, nullptr, &main_panel->cpu_1_show_rect);
     SDL_RenderTexture(renderer, main_panel->cpu_2_show->texture, nullptr, &main_panel->cpu_2_show_rect);

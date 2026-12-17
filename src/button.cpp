@@ -67,13 +67,13 @@ void SetupButton(Button* button, ButtonType type, Sprite* spriteBuffer, SDL_FRec
     button->sprite = GetSprite(SPRITE_ID::TestPerk12, spriteBuffer);
     break;
   case ButtonType::ITEM_4:
-    button->sprite = GetSprite(SPRITE_ID::TestPerk4, spriteBuffer);
+    button->sprite = GetSprite(SPRITE_ID::Perk_LadyBug, spriteBuffer);
     break;
   case ButtonType::ITEM_5:
-    button->sprite = GetSprite(SPRITE_ID::TestPerk5, spriteBuffer);
+    button->sprite = GetSprite(SPRITE_ID::Perk_Lucky7, spriteBuffer);
     break;
   case ButtonType::ITEM_6:
-    button->sprite = GetSprite(SPRITE_ID::TestPerk6, spriteBuffer);
+    button->sprite = GetSprite(SPRITE_ID::Perk_HorseShoe, spriteBuffer);
     break;
   case ButtonType::BET_25:
     button->sprite = GetSprite(SPRITE_ID::bet_25, spriteBuffer);

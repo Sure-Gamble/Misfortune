@@ -17,8 +17,11 @@
 
 //#include "shop.h"
 
-
 struct MainPanel;
+
+struct CardHand {
+    Card cards[5];
+};
 
 struct EditorData{
   float* fps_buffer;
@@ -58,11 +61,15 @@ struct GameData {
 
   static const int DECK_SIZE = 52;
   Card cards[DECK_SIZE];
+  CardHand cpu1_hand;
+  CardHand cpu2_hand;
+  CardHand cpu3_hand;
+  CardHand player_hand;
   int roundIndex;
   int levelIndex;
   int levelDifficultyModifier;
-  //int drawTheCorrectCardOnScreen;
-  //int drawThePreviousCardOnScreen;
+  int drawTheCorrectCardOnScreen;
+  int drawThePreviousCardOnScreen;
   int higherOrLower;
   int scripAmount;
   int scripAmountBetted;

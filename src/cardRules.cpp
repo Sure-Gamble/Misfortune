@@ -115,6 +115,15 @@ TrickOutcome HandleCardInput(GameData* data, float mx, float my, bool mousePress
 
     bool p = KeyPressed(&data->input, SDL_SCANCODE_P);
     bool d = KeyPressed(&data->input, SDL_SCANCODE_D);
+    SDL_FRect playerCardRects[5] = {
+        data->mainPanel->player_1_rect,
+        data->mainPanel->player_2_rect,
+        data->mainPanel->player_3_rect,
+        data->mainPanel->player_4_rect,
+        data->mainPanel->player_5_rect
+    };
+
+    
 
     if(data->playerChoice > 0){
         if(p && !d)      out = DiscardOrPlay(data, true);
@@ -130,7 +139,7 @@ TrickOutcome HandleCardInput(GameData* data, float mx, float my, bool mousePress
     if(mousePressedNow){
         for(int i = 0; i < data->HAND_SIZE; ++i){
             if(data->cardsInPlayersHand[i].has_been_played) continue;
-            SDL_FRect r = GetPlayerCardRect(data, i);
+            SDL_FRect r = playerCardRects[i];
             float lift = r.h * 0.15f;                   // inkludera ytan som kortet lyfts upp i, så det inte fladdrar
             if(mx >= r.x && mx <= r.x + r.w && my >= r.y - lift && my <= r.y + r.h){
                 data->playerChoice = i + 1;
@@ -140,21 +149,163 @@ TrickOutcome HandleCardInput(GameData* data, float mx, float my, bool mousePress
     }
     return out;
 }
-
+/*
 
 //Klicka kort
 SDL_FRect GetPlayerCardRect(const GameData* data, int i){
     if(data->mainPanel == nullptr) return SDL_FRect{0, 0, 0, 0};
-    SDL_FRect area = data->mainPanel->gamePanel.rect;
+    SDL_FRect area = {data->mainPanel->gamePanel.rect;
     float cardW   = area.w * 0.10f;
     float cardH   = cardW * 4.0f / 3.0f;
     float gap     = cardW * 0.20f;
     float handW   = data->HAND_SIZE * cardW + (data->HAND_SIZE - 1) * gap;
     float startX  = area.x + (area.w - handW) / 2.0f;
-    float bottomY = area.y + area.h - cardH - area.h * 0.05f;
+    float bottomY = area.y + area.h - cardH - area.h * 0.05f;}
     return SDL_FRect{ startX + i * (cardW + gap), bottomY, cardW, cardH };
 }
+*/
+void DrawHands(GameData* data, SDL_Renderer* renderer) {
+    if (data == nullptr || data->mainPanel == nullptr) return;
 
+    MainPanel* panel = data->mainPanel;
+
+    // CPU 1
+    Card* cpu1_hand[] = {
+        &data->cpu1_hand.cards[0],
+        &data->cpu1_hand.cards[1],
+        &data->cpu1_hand.cards[2],
+        &data->cpu1_hand.cards[3],
+        &data->cpu1_hand.cards[4]
+    };
+
+    Sprite* cpu1_sprites[] = {
+        panel->cpu_1_1, panel->cpu_1_2, panel->cpu_1_3,
+        panel->cpu_1_4, panel->cpu_1_5
+    };
+
+    SDL_FRect* cpu1_rects[] = {
+        &panel->cpu_1_1_rect, &panel->cpu_1_2_rect,
+        &panel->cpu_1_3_rect, &panel->cpu_1_4_rect,
+        &panel->cpu_1_5_rect
+    };
+
+    // CPU 2
+    Card* cpu2_hand[] = {
+        &data->cpu2_hand.cards[0],
+        &data->cpu2_hand.cards[1],
+        &data->cpu2_hand.cards[2],
+        &data->cpu2_hand.cards[3],
+        &data->cpu2_hand.cards[4]
+    };
+
+    Sprite* cpu2_sprites[] = {
+        panel->cpu_2_1, panel->cpu_2_2, panel->cpu_2_3,
+        panel->cpu_2_4, panel->cpu_2_5
+    };
+
+    SDL_FRect* cpu2_rects[] = {
+        &panel->cpu_2_1_rect, &panel->cpu_2_2_rect,
+        &panel->cpu_2_3_rect, &panel->cpu_2_4_rect,
+        &panel->cpu_2_5_rect
+    };
+
+    // CPU 3
+    Card* cpu3_hand[] = {
+        &data->cpu3_hand.cards[0],
+        &data->cpu3_hand.cards[1],
+        &data->cpu3_hand.cards[2],
+        &data->cpu3_hand.cards[3],
+        &data->cpu3_hand.cards[4]
+    };
+
+    Sprite* cpu3_sprites[] = {
+        panel->cpu_3_1, panel->cpu_3_2, panel->cpu_3_3,
+        panel->cpu_3_4, panel->cpu_3_5
+    };
+
+    SDL_FRect* cpu3_rects[] = {
+        &panel->cpu_3_1_rect, &panel->cpu_3_2_rect,
+        &panel->cpu_3_3_rect, &panel->cpu_3_4_rect,
+        &panel->cpu_3_5_rect
+    };
+
+    // Player
+    Card* player_hand[] = {
+        &data->player_hand.cards[0],
+        &data->player_hand.cards[1],
+        &data->player_hand.cards[2],
+        &data->player_hand.cards[3],
+        &data->player_hand.cards[4]
+    };
+
+    Sprite* player_sprites[] = {
+        panel->player_1, panel->player_2, panel->player_3,
+        panel->player_4, panel->player_5
+    };
+
+    SDL_FRect* player_rects[] = {
+        &panel->player_1_rect, &panel->player_2_rect,
+        &panel->player_3_rect, &panel->player_4_rect,
+        &panel->player_5_rect
+    };
+
+    for (int i = 0; i < 5; ++i) {
+        cpu1_sprites[i] = GetSprite(
+            (SPRITE_ID)cpu1_hand[i]->cardImageNumber,
+            data->spriteBuffer
+        );
+
+        SDL_RenderTextureRotated(
+            renderer,
+            cpu1_sprites[i]->texture,
+            nullptr,
+            cpu1_rects[i],
+            90.0,
+            nullptr,
+            SDL_FLIP_NONE
+        );
+
+        cpu2_sprites[i] = GetSprite(
+            (SPRITE_ID)cpu2_hand[i]->cardImageNumber,
+            data->spriteBuffer
+        );
+
+        SDL_RenderTexture(
+            renderer,
+            cpu2_sprites[i]->texture,
+            nullptr,
+            cpu2_rects[i]
+        );
+
+        cpu3_sprites[i] = GetSprite(
+            (SPRITE_ID)cpu3_hand[i]->cardImageNumber,
+            data->spriteBuffer
+        );
+
+        SDL_RenderTextureRotated(
+            renderer,
+            cpu3_sprites[i]->texture,
+            nullptr,
+            cpu3_rects[i],
+            90.0,
+            nullptr,
+            SDL_FLIP_NONE
+        );
+
+        player_sprites[i] = GetSprite(
+            (SPRITE_ID)player_hand[i]->cardImageNumber,
+            data->spriteBuffer
+        );
+
+        SDL_RenderTexture(
+            renderer,
+            player_sprites[i]->texture,
+            nullptr,
+            player_rects[i]
+        );
+    }
+}
+/*
 // Ritar händerna i spelpanelens yta, så att layouten följer panelen.
 void DrawHands(GameData* data, SDL_Renderer* renderer){
     if(data->mainPanel == nullptr) return;
@@ -198,3 +349,4 @@ void DrawHands(GameData* data, SDL_Renderer* renderer){
     }
 
 }
+*/
