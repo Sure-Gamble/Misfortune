@@ -7,6 +7,7 @@
 #include "perkEffects.h"
 #include "spriteLibrary.h"
 #include "SDL3/SDL_scancode.h"
+#include "SDL3/SDL_rect.h"
 #include <string>
 
 
@@ -137,10 +138,10 @@ TrickOutcome HandleCardInput(GameData* data, float mx, float my, bool mousePress
     
         // Klick på ett kort väljer det, precis som tangent 1-5
     if(mousePressedNow){
-        for(int i = 0; i < data->HAND_SIZE; ++i){
+        for(int i = data->HAND_SIZE - 1; i >= 0; --i){
             if(data->cardsInPlayersHand[i].has_been_played) continue;
-            SDL_FRect r = playerCardRects[i];
-            float lift = r.h * 0.15f;                   // inkludera ytan som kortet lyfts upp i, så det inte fladdrar
+            SDL_FRect r = GetPlayerCardRect(data, i);
+            float lift = r.h * 0.15f;                   // inkludera ytan som kortet lyfts upp i
             if(mx >= r.x && mx <= r.x + r.w && my >= r.y - lift && my <= r.y + r.h){
                 data->playerChoice = i + 1;
                 break;
@@ -149,21 +150,67 @@ TrickOutcome HandleCardInput(GameData* data, float mx, float my, bool mousePress
     }
     return out;
 }
-/*
 
-//Klicka kort
+
 SDL_FRect GetPlayerCardRect(const GameData* data, int i){
     if(data->mainPanel == nullptr) return SDL_FRect{0, 0, 0, 0};
-    SDL_FRect area = {data->mainPanel->gamePanel.rect;
-    float cardW   = area.w * 0.10f;
-    float cardH   = cardW * 4.0f / 3.0f;
-    float gap     = cardW * 0.20f;
-    float handW   = data->HAND_SIZE * cardW + (data->HAND_SIZE - 1) * gap;
-    float startX  = area.x + (area.w - handW) / 2.0f;
-    float bottomY = area.y + area.h - cardH - area.h * 0.05f;}
-    return SDL_FRect{ startX + i * (cardW + gap), bottomY, cardW, cardH };
+    const MainPanel* p = data->mainPanel;
+    switch(i){
+        case 0: return p->player_1_rect;
+        case 1: return p->player_2_rect;
+        case 2: return p->player_3_rect;
+        case 3: return p->player_4_rect;
+        case 4: return p->player_5_rect;
+    }
+    return SDL_FRect{0, 0, 0, 0};
 }
-*/
+
+// Motståndaren i duellen är tills vidare cpu 1
+static SDL_FRect GetOpponentCardRect(const GameData* data, int i){
+    if(data->mainPanel == nullptr) return SDL_FRect{0, 0, 0, 0};
+    const MainPanel* p = data->mainPanel;
+    switch(i){
+        case 0: return p->cpu_2_1_rect;
+        case 1: return p->cpu_2_2_rect;
+        case 2: return p->cpu_2_3_rect;
+        case 3: return p->cpu_2_4_rect;
+        case 4: return p->cpu_2_5_rect;
+    }
+    return SDL_FRect{0, 0, 0, 0};
+}
+
+
+void DrawHands(GameData* data, SDL_Renderer* renderer){
+    if(data->mainPanel == nullptr) return;
+    const bool SHOW_OPPONENTS_CARDS = true;            // false = motståndarens kort ritas med baksidan
+
+    for(int i = 0; i < data->HAND_SIZE; ++i){                       // motståndarens hand
+        const Card& c = data->cardsInOpponentsHand[i];
+        if(c.has_been_played) continue;
+        SDL_FRect r = GetOpponentCardRect(data, i);
+        SPRITE_ID id = SHOW_OPPONENTS_CARDS ? (SPRITE_ID)c.cardImageNumber : SPRITE_ID::Back;
+        SDL_RenderTexture(renderer, GetSprite(id, data->spriteBuffer)->texture, NULL, &r);
+    }
+
+    for(int i = 0; i < data->HAND_SIZE; ++i){                       // spelarens hand
+        const Card& c = data->cardsInPlayersHand[i];
+        if(c.has_been_played) continue;
+        SDL_FRect r = GetPlayerCardRect(data, i);
+        if(data->playerChoice == i + 1) r.y -= r.h * 0.15f;         // valt kort lyfts
+        SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)c.cardImageNumber, data->spriteBuffer)->texture, NULL, &r);
+    }
+
+    if(data->playersPlayedCard > 0){                                // spelade kort
+        SDL_FRect r = data->mainPanel->player_show_rect;
+        SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)data->playersPlayedCard, data->spriteBuffer)->texture, NULL, &r);
+    }
+    if(data->opponentsPlayedCard > 0){
+        SDL_FRect r = data->mainPanel->cpu_2_show_rect;
+        SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)data->opponentsPlayedCard, data->spriteBuffer)->texture, NULL, &r);
+    }
+}
+
+/*
 void DrawHands(GameData* data, SDL_Renderer* renderer) {
     if (data == nullptr || data->mainPanel == nullptr) return;
 
@@ -305,6 +352,7 @@ void DrawHands(GameData* data, SDL_Renderer* renderer) {
         );
     }
 }
+*/
 /*
 // Ritar händerna i spelpanelens yta, så att layouten följer panelen.
 void DrawHands(GameData* data, SDL_Renderer* renderer){

@@ -14,7 +14,7 @@ struct TrickOutcome {
   Card opponentCard;
 };
 
-//SDL_FRect GetPlayerCardRect(const GameData* data, int i);   // kortets plats i spelarens hand (ej lyft)
+SDL_FRect GetPlayerCardRect(const GameData* data, int i);   // kortets plats i spelarens hand (ej lyft)
 
 
 void DealHands(GameData* data);                 // delar ut 5 kort var, från data->deckIndex
