@@ -10,7 +10,8 @@ AudioSystem* g_audioSystem;
 
 static const SoundDataEntry all_sound_data[] = {
   {SFX_ID::FALLBACK, "assets/audio/sfx/fallback.wav"},
-  {SFX_ID::JUMP, "assets/audio/sfx/fallback.wav"},
+  {SFX_ID::TRICK_WON, "assets/audio/sfx/Jaa.wav"},
+  {SFX_ID::TRICK_LOOSE, "assets/audio/sfx/Naj.wav"},
 };
 
 void InitializeAudioSystem(AudioSystem* audio, Memory::Arena* arena_main){

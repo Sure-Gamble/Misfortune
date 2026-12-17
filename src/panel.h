@@ -24,10 +24,15 @@ struct PanelLayout{
 enum class PANEL_TYPE{
     NONE,
 	MAIN_PANEL,
-	GAME_PANEL,
-	BET_PANEL,
-    SIDE_PANEL,
+	DECK,
+	TOKEN_BOX,
+	TRINKET_BOX,
+	DRAWER,
+	WON_HANDS,
+	COUNTER,
 };
+
+
 
 struct Panel{	
     PANEL_TYPE type;
@@ -37,78 +42,147 @@ struct Panel{
 	bool is_active;
 };
 
+struct DeckBox : Panel {
+	PANEL_TYPE type = PANEL_TYPE::DECK;
+	Sprite* deck_dealing;
+	SDL_FRect deck_dealing_rect;
+	Sprite* deck_discardfase;
+	SDL_FRect deck_discardfase_rect;
+	Sprite* discard_pile;
+	SDL_FRect discard_pile_rect;
+	Sprite* deck_inactive;
+	SDL_FRect deck_inactive_rect;
+};
 
-struct SidePanel : Panel {
-	ValueBox quota_int_1;
-	ValueBox quota_int_2;
-	ValueBox quota_int_3;
-	ValueBox quota_int_4;
-	Button pay_off_1;
-	Button pay_off_2;
-	Button pay_off_3;
-	Button pay_off_4;
-	Button pay_off_5;
-	Button coin_slot_button;
-	ValueBox conversion_ratio;
-	ValueBox token_convert;
-	ValueBox scrip_convert;
-	Button lucky_token_up;
-	Button lucky_token_down;
-	Button scrip_up;
-	Button scrip_down;
-	Button convert;
-    PANEL_TYPE type = PANEL_TYPE::SIDE_PANEL;
-
+struct TokenBox : Panel {
+	PANEL_TYPE type = PANEL_TYPE::TOKEN_BOX;
+	ValueBox tokens_total;
+	ValueBox bet_value;
+	Button place_bet;
 };
 	
-struct GamePanel : Panel {
-	Sprite* round_counter_texture;
-	SDL_FRect round_counter_icon_rect;
-	Sprite* covererd_card;
-	SDL_FRect covererd_card_icon_rect;
-	Sprite* open_card;
-	SDL_FRect open_card_icon_rect;
-	Button higher_button;
-	Button lower_button;
-    PANEL_TYPE type = PANEL_TYPE::GAME_PANEL;
-    
+struct TrinketBox : Panel {
+	PANEL_TYPE type = PANEL_TYPE::TRINKET_BOX;
+	Sprite* trinket_1;
+	SDL_FRect trinket_1_rect;
+	Sprite* trinket_2;
+	SDL_FRect trinket_2_rect;
+	Sprite* trinket_3;
+	SDL_FRect trinket_3_rect;
+	Sprite* trinket_4;
+	SDL_FRect trinket_4_rect;
 };
 
-struct BetPanel : Panel {
-	Sprite* token_texture;
-	SDL_FRect token_icon_rect;
-	ValueBox token_value;
-	Sprite* scrip_texture;
-	SDL_FRect scrip_icon_rect;
-	ValueBox scrip_value;
-	Sprite* prompt_bet_texture;
-	SDL_FRect prompt_bet_rect;
-	Button value_1_button;
-	Button value_2_button;
-	Button value_3_button;
-	Button value_4_button;
-	Button bet_scrip_button;
-	Button reset_bet_button;
-	ValueBox bet_int_1;
-	ValueBox bet_int_2;
-	ValueBox bet_int_3;
-	ValueBox bet_int_4;
-    PANEL_TYPE type = PANEL_TYPE::BET_PANEL;
+struct Drawer : Panel {
+	PANEL_TYPE type = PANEL_TYPE::DRAWER;
+	Button item_1;
+	Button item_2;
+	Button item_3;
+	Button item_4;
+	Button item_5;
+	Button item_6;
+};
 
+struct WonHands : Panel {
+	PANEL_TYPE type = PANEL_TYPE::WON_HANDS;
+	Sprite* won_1;
+	SDL_FRect won_1_rect;
+	Sprite* won_2;
+	SDL_FRect won_2_rect;
+	Sprite* won_3;
+	SDL_FRect won_3_rect;
+	Sprite* won_4;
+	SDL_FRect won_4_rect;
+	Sprite* won_5;
+	SDL_FRect won_5_rect;
+};
+
+struct Counter : Panel {
+	PANEL_TYPE type = PANEL_TYPE::COUNTER;
+	ValueBox counter_int_1;
+	ValueBox counter_int_2;
+	ValueBox counter_int_3;
+	ValueBox counter_int_4;
+	ValueBox counter_int_5;
 };
 
 struct MainPanel : Panel {
-    SidePanel sidePanel;
-    GamePanel gamePanel;
-    BetPanel betPanel;
-    PANEL_TYPE type = PANEL_TYPE::MAIN_PANEL;
+	PANEL_TYPE type = PANEL_TYPE::MAIN_PANEL;
+	//PANELS
+	DeckBox deckBox;
+    TokenBox tokenBox;
+    TrinketBox trinketBox;
+    Drawer drawer;
+	WonHands wonHands;
+	Counter counter;
+    //DECKS
+	//cpu1
+	Sprite* cpu_1_1;
+	SDL_FRect cpu_1_1_rect;
+	Sprite* cpu_1_2;
+	SDL_FRect cpu_1_2_rect;
+	Sprite* cpu_1_3;
+	SDL_FRect cpu_1_3_rect;
+	Sprite* cpu_1_4;
+	SDL_FRect cpu_1_4_rect;
+	Sprite* cpu_1_5;
+	SDL_FRect cpu_1_5_rect;
+	//cpu2
+	Sprite* cpu_2_1;
+	SDL_FRect cpu_2_1_rect;
+	Sprite* cpu_2_2;
+	SDL_FRect cpu_2_2_rect;
+	Sprite* cpu_2_3;
+	SDL_FRect cpu_2_3_rect;
+	Sprite* cpu_2_4;
+	SDL_FRect cpu_2_4_rect;
+	Sprite* cpu_2_5;
+	SDL_FRect cpu_2_5_rect;
+	//cpu3
+	Sprite* cpu_3_1;
+	SDL_FRect cpu_3_1_rect;
+	Sprite* cpu_3_2;
+	SDL_FRect cpu_3_2_rect;
+	Sprite* cpu_3_3;
+	SDL_FRect cpu_3_3_rect;
+	Sprite* cpu_3_4;
+	SDL_FRect cpu_3_4_rect;
+	Sprite* cpu_3_5;
+	SDL_FRect cpu_3_5_rect;
+	//player
+	Sprite* player_1;
+	SDL_FRect player_1_rect;
+	Sprite* player_2;
+	SDL_FRect player_2_rect;
+	Sprite* player_3;
+	SDL_FRect player_3_rect;
+	Sprite* player_4;
+	SDL_FRect player_4_rect;
+	Sprite* player_5;
+	SDL_FRect player_5_rect;
+	//ELEMENTS
+	Sprite* cpu_1_show;
+	SDL_FRect cpu_1_show_rect;
+	Sprite* cpu_2_show;
+	SDL_FRect cpu_2_show_rect;
+	Sprite* cpu_3_show;
+	SDL_FRect cpu_3_show_rect;
+	Sprite* player_show;
+	SDL_FRect player_show_rect;
+	Sprite* round_counter;
+	SDL_FRect round_counter_rect;
+	Button drawer_button;
 
 };
 
 SDL_FRect ToScreenRect(NormalizedRect layout);
-void RenderPanelMockup(MainPanel* main_panel, SDL_Renderer* renderer);
-void RenderMainPanel(MainPanel* main_panel, SDL_Renderer* renderer, GameData* data, FontAtlas* font, Camera* camera);
-void RenderSidePanel(SidePanel* side_panel, SDL_Renderer* renderer, GameData* data, FontAtlas* font, Camera* camera);
-void RenderGamePanel(GamePanel* game_panel, SDL_Renderer* renderer, GameData* data, FontAtlas* font, Camera* camera);
-void RenderBetPanel(BetPanel* bet_panel, SDL_Renderer* renderer, GameData* data, FontAtlas* font, Camera* camera);
+
+void RenderMainPanel(MainPanel* main_panel, GameData* data, SDL_Renderer* renderer, FontAtlas* font, Camera* camera);
+void RenderDeckBox(DeckBox* deck_box, GameData* data, SDL_Renderer* renderer, FontAtlas* font, Camera* camera);
+void RenderTokenBox(TokenBox* token_box, GameData* data, SDL_Renderer* renderer, FontAtlas* font, Camera* camera);
+void RenderTrinketBox(TrinketBox* trinket_box, GameData* data, SDL_Renderer* renderer, FontAtlas* font, Camera* camera);
+void RenderDrawer(Drawer* drawer, GameData* data, SDL_Renderer* renderer, FontAtlas* font, Camera* camera);
+void RenderWonHands(WonHands* won_hands, GameData* data, SDL_Renderer* renderer, FontAtlas* font, Camera* camera);
+void RenderCounter(Counter* counter, GameData* data, SDL_Renderer* renderer, FontAtlas* font, Camera* camera);
+
 void InitializeLayout (MainPanel* main_panel, GameData* data);

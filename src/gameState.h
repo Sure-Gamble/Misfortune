@@ -1,15 +1,22 @@
 #pragma once
 #include "arena.h"
 #include "audioSystem.h"
+#include "bet.h"
+#include "button.h"
 #include "camera.h"
+#include "card.h"
+#include "cardFlip.h"
+#include "converter.h"
+#include "effects.h"
 #include "fontLibrary.h"
+#include "gamePhase.h"
 #include "imgui/imgui_internal.h"
 #include "input.h"
+#include "perks.h"
 #include "spriteLibrary.h"
-#include "card.h"
-#include "button.h"
-#include "effects.h"
-#include "cardFlip.h" 
+
+//#include "shop.h"
+
 
 struct MainPanel;
 
@@ -32,7 +39,8 @@ struct GameData {
   Input input;
   Sprite* spriteBuffer;
   AudioSystem audio;
-  FontAtlas font; // not relevant
+  FontAtlas font;
+  //FontAtlas font_matrix;
   bool running;
   Memory::Arena* arena_main;
   Memory::Arena* arena_images;
@@ -53,8 +61,8 @@ struct GameData {
   int roundIndex;
   int levelIndex;
   int levelDifficultyModifier;
-  int drawTheCorrectCardOnScreen;
-  int drawThePreviousCardOnScreen;
+  //int drawTheCorrectCardOnScreen;
+  //int drawThePreviousCardOnScreen;
   int higherOrLower;
   int scripAmount;
   int scripAmountBetted;
@@ -77,5 +85,53 @@ struct GameData {
 
   // flipp
   CardFlip cardFlip;                      // NYTT: flipp-animationen för kortet
+
+  //Converterstuff
+  Converter converter;
+  int convertSellTokens = 0;
+  int convertBuyTokens  = 0;
+
+
+  //ShopStuff
+  bool timeToGoToTheShop;
+  int shopIndex;    // räknar klarade nivåer, vid 3 öppnas butiken
+
+  static const int AMOUNT_OF_PERKS_IN_GAME = 12;
+  static const int AMOUNT_OF_PERKS_PLAYER_CAN_HAVE_AT_ONCE = 3;
+  Perks perksAvailableInShop[AMOUNT_OF_PERKS_IN_GAME];               // hela listan, blandas
+  Perks perksShownToPlayerInShop[AMOUNT_OF_PERKS_PLAYER_CAN_HAVE_AT_ONCE];   // de tre som visas just nu
+ 
+  bool perkTheCrownActiveForPlayer = false; 
+  bool perkCrystalBallActiveForPlayer= false;
+  bool perkHorseShoeActiveForPlayer = false;
+  bool perkLadyBugActiveForPlayer = false;
+  bool perkLucky7ActiveForPlayer =  false;
+  bool perkLuckyCoinActiveForPlayer = false;
+  bool perkLuckyStarActiveForPlayer = false;
+  bool perkRabbitsFootActiveForPlayer = false;
+
+  bool testPerk9ActiveForPlayer = false;
+  bool testPerk10ActiveForPlayer = false;
+  bool testPerk11ActiveForPlayer = false;
+  bool testPerk12ActiveForPlayer = false;
+
+//PhaseStuff
+  GamePhase     phase        = GamePhase::INTRO;
+  GameplayPhase gameplayPhase = GameplayPhase::DISCARD;
+  float         phaseTimer   = 0.0f;   // sekunder sedan fasen började
+  int           betRound     = 0;      // 0 = första insatsen, 1 = andra
+  bool          paused       = false;
+
+
+  static const int HAND_SIZE = 5;           // antal kort i varje hand
+  Card cardsInPlayersHand[HAND_SIZE];       // spelarens hand
+  Card cardsInOpponentsHand[HAND_SIZE];     // motståndarens hand
+  int deckIndex;            // nästa kort att dra ur leken
+  int playerChoice;         // 0 = inget valt, 1 till 5 = valt kort
+  int playersPlayedCard;    // bildnummer för spelarens spelade kort
+  int opponentsPlayedCard;  // bildnummer för motståndarens spelade kort
+
+  BetSlider betSlider;
+
  };
 

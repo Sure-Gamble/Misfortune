@@ -88,15 +88,21 @@ enum class SPRITE_ID{
   King_of_club,
   King_of_diamond,
   King_of_heart,
-  King_of_spade,
+  King_of_spade, //71
 
+
+  drawer,
+  tokenbox,
+  counter,
   Higher,
   Lower,
+  Result,
   PlayerGuessedWrong,
   BothCardsWereEqual,
   layoutTest,
   GameOverScreen,
   VictoryScreen,
+  RoundCounter,
 
   arrow_up,
   arrow_down,
@@ -108,12 +114,42 @@ enum class SPRITE_ID{
   bet_75,
   bet_100,
   place_bet_text,
-
+  quota_meter,
+  coin_slot,
   buttonTest01,
   button_higher_OFFHOVERON,
   button_lower_OFFHOVERON,
   Stars,
-  Jackpot
+  Jackpot,
+
+  ShopScreen,
+  ShopPerk1,
+  ShopPerk2,
+  ShopPerk3,
+
+  Perk_Crown,
+  Perk_CrystalBall,
+  Perk_HorseShoe,
+  Perk_LadyBug,
+  Perk_Lucky7,
+  Perk_LuckyCoin,
+  Perk_LuckyStar,
+  Perk_RabbitsFoot,
+  TestPerk9,
+  TestPerk10,
+  TestPerk11,
+  TestPerk12,
+/*
+  Level_1,
+  Level_2,
+  Level_3,
+  Level_4,
+  Level_5,
+  Level_6,
+  Level_7,
+  Level_8,
+  Level_9
+*/
 };
 
 const int NOT_SET = -1;

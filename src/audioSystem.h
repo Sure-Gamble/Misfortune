@@ -7,8 +7,8 @@ namespace Memory{
 
 enum class SFX_ID{
   FALLBACK,
-  JUMP,
-  
+  TRICK_WON,
+  TRICK_LOOSE,
   COUNT
 };
 

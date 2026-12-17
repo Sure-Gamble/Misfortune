@@ -10,53 +10,85 @@
 
 namespace PanelLayouts{
     constexpr NormalizedRect MAIN_PANEL = {0.0f, 0.0f, 1.0f, 1.0f};
-    constexpr NormalizedRect SIDE_PANEL = {0.0000f, 0.0000f, 0.1836f, 1.000f};
-    constexpr NormalizedRect GAME_PANEL = {0.1836f, 0.000f, 0.8164f, 0.6759f};
-    constexpr NormalizedRect BET_PANEL = {0.1836f, 0.6759f, 0.8164f, 0.3241f};
+    constexpr NormalizedRect DECK = {0.2812f, 0.1833f, 0.4512f, 1.1246f};
+    constexpr NormalizedRect TOKEN_BOX = {0.0572f, 0.0920f, 0.1670f, 0.2003f};
+    constexpr NormalizedRect TRINKET_BOX = {0.7637f, 0.0647f, 0.2047f, 0.0902f};
+    constexpr NormalizedRect WON_HANDS = {0.0465f, 0.8399f, 0.1897f, 0.0948f};
+    constexpr NormalizedRect COUNTER = {0.8008f, 0.7815f, 0.1361f, 0.1299f};
+    constexpr NormalizedRect DRAWER = {1.0010f, 0.7224f, 0.2707f, 0.2725f};
 }
 namespace ElementLayout{
-    //side panel
-    constexpr NormalizedRect QUOTA_INT_1 = {0.1880f, 0.1390f, 0.1400f, 0.0867f};
-    constexpr NormalizedRect QUOTA_INT_2 = {0.3480f, 0.1390f, 0.1400f, 0.0867f};
-    constexpr NormalizedRect QUOTA_INT_3 = {0.5080f, 0.1390f, 0.1400f, 0.0867f};
-    constexpr NormalizedRect QUOTA_INT_4 = {0.6680f, 0.1390f, 0.1400f, 0.0867f};
-    constexpr NormalizedRect PAY_OFF_1 = {0.2620f, 0.3208f, 0.0863f, 0.0303f};
-    constexpr NormalizedRect PAY_OFF_2 = {0.3035f, 0.2800f, 0.0958f, 0.0334f};
-    constexpr NormalizedRect PAY_OFF_3= {0.4281f, 0.2602f, 0.0958f, 0.0334f};
-    constexpr NormalizedRect PAY_OFF_4 = {0.5623f, 0.2685f, 0.0895f, 0.0334f};
-    constexpr NormalizedRect PAY_OFF_5 = {0.6262f, 0.3145f, 0.1182f, 0.0334f};
-    constexpr NormalizedRect COIN_SLOT = {0.4121f, 0.3103f, 0.1789f, 0.0606f};
-    constexpr NormalizedRect CONVERSION_RATIO = {0.1981f, 0.6082f, 0.6070f, 0.0679f}; 
-    constexpr NormalizedRect TOKEN_CONVERT = {0.2428f, 0.6928f, 0.0863f, 0.0251f}; 
-    constexpr NormalizedRect SCRIP_CONVERT = {0.3546f, 0.7304f, 0.0927f, 0.0230f}; 
-    constexpr NormalizedRect TOKEN_UP = {0.3450f, 0.8130f, 0.1182f, 0.0219f};
-    constexpr NormalizedRect TOKEN_DOWN = {0.3482f, 0.8422f, 0.1118f, 0.0261f};
-    constexpr NormalizedRect SCRIP_UP = {0.7284f, 0.8088f, 0.0990f, 0.0251f};
-    constexpr NormalizedRect SCRIP_DOWN = {0.7252f, 0.8422f, 0.0990f, 0.0261f};
-    constexpr NormalizedRect CONVERT = {0.1949f, 0.8913f, 0.6518f, 0.0867f};
-    // game panel
-    constexpr NormalizedRect ROUND_COUNTER = {0.3006f, 0.0415f, 0.2138f, 0.1046f};
-    constexpr NormalizedRect COVERED_CARD = {0.1829f, 0.2431f, 0.1808f, 0.5600f};
-    constexpr NormalizedRect OPEN_CARD = {0.4326f, 0.2415f, 0.1822f, 0.5662f};
-    constexpr NormalizedRect HIGHER = {0.7956f, 0.6462f, 0.1801f, 0.1662f};
-    constexpr NormalizedRect LOWER = {0.7956f, 0.8308f, 0.1801f, 0.1646f};
-    // bet panel
-    constexpr NormalizedRect TOKEN_VALUE = {0.016f, 0.082f, 0.055f, 0.145f};
-    constexpr NormalizedRect SCRIP_VALUE = {0.081f, 0.082f, 0.055f, 0.145f};
-    constexpr NormalizedRect TOKEN = {0.016f, 0.245f, 0.055f, 0.735f};
-    constexpr NormalizedRect SCRIP = {0.081f, 0.245f, 0.055f, 0.735f};
-    constexpr NormalizedRect MAKE_BET_PROMPT = {0.345f, 0.238f, 0.261f, 0.218f};
-    constexpr NormalizedRect VALUE_1 = {0.267f, 0.524f, 0.071f, 0.276f};
-    constexpr NormalizedRect VALUE_2 = {0.344f, 0.524f, 0.071f, 0.276f};
-    constexpr NormalizedRect VALUE_3 = {0.421f, 0.524f, 0.071f, 0.276f};
-    constexpr NormalizedRect VALUE_4 = {0.498f, 0.524f, 0.071f, 0.276f};
-    constexpr NormalizedRect BET_BUTTON = {0.575f, 0.524f, 0.110f, 0.130f};
-    constexpr NormalizedRect RESET_BUTTON = {0.575f, 0.670f, 0.110f, 0.130f};
-    constexpr NormalizedRect BET_INT_1 = {0.820f, 0.432f, 0.032f, 0.252f};
-    constexpr NormalizedRect BET_INT_2 = {0.858f, 0.432f, 0.032f, 0.252f};
-    constexpr NormalizedRect BET_INT_3 = {0.896f, 0.432f, 0.032f, 0.252f};
-    constexpr NormalizedRect BET_INT_4 = {0.934f, 0.432f, 0.032f, 0.252f};
-    
+    // DECK
+    constexpr NormalizedRect DECK_DEALING = {0.3381f, 0.1083f, 0.2866f, 0.3143f};
+    constexpr NormalizedRect DECK_DISCARDFASE = {0.0993f, 0.1083f, 0.2866f, 0.3143f};
+    constexpr NormalizedRect DISCARD_PILE = {0.5806f, 0.1083f, 0.2866f, 0.3143f};
+    constexpr NormalizedRect DECK_INACTIVE = {0.3406f, 0.7298f, 0.2866f, 0.3143f};
+    // TOKEN_BOX
+    constexpr NormalizedRect TOKENS_TOTAL = {0.4000f, 0.1108f, 0.3877f, 0.2533f};
+    constexpr NormalizedRect BET_VALUE = {0.1602f, 0.4508f, 0.2779f, 0.1700f};
+    constexpr NormalizedRect PLACE_BET = {0.5591f, 0.4442f, 0.2868f, 0.1900f};
+    // TRINKET_PANEL
+    constexpr NormalizedRect TRINKET_SLOT_1 = {0.0275f, 0.1037f, 0.2018f, 0.8074f};
+    constexpr NormalizedRect TRINKET_SLOT_2 = {0.2752f, 0.1037f, 0.2018f, 0.8074f};
+    constexpr NormalizedRect TRINKET_SLOT_3 = {0.5248f, 0.1037f, 0.2018f, 0.8074f};
+    constexpr NormalizedRect TRINKET_SLOT_4 = {0.7725f, 0.1037f, 0.2018f, 0.8074f};
+    // DRAWER
+    constexpr NormalizedRect DRAWER_ITEM_1 = {0.2292f, 0.1416f, 0.1694f, 0.3103f};
+    constexpr NormalizedRect DRAWER_ITEM_2 = {0.4465f, 0.1416f, 0.1694f, 0.3103f};
+    constexpr NormalizedRect DRAWER_ITEM_3 = {0.6681f, 0.1416f, 0.1694f, 0.3103f};
+    constexpr NormalizedRect DRAWER_ITEM_4 = {0.2292f, 0.4815f, 0.1694f, 0.3103f};
+    constexpr NormalizedRect DRAWER_ITEM_5 = {0.4465f, 0.4815f, 0.1694f, 0.3103f};
+    constexpr NormalizedRect DRAWER_ITEM_6 = {0.6681f, 0.4815f, 0.1694f, 0.3103f};
+    // WON_HANDS
+    constexpr NormalizedRect W_HAND_1 = {0.0344f, 0.1144f, 0.1321f, 0.7283f};
+    constexpr NormalizedRect W_HAND_2 = {0.2326f, 0.1144f, 0.1321f, 0.7283f};
+    constexpr NormalizedRect W_HAND_3 = {0.4316f, 0.1144f, 0.1321f, 0.7283f};
+    constexpr NormalizedRect W_HAND_4 = {0.6305f, 0.1144f, 0.1321f, 0.7283f};
+    constexpr NormalizedRect W_HAND_5 = {0.8309f, 0.1144f, 0.1321f, 0.7283f};
+    // COUNTER
+    constexpr NormalizedRect COUNTER_INT_1 = {0.1409f, 0.2268f, 0.1188f, 0.5464f};
+    constexpr NormalizedRect COUNTER_INT_2 = {0.2928f, 0.2268f, 0.1188f, 0.5464f};
+    constexpr NormalizedRect COUNTER_INT_3 = {0.4392f, 0.2268f, 0.1188f, 0.5464f};
+    constexpr NormalizedRect COUNTER_INT_4 = {0.5939f, 0.2268f, 0.1188f, 0.5464f};
+    constexpr NormalizedRect COUNTER_INT_5 = {0.7431f, 0.2268f, 0.1188f, 0.5464f};
+    // Group: CPU_1
+    constexpr NormalizedRect CPU1_1 = {-0.0923f, 0.3124f, 0.2008f, 0.2314f};
+    constexpr NormalizedRect CPU1_2 = {-0.0923f, 0.3643f, 0.2008f, 0.2314f};
+    constexpr NormalizedRect CPU1_3 = {-0.0923f, 0.4211f, 0.2008f, 0.2314f};
+    constexpr NormalizedRect CPU1_4 = {-0.0923f, 0.4726f, 0.2008f, 0.2314f};
+    constexpr NormalizedRect CPU1_5 = {-0.0923f, 0.5302f, 0.2008f, 0.2314f};
+    // Group: CPU_2
+    constexpr NormalizedRect CPU2_1 = {0.3699f, -0.1861f, 0.1299f, 0.3576f};
+    constexpr NormalizedRect CPU2_2 = {0.4019f, -0.1881f, 0.1299f, 0.3576f};
+    constexpr NormalizedRect CPU2_3 = {0.4342f, -0.1881f, 0.1299f, 0.3576f};
+    constexpr NormalizedRect CPU2_4 = {0.4709f, -0.1881f, 0.1299f, 0.3576f};
+    constexpr NormalizedRect CPU2_5 = {0.5009f, -0.1881f, 0.1299f, 0.3576f};
+    // Group: CPU_3
+    constexpr NormalizedRect CPU3_1 = {0.8892f, 0.2450f, 0.2008f, 0.1740f};
+    constexpr NormalizedRect CPU3_2 = {0.8892f, 0.3033f, 0.2008f, 0.1740f};
+    constexpr NormalizedRect CPU3_3 = {0.8892f, 0.3567f, 0.2008f, 0.1740f};
+    constexpr NormalizedRect CPU3_4 = {0.8892f, 0.4116f, 0.2008f, 0.1740f};
+    constexpr NormalizedRect CPU3_5 = {0.8892f, 0.4693f, 0.2008f, 0.1740f};
+    // Group: PLAYER_CARDS
+    constexpr NormalizedRect PLAYER_1 = {0.2743f, 0.8448f, 0.1305f, 0.3606f};
+    constexpr NormalizedRect PLAYER_2 = {0.3378f, 0.8448f, 0.1305f, 0.3606f};
+    constexpr NormalizedRect PLAYER_3 = {0.4138f, 0.8448f, 0.1305f, 0.3606f};
+    constexpr NormalizedRect PLAYER_4 = {0.5043f, 0.8448f, 0.1305f, 0.3606f};
+    constexpr NormalizedRect PLAYER_5 = {0.5870f, 0.8448f, 0.1305f, 0.3606f};
+    //show of cards
+    constexpr NormalizedRect CPU_1_SHOW = {0.2791f, 0.3910f, 0.0894f, 0.2444f};
+    constexpr NormalizedRect CPU_2_SHOW = {0.4542f, 0.1922f, 0.0894f, 0.2444f};
+    constexpr NormalizedRect CPU_3_SHOW = {0.6258f, 0.3910f, 0.0894f, 0.2444f};
+    constexpr NormalizedRect PLAYER_SHOW = {0.4542f, 0.5588f, 0.0894f, 0.2444f};
+    constexpr NormalizedRect ROUND_COUNTER = {0.3701f, 0.2576f, 0.2602f, 0.1055f};
+    //drawer
+    constexpr NormalizedRect DRAWER_ACTIVE = {0.7300f, 0.7172f, 0.2707f, 0.2725f};
+    constexpr NormalizedRect DRAWER_BUTTON = {0.9680f, 0.7972f, 0.0304f, 0.0955f};
+}
+
+namespace Colors{
+    constexpr SDL_Color brown_1 = {77, 41, 34, 255};
+    constexpr SDL_Color brown_2 = {60, 27, 31, 255};
 }
 
 SDL_FRect GetElementRect(SDL_FRect parent, NormalizedRect element){
@@ -68,207 +100,335 @@ SDL_FRect GetElementRect(SDL_FRect parent, NormalizedRect element){
     };
 }
 
-void DrawMockupElement(SDL_Renderer* renderer, SDL_FRect parent, NormalizedRect layout, Uint8 r, Uint8 g, Uint8 b){
-    SDL_FRect rect = GetElementRect(parent, layout);
-    SDL_SetRenderDrawColor(renderer, r, g, b, 255);
-    SDL_RenderFillRect(renderer, &rect);
-}
-
-
 SDL_FRect ToScreenRect(NormalizedRect layout){
     return {layout.x * SCREEN_WIDTH, layout.y * SCREEN_HEIGHT, layout.width * SCREEN_WIDTH, layout.height * SCREEN_HEIGHT};
 }
-
-//void RenderPanel(Panel* panel, SDL_Renderer* renderer, Camera* camera){
-//    if(!panel->is_active || panel->sprite == nullptr) return;
-//    RenderSprite_World(SpriteRenderInfo(panel->sprite), renderer, camera, panel->rect.x, panel->rect.y, 1.0f, 1.0f, false);
-//}
 
 void RenderPanel(Panel* panel, SDL_Renderer* renderer){
     if(!panel->is_active || panel->sprite == nullptr) return;
     SDL_RenderTexture(renderer, panel->sprite->texture, nullptr, &panel->rect);
 }
 
-void InitializeSidePanel(SidePanel* side_panel, GameData* data, FontAtlas* font){
-    SDL_FRect parent = side_panel->rect;
-	side_panel-> quota_int_1.box = GetElementRect(parent, ElementLayout::QUOTA_INT_1);
-    side_panel-> quota_int_2.box = GetElementRect(parent, ElementLayout::QUOTA_INT_2);
-    side_panel-> quota_int_3.box = GetElementRect(parent, ElementLayout::QUOTA_INT_3);
-    side_panel-> quota_int_4.box = GetElementRect(parent, ElementLayout::QUOTA_INT_4);
-    ValueBox_INIT(&side_panel->quota_int_1);
-    ValueBox_INIT(&side_panel->quota_int_2);
-    ValueBox_INIT(&side_panel->quota_int_3);
-    ValueBox_INIT(&side_panel->quota_int_4);
+void InitializeDeckBox(DeckBox* deck_box, GameData* data, FontAtlas* font){
+    SDL_FRect parent = deck_box->rect;
 
-	SetupButton (&side_panel-> pay_off_1, ButtonType::QUOTA_1, data->spriteBuffer, GetElementRect(parent, ElementLayout::PAY_OFF_1), Alignment::Left, font, "10");
-    SetupButton (&side_panel-> pay_off_2, ButtonType::QUOTA_2, data->spriteBuffer, GetElementRect(parent, ElementLayout::PAY_OFF_2), Alignment::Left, font, "20");
-    SetupButton (&side_panel-> pay_off_3, ButtonType::QUOTA_3, data->spriteBuffer, GetElementRect(parent, ElementLayout::PAY_OFF_3), Alignment::Left, font, "30");
-    SetupButton (&side_panel-> pay_off_4, ButtonType::QUOTA_4, data->spriteBuffer, GetElementRect(parent, ElementLayout::PAY_OFF_4), Alignment::Left, font, "40");
-    SetupButton (&side_panel-> pay_off_5, ButtonType::QUOTA_5, data->spriteBuffer, GetElementRect(parent, ElementLayout::PAY_OFF_5), Alignment::Left, font, "50");
-    SetupButton (&side_panel-> coin_slot_button, ButtonType::CONFIRM_BET, data->spriteBuffer, GetElementRect(parent, ElementLayout::COIN_SLOT), Alignment::Left);
+    deck_box->deck_dealing = GetSprite(SPRITE_ID::Back, data->spriteBuffer);
+    deck_box->deck_discardfase = GetSprite(SPRITE_ID::Back, data->spriteBuffer);
+    deck_box->discard_pile = GetSprite(SPRITE_ID::Back, data->spriteBuffer);
+    deck_box->deck_inactive = GetSprite(SPRITE_ID::Back, data->spriteBuffer);
 
-    side_panel-> conversion_ratio.box = GetElementRect(parent, ElementLayout::CONVERSION_RATIO);
-    side_panel-> token_convert.box = GetElementRect(parent, ElementLayout::TOKEN_CONVERT);
-    side_panel-> scrip_convert.box = GetElementRect(parent, ElementLayout::SCRIP_CONVERT);
-
-	SetupButton (&side_panel-> lucky_token_up, ButtonType::TOKEN_MORE, data->spriteBuffer, GetElementRect(parent, ElementLayout::TOKEN_UP), Alignment::Left);
-	SetupButton (&side_panel-> lucky_token_down, ButtonType::TOKEN_LESS, data->spriteBuffer, GetElementRect(parent, ElementLayout::TOKEN_DOWN), Alignment::Left);
-	SetupButton (&side_panel-> scrip_up, ButtonType::SCRIP_MORE, data->spriteBuffer, GetElementRect(parent, ElementLayout::SCRIP_UP), Alignment::Left);
-	SetupButton (&side_panel-> scrip_down, ButtonType::SCRIP_LESS, data->spriteBuffer, GetElementRect(parent, ElementLayout::SCRIP_DOWN), Alignment::Left);
-	SetupButton (&side_panel-> convert, ButtonType::CONVERT, data->spriteBuffer, GetElementRect(parent, ElementLayout::CONVERT), Alignment::Left);
-}
-
-void RenderSidePanel(SidePanel* side_panel, SDL_Renderer* renderer, FontAtlas* font, Camera* camera){
-    if (!side_panel->is_active)return;
-
-    ValueBox_Display(&side_panel->quota_int_1, renderer, font, camera);
-    ValueBox_Display(&side_panel->quota_int_2, renderer, font, camera);
-    ValueBox_Display(&side_panel->quota_int_3, renderer, font, camera);
-    ValueBox_Display(&side_panel->quota_int_4, renderer, font, camera);
-
-	RenderButton (&side_panel-> pay_off_1, false, renderer);
-    RenderButton (&side_panel-> pay_off_2, false, renderer);
-    RenderButton (&side_panel-> pay_off_3, false, renderer);
-    RenderButton (&side_panel-> pay_off_4, false, renderer);
-    RenderButton (&side_panel-> pay_off_5, false, renderer);
-    RenderButton (&side_panel-> coin_slot_button, false, renderer);
-
-    ValueBox_Display(&side_panel->conversion_ratio, renderer, font, camera);
-    ValueBox_Display(&side_panel->token_convert, renderer, font, camera);
-    ValueBox_Display(&side_panel->scrip_convert, renderer, font, camera);
-
-	RenderButton (&side_panel-> lucky_token_up, false, renderer);
-	RenderButton (&side_panel-> lucky_token_down, false, renderer);
-	RenderButton (&side_panel-> scrip_up, false, renderer);
-	RenderButton (&side_panel-> scrip_down, false, renderer);
-	RenderButton (&side_panel-> convert,false, renderer);
+    deck_box->deck_dealing_rect = GetElementRect(parent, ElementLayout::DECK_DEALING);
+    deck_box->deck_discardfase_rect = GetElementRect(parent, ElementLayout::DECK_DISCARDFASE);
+    deck_box->discard_pile_rect = GetElementRect(parent, ElementLayout::DISCARD_PILE);
+    deck_box->deck_inactive_rect = GetElementRect(parent, ElementLayout::DECK_INACTIVE);
 
 }
 
-void InitializeGamePanel(GamePanel* game_panel, GameData* data, FontAtlas* font){
+void RenderDeckBox(DeckBox* deck_box, GameData* data, SDL_Renderer* renderer, FontAtlas* font, Camera* camera){
+    SDL_RenderTexture(renderer, deck_box->deck_dealing->texture, nullptr, &deck_box->deck_dealing_rect);
+    SDL_RenderTexture(renderer, deck_box->deck_discardfase->texture, nullptr, &deck_box->deck_discardfase_rect);
+    SDL_RenderTexture(renderer, deck_box->discard_pile->texture, nullptr, &deck_box->discard_pile_rect);
+    SDL_RenderTexture(renderer, deck_box->deck_inactive->texture, nullptr, &deck_box->deck_inactive_rect);
 
-	game_panel-> round_counter_texture = GetSprite(SPRITE_ID::Fallback, data->spriteBuffer);
-    game_panel-> covererd_card = GetSprite(SPRITE_ID::Snake, data->spriteBuffer);
-    game_panel-> open_card = GetSprite(SPRITE_ID::Card, data->spriteBuffer);
-
-    SDL_FRect parent = game_panel->rect;
-
-    game_panel->round_counter_icon_rect = GetElementRect(parent, ElementLayout::ROUND_COUNTER);
-    game_panel->covererd_card_icon_rect = GetElementRect(parent, ElementLayout::COVERED_CARD);
-    game_panel->open_card_icon_rect = GetElementRect(parent, ElementLayout::OPEN_CARD);
-
-	SetupButton (&game_panel-> higher_button, ButtonType::HIGHER, data->spriteBuffer, GetElementRect(parent, ElementLayout::HIGHER), Alignment::Left);
-	SetupButton (&game_panel-> lower_button, ButtonType::LOWER, data->spriteBuffer, GetElementRect(parent, ElementLayout::LOWER), Alignment::Left);
 }
 
-void RenderGamePanel(GamePanel* game_panel, SDL_Renderer* renderer, FontAtlas* font, Camera* camera){
-    if (!game_panel->is_active)return;
+void InitializeTokenBox(TokenBox* token_box, GameData* data, FontAtlas* font){
+    SDL_FRect parent = token_box->rect;
 
-    SDL_RenderTexture(renderer, game_panel->round_counter_texture->texture, nullptr, &game_panel->round_counter_icon_rect);
-	SDL_RenderTexture(renderer, game_panel->covererd_card->texture, nullptr, &game_panel->covererd_card_icon_rect);
-	SDL_RenderTexture(renderer, game_panel->open_card->texture, nullptr, &game_panel->open_card_icon_rect);
-	RenderButton (&game_panel-> higher_button, false, renderer);
-	RenderButton (&game_panel-> lower_button, false, renderer);
+    token_box->tokens_total.box = GetElementRect(parent, ElementLayout::TOKENS_TOTAL);
+    token_box->bet_value.box = GetElementRect(parent, ElementLayout::BET_VALUE);
+    ValueBox_INIT(&token_box->tokens_total);
+    ValueBox_INIT(&token_box->bet_value);
+
+    SetupButton (&token_box->place_bet, ButtonType::CONFIRM_BET, data->spriteBuffer, GetElementRect(parent, ElementLayout::PLACE_BET), Alignment::Centered);
 }
 
-void InitializeBetPanel(BetPanel* bet_panel, GameData* data, FontAtlas* font){
-    bet_panel->token_texture = GetSprite(SPRITE_ID::Apple, data->spriteBuffer);
-    bet_panel->scrip_texture = GetSprite(SPRITE_ID::Apple, data->spriteBuffer);
-    bet_panel->prompt_bet_texture = GetSprite(SPRITE_ID::place_bet_text, data->spriteBuffer);
+void RenderTokenBox(TokenBox* token_box, GameData* data, SDL_Renderer* renderer, FontAtlas* font, Camera* camera){
+    if (!token_box->is_active)return;
 
-    SDL_FRect parent = bet_panel->rect;
+    ValueBox_Display(&token_box->tokens_total, renderer, font, Colors::brown_1, camera);
+    ValueBox_Display(&token_box->bet_value, renderer, font, Colors::brown_1, camera);
 
-    bet_panel-> token_icon_rect = GetElementRect(parent, ElementLayout::TOKEN);
-    bet_panel-> scrip_icon_rect = GetElementRect(parent, ElementLayout::SCRIP);
-    bet_panel-> prompt_bet_rect = GetElementRect(parent, ElementLayout::MAKE_BET_PROMPT);
+    RenderButton(&token_box->place_bet, false, renderer);
 
-	bet_panel-> token_value.box = GetElementRect(parent, ElementLayout::TOKEN_VALUE);
-    bet_panel-> scrip_value.box = GetElementRect(parent, ElementLayout::SCRIP_VALUE);
-    ValueBox_INIT(&bet_panel->token_value);
-    ValueBox_INIT(&bet_panel->scrip_value);
-
-    SetupButton (&bet_panel-> bet_scrip_button, ButtonType::CONFIRM_BET, data->spriteBuffer, GetElementRect(parent, ElementLayout::BET_BUTTON), Alignment::Left);
-	SetupButton (&bet_panel-> reset_bet_button, ButtonType::RESET, data->spriteBuffer, GetElementRect(parent, ElementLayout::RESET_BUTTON),  Alignment::Left);
-	SetupButton (&bet_panel-> value_1_button, ButtonType::BET_25, data->spriteBuffer, GetElementRect(parent, ElementLayout::VALUE_1), Alignment::Left);
-	SetupButton (&bet_panel-> value_2_button, ButtonType::BET_50, data->spriteBuffer, GetElementRect(parent, ElementLayout::VALUE_2), Alignment::Left);
-	SetupButton (&bet_panel-> value_3_button, ButtonType::BET_75, data->spriteBuffer, GetElementRect(parent, ElementLayout::VALUE_3), Alignment::Left);
-	SetupButton (&bet_panel-> value_4_button, ButtonType::BET_100, data->spriteBuffer, GetElementRect(parent, ElementLayout::VALUE_4), Alignment::Left);
-
-    bet_panel-> bet_int_1.box = GetElementRect(parent, ElementLayout::BET_INT_1);
-    bet_panel-> bet_int_2.box = GetElementRect(parent, ElementLayout::BET_INT_2);
-    bet_panel-> bet_int_3.box = GetElementRect(parent, ElementLayout::BET_INT_3);
-    bet_panel-> bet_int_4.box = GetElementRect(parent, ElementLayout::BET_INT_4);
-    ValueBox_INIT(&bet_panel->bet_int_1);
-    ValueBox_INIT(&bet_panel->bet_int_2);
-    ValueBox_INIT(&bet_panel->bet_int_3);
-    ValueBox_INIT(&bet_panel->bet_int_4);
+    Button* tokenbox_buttons [] = {
+        &token_box->place_bet,
+    };
+    //DebugDrawButtons(tokenbox_buttons, 1, renderer);
 }
 
-void RenderBetPanel(BetPanel* bet_panel, SDL_Renderer* renderer, FontAtlas* font, Camera* camera){
+void InitializeTrinketBox(TrinketBox* trinket_box, GameData* data, FontAtlas* font){
+    SDL_FRect parent = trinket_box->rect;
 
-    if (!bet_panel->is_active)return;
+    trinket_box->trinket_1 = GetSprite(SPRITE_ID::Apple, data->spriteBuffer);
+    trinket_box->trinket_2 = GetSprite(SPRITE_ID::Apple, data->spriteBuffer);
+    trinket_box->trinket_3 = GetSprite(SPRITE_ID::Apple, data->spriteBuffer);
+    trinket_box->trinket_4 = GetSprite(SPRITE_ID::Apple, data->spriteBuffer);
+
+    trinket_box->trinket_1_rect = GetElementRect(parent, ElementLayout::TRINKET_SLOT_1);
+    trinket_box->trinket_2_rect = GetElementRect(parent, ElementLayout::TRINKET_SLOT_2);
+    trinket_box->trinket_3_rect = GetElementRect(parent, ElementLayout::TRINKET_SLOT_3);
+    trinket_box->trinket_4_rect = GetElementRect(parent, ElementLayout::TRINKET_SLOT_4);
+}
+
+void RenderTrinketBox(TrinketBox* trinket_box, GameData* data, SDL_Renderer* renderer, FontAtlas* font, Camera* camera){
+    SDL_RenderTexture(renderer, trinket_box->trinket_1->texture, nullptr, &trinket_box->trinket_1_rect);
+    SDL_RenderTexture(renderer, trinket_box->trinket_2->texture, nullptr, &trinket_box->trinket_2_rect);
+    SDL_RenderTexture(renderer, trinket_box->trinket_3->texture, nullptr, &trinket_box->trinket_3_rect);
+    SDL_RenderTexture(renderer, trinket_box->trinket_4->texture, nullptr, &trinket_box->trinket_4_rect);
+}
+
+void InitializeDrawer(Drawer* drawer, GameData* data, FontAtlas* font){
+    SDL_FRect parent = drawer->rect;
+
+    SetupButton (&drawer->item_1, ButtonType::ITEM_1, data->spriteBuffer, GetElementRect(parent, ElementLayout::DRAWER_ITEM_1), Alignment::Centered);
+    SetupButton (&drawer->item_2, ButtonType::ITEM_2, data->spriteBuffer, GetElementRect(parent, ElementLayout::DRAWER_ITEM_2), Alignment::Centered);
+    SetupButton (&drawer->item_3, ButtonType::ITEM_3, data->spriteBuffer, GetElementRect(parent, ElementLayout::DRAWER_ITEM_3), Alignment::Centered);
+    SetupButton (&drawer->item_4, ButtonType::ITEM_4, data->spriteBuffer, GetElementRect(parent, ElementLayout::DRAWER_ITEM_4), Alignment::Centered);
+    SetupButton (&drawer->item_5, ButtonType::ITEM_5, data->spriteBuffer, GetElementRect(parent, ElementLayout::DRAWER_ITEM_5), Alignment::Centered);
+    SetupButton (&drawer->item_6, ButtonType::ITEM_6, data->spriteBuffer, GetElementRect(parent, ElementLayout::DRAWER_ITEM_6), Alignment::Centered);
+}
+
+void RenderDrawer(Drawer* drawer, GameData* data, SDL_Renderer* renderer, FontAtlas* font, Camera* camera){
     
-    SDL_RenderTexture(renderer, bet_panel->token_texture->texture, nullptr, &bet_panel->token_icon_rect);
-    SDL_RenderTexture(renderer, bet_panel->scrip_texture->texture, nullptr, &bet_panel->scrip_icon_rect);
-    SDL_RenderTexture(renderer, bet_panel->prompt_bet_texture->texture, nullptr, &bet_panel->prompt_bet_rect);
+    //RenderButton(&drawer->item_1, false, renderer);
+    //RenderButton(&drawer->item_2, false, renderer);
+    //RenderButton(&drawer->item_3, false, renderer);
+    //RenderButton(&drawer->item_4, false, renderer);
+    //RenderButton(&drawer->item_5, false, renderer);
+    //RenderButton(&drawer->item_6, false, renderer);
 
-    ValueBox_Display(&bet_panel->token_value, renderer, font, camera);
-    ValueBox_Display(&bet_panel->scrip_value, renderer, font, camera);
+    Button* drawer_buttons [] = {
+        &drawer->item_1,
+        &drawer->item_2,
+        &drawer->item_3,
+        &drawer->item_4,
+        &drawer->item_5,
+        &drawer->item_6,
+    };
 
-    RenderButton (&bet_panel-> bet_scrip_button, false, renderer);
-	RenderButton (&bet_panel-> reset_bet_button, false, renderer);
-	RenderButton (&bet_panel-> value_1_button, false, renderer);
-	RenderButton (&bet_panel-> value_2_button, false, renderer);
-	RenderButton (&bet_panel-> value_3_button, false, renderer);
-	RenderButton (&bet_panel-> value_4_button, false, renderer);
-
-	ValueBox_Display(&bet_panel->bet_int_1, renderer, font, camera);
-    ValueBox_Display(&bet_panel->bet_int_2, renderer, font, camera);
-    ValueBox_Display(&bet_panel->bet_int_3, renderer, font, camera);
-    ValueBox_Display(&bet_panel->bet_int_4, renderer, font, camera);
+    for (int i = 0; i < 5; i++){
+        RenderButton(drawer_buttons[i], false, renderer);
+    };
 }
 
+void InitializeWonHands(WonHands* won_hands, GameData* data, FontAtlas* font){
+    SDL_FRect parent = won_hands->rect;
 
+    won_hands->won_1 = GetSprite(SPRITE_ID::Apple, data->spriteBuffer);
+    won_hands->won_2 = GetSprite(SPRITE_ID::Apple, data->spriteBuffer);
+    won_hands->won_3 = GetSprite(SPRITE_ID::Apple, data->spriteBuffer);
+    won_hands->won_4 = GetSprite(SPRITE_ID::Apple, data->spriteBuffer);
+    won_hands->won_5 = GetSprite(SPRITE_ID::Apple, data->spriteBuffer);
+
+    won_hands->won_1_rect = GetElementRect(parent, ElementLayout::W_HAND_1);
+    won_hands->won_2_rect = GetElementRect(parent, ElementLayout::W_HAND_2);
+    won_hands->won_3_rect = GetElementRect(parent, ElementLayout::W_HAND_3);
+    won_hands->won_4_rect = GetElementRect(parent, ElementLayout::W_HAND_4);
+    won_hands->won_5_rect = GetElementRect(parent, ElementLayout::W_HAND_5);
+
+}
+
+void RenderWonHands(WonHands* won_hands, GameData* data, SDL_Renderer* renderer, FontAtlas* font, Camera* camera){
+    SDL_RenderTexture(renderer, won_hands->won_1->texture, nullptr, &won_hands->won_1_rect);
+    SDL_RenderTexture(renderer, won_hands->won_2->texture, nullptr, &won_hands->won_2_rect);
+    SDL_RenderTexture(renderer, won_hands->won_3->texture, nullptr, &won_hands->won_3_rect);
+    SDL_RenderTexture(renderer, won_hands->won_4->texture, nullptr, &won_hands->won_4_rect);
+    SDL_RenderTexture(renderer, won_hands->won_5->texture, nullptr, &won_hands->won_5_rect);
+}
+
+void InitializeCounter(Counter* counter, GameData* data, FontAtlas* font){
+    SDL_FRect parent = counter->rect;
+    counter->counter_int_1.box = GetElementRect(parent, ElementLayout::COUNTER_INT_1);
+    counter->counter_int_2.box = GetElementRect(parent, ElementLayout::COUNTER_INT_2);
+    counter->counter_int_3.box = GetElementRect(parent, ElementLayout::COUNTER_INT_3);
+    counter->counter_int_4.box = GetElementRect(parent, ElementLayout::COUNTER_INT_4);
+    counter->counter_int_5.box = GetElementRect(parent, ElementLayout::COUNTER_INT_5);
+    ValueBox_INIT(&counter->counter_int_1);
+    ValueBox_INIT(&counter->counter_int_2);
+    ValueBox_INIT(&counter->counter_int_3);
+    ValueBox_INIT(&counter->counter_int_4);
+    ValueBox_INIT(&counter->counter_int_5);
+}
+
+void RenderCounter(Counter* counter, GameData* data, SDL_Renderer* renderer, FontAtlas* font, Camera* camera){
+    ValueBox* counter_value[] = {
+        &counter->counter_int_1,
+        &counter->counter_int_2,
+        &counter->counter_int_3, 
+        &counter->counter_int_4,
+        &counter->counter_int_5
+    };
+    for (int i = 0; i < 5; i++){
+        ValueBox_Display(counter_value[i], renderer, font, Colors::brown_2, camera);
+    };
+}
 
 
 void InitializeLayout (MainPanel* main_panel, GameData* data){
-
     main_panel->type = PANEL_TYPE::MAIN_PANEL;
     main_panel->is_active = true;
-    main_panel->sprite = GetSprite(SPRITE_ID::layoutTest, data->spriteBuffer);
+    main_panel->sprite = GetSprite(SPRITE_ID::layoutTest, data->spriteBuffer); // add that to the token panel
     main_panel->rect = ToScreenRect(PanelLayouts::MAIN_PANEL);
-    // SIDE PANEL BASE
-    main_panel->sidePanel.type = PANEL_TYPE::SIDE_PANEL;
-    main_panel->sidePanel.is_active = true;
-    //main_panel->sidePanel.sprite = GetSprite(SPRITE_ID::Ground, data->spriteBuffer);
-    main_panel->sidePanel.rect = ToScreenRect(PanelLayouts::SIDE_PANEL);
-    //
-    // GAME PANEL BASE
-    main_panel->gamePanel.type = PANEL_TYPE::GAME_PANEL;
-    main_panel->gamePanel.is_active = true;
-    //main_panel->gamePanel.sprite = GetSprite(SPRITE_ID::Ground, data->spriteBuffer);
-    main_panel->gamePanel.rect = ToScreenRect(PanelLayouts::GAME_PANEL);
-    //
-    // BET PANEL BASE
-    main_panel->betPanel.type = PANEL_TYPE::BET_PANEL;
-    main_panel->betPanel.is_active = true;
-    //main_panel->betPanel.sprite = GetSprite(SPRITE_ID::Ground, data->spriteBuffer);
-    main_panel->betPanel.rect = ToScreenRect(PanelLayouts::BET_PANEL);
-    //
+    //TOKEN_BOX
+    main_panel->tokenBox.type = PANEL_TYPE::TOKEN_BOX;
+    main_panel->tokenBox.is_active = true;
+    main_panel->tokenBox.sprite = GetSprite(SPRITE_ID::tokenbox, data->spriteBuffer); 
+    main_panel->tokenBox.rect = ToScreenRect(PanelLayouts::TOKEN_BOX);
+    //TRINKET_BOX
+    main_panel->trinketBox.type = PANEL_TYPE::TRINKET_BOX;
+    main_panel->trinketBox.is_active = true;
+    main_panel->trinketBox.rect = ToScreenRect(PanelLayouts::TRINKET_BOX);
+    //DRAWER
+    main_panel->drawer.type = PANEL_TYPE::DRAWER;
+    main_panel->drawer.is_active = true;
+    main_panel->drawer.sprite = GetSprite(SPRITE_ID::drawer, data->spriteBuffer); 
+    main_panel->drawer.rect = ToScreenRect(PanelLayouts::DRAWER);
+    //WON_HAND
+    main_panel->wonHands.type = PANEL_TYPE::WON_HANDS;
+    main_panel->wonHands.is_active = true;
+    main_panel->wonHands.rect = ToScreenRect(PanelLayouts::WON_HANDS);
+    //COUNTER
+    main_panel->counter.type = PANEL_TYPE::COUNTER;
+    main_panel->counter.is_active = true;
+    main_panel->counter.sprite = GetSprite(SPRITE_ID::counter, data->spriteBuffer);
+    main_panel->counter.rect = ToScreenRect(PanelLayouts::COUNTER);
+    //DECK
+    main_panel->deckBox.type = PANEL_TYPE::DECK;
+    main_panel->deckBox.is_active = false;
+    main_panel->deckBox.rect = ToScreenRect(PanelLayouts::DECK);
 
-    InitializeSidePanel(&main_panel->sidePanel, data, &data->font);
-    InitializeGamePanel(&main_panel->gamePanel, data, &data->font);
-    InitializeBetPanel(&main_panel->betPanel, data, &data->font);
+    InitializeTokenBox(&main_panel->tokenBox, data, &data->font);
+    InitializeTrinketBox(&main_panel->trinketBox, data, &data->font);
+    InitializeDrawer(&main_panel->drawer, data, &data->font);
+    InitializeWonHands(&main_panel->wonHands, data, &data->font);
+    InitializeCounter(&main_panel->counter, data, &data->font);
+    InitializeDeckBox(&main_panel->deckBox, data, &data->font);
+
+    SDL_FRect parent = main_panel->rect;
+
+    //CPU1
+    main_panel->cpu_1_1 = GetSprite(SPRITE_ID::Back, data->spriteBuffer);
+    main_panel->cpu_1_2 = GetSprite(SPRITE_ID::Back, data->spriteBuffer);
+    main_panel->cpu_1_3 = GetSprite(SPRITE_ID::Back, data->spriteBuffer);
+    main_panel->cpu_1_4 = GetSprite(SPRITE_ID::Back, data->spriteBuffer);
+    main_panel->cpu_1_5 = GetSprite(SPRITE_ID::Back, data->spriteBuffer);
+
+    main_panel->cpu_1_1_rect = GetElementRect(parent, ElementLayout::CPU1_1);
+    main_panel->cpu_1_2_rect = GetElementRect(parent, ElementLayout::CPU1_2);
+    main_panel->cpu_1_3_rect = GetElementRect(parent, ElementLayout::CPU1_3);
+    main_panel->cpu_1_4_rect = GetElementRect(parent, ElementLayout::CPU1_4);
+    main_panel->cpu_1_5_rect = GetElementRect(parent, ElementLayout::CPU1_5);
+
+
+    //CPU2
+    main_panel->cpu_2_1 = GetSprite(SPRITE_ID::Back, data->spriteBuffer);
+    main_panel->cpu_2_2 = GetSprite(SPRITE_ID::Back, data->spriteBuffer);
+    main_panel->cpu_2_3 = GetSprite(SPRITE_ID::Back, data->spriteBuffer);
+    main_panel->cpu_2_4 = GetSprite(SPRITE_ID::Back, data->spriteBuffer);
+    main_panel->cpu_2_5 = GetSprite(SPRITE_ID::Back, data->spriteBuffer);
+
+    main_panel->cpu_2_1_rect = GetElementRect(parent, ElementLayout::CPU2_1);
+    main_panel->cpu_2_2_rect = GetElementRect(parent, ElementLayout::CPU2_2);
+    main_panel->cpu_2_3_rect = GetElementRect(parent, ElementLayout::CPU2_3);
+    main_panel->cpu_2_4_rect = GetElementRect(parent, ElementLayout::CPU2_4);
+    main_panel->cpu_2_5_rect = GetElementRect(parent, ElementLayout::CPU2_5);
+
+
+    //CPU3
+    main_panel->cpu_3_1 = GetSprite(SPRITE_ID::Back, data->spriteBuffer);
+    main_panel->cpu_3_2 = GetSprite(SPRITE_ID::Back, data->spriteBuffer);
+    main_panel->cpu_3_3 = GetSprite(SPRITE_ID::Back, data->spriteBuffer);
+    main_panel->cpu_3_4 = GetSprite(SPRITE_ID::Back, data->spriteBuffer);
+    main_panel->cpu_3_5 = GetSprite(SPRITE_ID::Back, data->spriteBuffer);
+
+    main_panel->cpu_3_1_rect = GetElementRect(parent, ElementLayout::CPU3_1);
+    main_panel->cpu_3_2_rect = GetElementRect(parent, ElementLayout::CPU3_2);
+    main_panel->cpu_3_3_rect = GetElementRect(parent, ElementLayout::CPU3_3);
+    main_panel->cpu_3_4_rect = GetElementRect(parent, ElementLayout::CPU3_4);
+    main_panel->cpu_3_5_rect = GetElementRect(parent, ElementLayout::CPU3_5);
+    
+    //player
+    main_panel->player_1 = GetSprite(SPRITE_ID::Back, data->spriteBuffer);
+    main_panel->player_2 = GetSprite(SPRITE_ID::Back, data->spriteBuffer);
+    main_panel->player_3 = GetSprite(SPRITE_ID::Back, data->spriteBuffer);
+    main_panel->player_4 = GetSprite(SPRITE_ID::Back, data->spriteBuffer);
+    main_panel->player_5 = GetSprite(SPRITE_ID::Back, data->spriteBuffer);
+
+    main_panel->player_1_rect = GetElementRect(parent, ElementLayout::PLAYER_1);
+    main_panel->player_2_rect = GetElementRect(parent, ElementLayout::PLAYER_2);
+    main_panel->player_3_rect = GetElementRect(parent, ElementLayout::PLAYER_3);
+    main_panel->player_4_rect = GetElementRect(parent, ElementLayout::PLAYER_4);
+    main_panel->player_5_rect = GetElementRect(parent, ElementLayout::PLAYER_5);
+
+    //elements
+    main_panel->cpu_1_show = GetSprite(SPRITE_ID::Back, data->spriteBuffer);
+    main_panel->cpu_2_show = GetSprite(SPRITE_ID::Back, data->spriteBuffer);
+    main_panel->cpu_3_show = GetSprite(SPRITE_ID::Back, data->spriteBuffer);
+    main_panel->player_show = GetSprite(SPRITE_ID::Back, data->spriteBuffer);
+    main_panel->round_counter = GetSprite(SPRITE_ID::Apple, data->spriteBuffer);
+
+    main_panel->cpu_1_show_rect = GetElementRect(parent, ElementLayout::CPU_1_SHOW);
+    main_panel->cpu_2_show_rect = GetElementRect(parent, ElementLayout::CPU_2_SHOW);
+    main_panel->cpu_3_show_rect = GetElementRect(parent, ElementLayout::CPU_3_SHOW);
+    main_panel->player_show_rect = GetElementRect(parent, ElementLayout::PLAYER_SHOW);
+    main_panel->round_counter_rect = GetElementRect(parent, ElementLayout::ROUND_COUNTER);
+
+    SetupButton (&main_panel->drawer_button, ButtonType::START_GAME, data->spriteBuffer, GetElementRect(parent, ElementLayout::DRAWER_BUTTON), Alignment::Centered);
 };
 
-void RenderMainPanel(MainPanel* main_panel, SDL_Renderer* renderer, GameData* data, FontAtlas* font, Camera* camera){
+void RenderMainPanel(MainPanel* main_panel, GameData* data, SDL_Renderer* renderer, FontAtlas* font, Camera* camera){
     if (!main_panel->is_active) return;
     RenderPanel(main_panel, renderer);
-    RenderPanel(&main_panel->sidePanel, renderer);
-    RenderPanel(&main_panel->gamePanel, renderer);
-    RenderPanel(&main_panel->betPanel, renderer);
-    RenderSidePanel(&main_panel->sidePanel, renderer, font, camera);
-    RenderGamePanel(&main_panel->gamePanel, renderer, font, camera);
-    RenderBetPanel(&main_panel->betPanel, renderer, font, camera);
-    
+
+    RenderPanel(&main_panel->tokenBox, renderer);
+    RenderPanel(&main_panel->trinketBox, renderer);
+    RenderPanel(&main_panel->drawer, renderer);
+    RenderPanel(&main_panel->wonHands, renderer);
+    RenderPanel(&main_panel->counter, renderer);
+    RenderPanel(&main_panel->deckBox, renderer);
+
+    RenderTokenBox(&main_panel->tokenBox, data, renderer, font, camera);
+    RenderTrinketBox(&main_panel->trinketBox, data, renderer, font, camera);
+    RenderDrawer(&main_panel->drawer, data, renderer, font, camera);
+    RenderWonHands(&main_panel->wonHands, data, renderer, font, camera);
+    RenderCounter(&main_panel->counter, data, renderer, font, camera);
+    RenderDeckBox(&main_panel->deckBox, data, renderer, font, camera);
+
+    //cpu1
+
+    SDL_RenderTextureRotated(renderer, main_panel->cpu_1_1->texture, nullptr, &main_panel->cpu_1_1_rect, 90.0, nullptr, SDL_FLIP_NONE);
+    SDL_RenderTextureRotated(renderer, main_panel->cpu_1_2->texture, nullptr, &main_panel->cpu_1_2_rect, 90.0, nullptr, SDL_FLIP_NONE);
+    SDL_RenderTextureRotated(renderer, main_panel->cpu_1_3->texture, nullptr, &main_panel->cpu_1_3_rect, 90.0, nullptr, SDL_FLIP_NONE);
+    SDL_RenderTextureRotated(renderer, main_panel->cpu_1_4->texture, nullptr, &main_panel->cpu_1_4_rect, 90.0, nullptr, SDL_FLIP_NONE);
+    SDL_RenderTextureRotated(renderer, main_panel->cpu_1_5->texture, nullptr, &main_panel->cpu_1_5_rect, 90.0, nullptr, SDL_FLIP_NONE);
+
+    //cpu2
+    SDL_RenderTexture(renderer, main_panel->cpu_2_1->texture, nullptr, &main_panel->cpu_2_1_rect);
+    SDL_RenderTexture(renderer, main_panel->cpu_2_2->texture, nullptr, &main_panel->cpu_2_2_rect);
+    SDL_RenderTexture(renderer, main_panel->cpu_2_3->texture, nullptr, &main_panel->cpu_2_3_rect);
+    SDL_RenderTexture(renderer, main_panel->cpu_2_4->texture, nullptr, &main_panel->cpu_2_4_rect);
+    SDL_RenderTexture(renderer, main_panel->cpu_2_5->texture, nullptr, &main_panel->cpu_2_5_rect);
+
+    //cpu3
+    SDL_RenderTextureRotated(renderer, main_panel->cpu_3_1->texture, nullptr, &main_panel->cpu_3_1_rect, 90.0, nullptr, SDL_FLIP_NONE);
+    SDL_RenderTextureRotated(renderer, main_panel->cpu_3_2->texture, nullptr, &main_panel->cpu_3_2_rect, 90.0, nullptr, SDL_FLIP_NONE);
+    SDL_RenderTextureRotated(renderer, main_panel->cpu_3_3->texture, nullptr, &main_panel->cpu_3_3_rect, 90.0, nullptr, SDL_FLIP_NONE);
+    SDL_RenderTextureRotated(renderer, main_panel->cpu_3_4->texture, nullptr, &main_panel->cpu_3_4_rect, 90.0, nullptr, SDL_FLIP_NONE);
+    SDL_RenderTextureRotated(renderer, main_panel->cpu_3_5->texture, nullptr, &main_panel->cpu_3_5_rect, 90.0, nullptr, SDL_FLIP_NONE);
+
+    //player
+    SDL_RenderTexture(renderer, main_panel->player_1->texture, nullptr, &main_panel->player_1_rect);
+    SDL_RenderTexture(renderer, main_panel->player_2->texture, nullptr, &main_panel->player_2_rect);
+    SDL_RenderTexture(renderer, main_panel->player_3->texture, nullptr, &main_panel->player_3_rect);
+    SDL_RenderTexture(renderer, main_panel->player_4->texture, nullptr, &main_panel->player_4_rect);
+    SDL_RenderTexture(renderer, main_panel->player_5->texture, nullptr, &main_panel->player_5_rect);
+
+    //elements
+    SDL_RenderTexture(renderer, main_panel->cpu_1_show->texture, nullptr, &main_panel->cpu_1_show_rect);
+    SDL_RenderTexture(renderer, main_panel->cpu_2_show->texture, nullptr, &main_panel->cpu_2_show_rect);
+    SDL_RenderTexture(renderer, main_panel->cpu_3_show->texture, nullptr, &main_panel->cpu_3_show_rect);
+    SDL_RenderTexture(renderer, main_panel->player_show->texture, nullptr, &main_panel->player_show_rect);
+
+    RenderButton(&main_panel->drawer_button, false, renderer);
 }

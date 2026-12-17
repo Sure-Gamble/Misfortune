@@ -4,7 +4,8 @@
 #include "gameState.h"
 #include "rendering.h"
 #include "spriteLibrary.h"
-#include <iostream>
+#include "convertControl.h"
+
 
 bool IsHoveredOver(Button* button, float x, float y){
   if(button == nullptr) return false;
@@ -31,6 +32,7 @@ void SetupButton(Button* button, ButtonType type, Sprite* spriteBuffer, SDL_FRec
   //resets buttons
   button->state = ButtonState::NEUTRAL;
   button->armed = false;
+  button->is_dynamic = false;
 
 //What graphics should be used?
   switch(button->type){
@@ -55,20 +57,23 @@ void SetupButton(Button* button, ButtonType type, Sprite* spriteBuffer, SDL_FRec
   case ButtonType::SCRIP_LESS:
     button->sprite = GetSprite(SPRITE_ID::arrow_down, spriteBuffer);
     break;
-  case ButtonType::QUOTA_1:
-    button->sprite = GetSprite(SPRITE_ID::Button_Basic, spriteBuffer);
+  case ButtonType::ITEM_1:
+    button->sprite = GetSprite(SPRITE_ID::TestPerk10, spriteBuffer);
     break;
-  case ButtonType::QUOTA_2:
-    button->sprite = GetSprite(SPRITE_ID::Button_Basic, spriteBuffer);
+  case ButtonType::ITEM_2:
+    button->sprite = GetSprite(SPRITE_ID::TestPerk11, spriteBuffer);
     break;
-  case ButtonType::QUOTA_3:
-    button->sprite = GetSprite(SPRITE_ID::Button_Basic, spriteBuffer);
+  case ButtonType::ITEM_3:
+    button->sprite = GetSprite(SPRITE_ID::TestPerk12, spriteBuffer);
     break;
-  case ButtonType::QUOTA_4:
-    button->sprite = GetSprite(SPRITE_ID::Button_Basic, spriteBuffer);
+  case ButtonType::ITEM_4:
+    button->sprite = GetSprite(SPRITE_ID::TestPerk4, spriteBuffer);
     break;
-  case ButtonType::QUOTA_5:
-    button->sprite = GetSprite(SPRITE_ID::Button_Basic, spriteBuffer);
+  case ButtonType::ITEM_5:
+    button->sprite = GetSprite(SPRITE_ID::TestPerk5, spriteBuffer);
+    break;
+  case ButtonType::ITEM_6:
+    button->sprite = GetSprite(SPRITE_ID::TestPerk6, spriteBuffer);
     break;
   case ButtonType::BET_25:
     button->sprite = GetSprite(SPRITE_ID::bet_25, spriteBuffer);
@@ -87,6 +92,9 @@ void SetupButton(Button* button, ButtonType type, Sprite* spriteBuffer, SDL_FRec
     break;
   case ButtonType::CONVERT:
     button->sprite = GetSprite(SPRITE_ID::convert, spriteBuffer);
+    break;
+  case ButtonType::COIN_SLOT:
+    button->sprite = GetSprite(SPRITE_ID::coin_slot, spriteBuffer);
     break;
   case ButtonType::CONFIRM_BET:
     button->sprite = GetSprite(SPRITE_ID::scrip_bet, spriteBuffer);
@@ -111,6 +119,11 @@ void SetupButton(Button* button, ButtonType type, Sprite* spriteBuffer, SDL_FRec
   button->text = text;
 }
 
+static void SetBet(GameData* data, int amount){
+  if(amount > data->scripAmount) amount = data->scripAmount;    //du kan inte betta mer än du har
+  data->scripAmountBetted = amount;
+}
+
 void PressButton(Button *button, GameData *data){
   if(button == nullptr){
     return;
@@ -127,39 +140,55 @@ void PressButton(Button *button, GameData *data){
     data->pendingGuess = 1;   // spelaren gissar högre
     break;
   case ButtonType::LOWER:
-    data->pendingGuess = 2;   // spelaren gissar högre
+    data->pendingGuess = 2;   // spelaren gissar lägre
     break;
   case ButtonType::TOKEN_MORE:
+    AdjustSellTokens(data, +1);
     break;
   case ButtonType::TOKEN_LESS:
+    AdjustSellTokens(data, -1);
     break;
   case ButtonType::SCRIP_MORE:
+    AdjustBuyTokens(data, +1);
     break;
   case ButtonType::SCRIP_LESS:
+    AdjustBuyTokens(data, -1);
     break;
-  case ButtonType::QUOTA_1:
+  case ButtonType::ITEM_1:
     break;
-  case ButtonType::QUOTA_2:
+  case ButtonType::ITEM_2:
     break;
-  case ButtonType::QUOTA_3:
+  case ButtonType::ITEM_3:
     break;
-  case ButtonType::QUOTA_4:
+  case ButtonType::ITEM_4:
     break;
-  case ButtonType::QUOTA_5:
+  case ButtonType::ITEM_5:
     break;
+  case ButtonType::ITEM_6:
+    break;
+  /*
   case ButtonType::BET_25:
+    SetBet(data, 25);
     break;
   case ButtonType::BET_50:
+    SetBet(data, 50);
     break;
   case ButtonType::BET_75:
+    SetBet(data, 75);
     break;
   case ButtonType::BET_100:
+    SetBet(data, 100);
     break;   
   case ButtonType::RESET:
+    SetBet(data, 25);   //Tillbaka till startbet
     break;
   case ButtonType::CONFIRM_BET:
     break;
   case ButtonType::CONVERT:
+    ConfirmConversion(data);
+    break;
+    */
+  case ButtonType::COIN_SLOT:
     break;
   case ButtonType::QUIT:
     data->running = false;
@@ -183,7 +212,7 @@ int GetActiveButtonCount(Button *buttons, int count){
 void UpdateButton(Button* b, GameData* data, float mx, float my, bool mouseDown, bool mousePressedNow, bool mouseReleasedNow){
   if(b == nullptr || !b->is_active) return;
 
-  bool hovered = IsHoveredOver(b, mx, my);
+  bool hovered = IsHoveredOver(b, mx, my);  //Är musen över?
 
 //Mouse press aborted.
   if(!hovered){
@@ -192,12 +221,14 @@ void UpdateButton(Button* b, GameData* data, float mx, float my, bool mouseDown,
     return;
   }
 
-  if(mousePressedNow) b->armed = true;
-  if(mousePressedNow) std::cout << "1: nedtryckt over knapp, typ " << (int)b->type << "\n"; //TEST
-  b->state = (mouseDown && b->armed)  ? ButtonState::PRESSED : ButtonState::HOVER; //Pressed only if pressed on button, else hoover
+  if(mousePressedNow) b->armed = true;    //knapp tryckt
+  
+  b->state = (mouseDown && b->armed)  ? ButtonState::PRESSED  // bild 2 om du håller ner
+                                      : ButtonState::HOVER;   // bild 1 om du bara är över
 
-//pressed only if mouse released over button
-if(mouseReleasedNow && b->armed){
+
+if(mouseReleasedNow && b->armed){   //pressed only if mouse released over button
+
   PressButton(b, data);
   b->armed = false;
   }
