@@ -22,36 +22,36 @@ void InitShop(GameData* data){
     data->timeToGoToTheShop = false;
     data->shopIndex = 0;
 
-    data->perkDaredevilActiveForPlayer = false;
-    data->perkPadishahActiveForPlayer = false;
-    data->perkHeartattackActiveForPlayer = false;
-    data->testPerk4ActiveForPlayer = false;
-    data->testPerk5ActiveForPlayer = false;
-    data->testPerk6ActiveForPlayer = false;
-    data->testPerk7ActiveForPlayer = false;
-    data->testPerk8ActiveForPlayer = false;
+    data->perkCrystalBallActiveForPlayer= false;
+    data->perkLucky7ActiveForPlayer =  false;
+    data->perkLuckyCoinActiveForPlayer = false;
+    data->perkRabbitsFootActiveForPlayer = false;
+    data->perkLadyBugActiveForPlayer = false;
+    data->perkLuckyStarActiveForPlayer = false;
+    data->perkTheCrownActiveForPlayer = false;
+    data->perkHorseShoeActiveForPlayer = false;
     data->testPerk9ActiveForPlayer = false;
     data->testPerk10ActiveForPlayer = false;
     data->testPerk11ActiveForPlayer = false;
     data->testPerk12ActiveForPlayer = false;
 
     static const int perkSpriteIDs[PERK_COUNT] = {
-        (int)SPRITE_ID::Perk_Daredevil,
-        (int)SPRITE_ID::Perk_Padishah,
-        (int)SPRITE_ID::Perk_Heartattack,
-        (int)SPRITE_ID::TestPerk4,
-        (int)SPRITE_ID::TestPerk5,
-        (int)SPRITE_ID::TestPerk6,
-        (int)SPRITE_ID::TestPerk7,
-        (int)SPRITE_ID::TestPerk8,
+        (int)SPRITE_ID::Perk_Crown,
+        (int)SPRITE_ID::Perk_CrystalBall,
+        (int)SPRITE_ID::Perk_HorseShoe,
+        (int)SPRITE_ID::Perk_LadyBug,
+        (int)SPRITE_ID::Perk_Lucky7,
+        (int)SPRITE_ID::Perk_LuckyCoin,
+        (int)SPRITE_ID::Perk_LuckyStar,
+        (int)SPRITE_ID::Perk_RabbitsFoot,
         (int)SPRITE_ID::TestPerk9,
         (int)SPRITE_ID::TestPerk10,
         (int)SPRITE_ID::TestPerk11,
         (int)SPRITE_ID::TestPerk12,
     };
     static const char* perkNames[PERK_COUNT] = {
-        "Daredevil", "Padishah", "Heartattack", "test4", "test5", "test6",
-        "test7", "test8", "test9", "test10", "test11", "test12"
+        "Crown", "CrystalBall", "HorseShoe", "LadyBug", "Lucky7", "LuckyCoin",
+        "LuckyStar", "RabbitsFoot", "test9", "test10", "test11", "test12"
     };
 
     for(int i = 0; i < PERK_COUNT; ++i){
@@ -83,14 +83,14 @@ void ActivatePerk(GameData* data, int choice){
     int id = data->perksShownToPlayerInShop[choice].spriteID;
 
     switch(id){
-        case (int)SPRITE_ID::Perk_Daredevil:   data->perkDaredevilActiveForPlayer   = true; break;
-        case (int)SPRITE_ID::Perk_Padishah:    data->perkPadishahActiveForPlayer    = true; break;
-        case (int)SPRITE_ID::Perk_Heartattack: data->perkHeartattackActiveForPlayer = true; break;
-        case (int)SPRITE_ID::TestPerk4:  data->testPerk4ActiveForPlayer  = true; break;
-        case (int)SPRITE_ID::TestPerk5:  data->testPerk5ActiveForPlayer  = true; break;
-        case (int)SPRITE_ID::TestPerk6:  data->testPerk6ActiveForPlayer  = true; break;
-        case (int)SPRITE_ID::TestPerk7:  data->testPerk7ActiveForPlayer  = true; break;
-        case (int)SPRITE_ID::TestPerk8:  data->testPerk8ActiveForPlayer  = true; break;
+        case (int)SPRITE_ID::Perk_Crown:   data->perkTheCrownActiveForPlayer   = true; break;
+        case (int)SPRITE_ID::Perk_CrystalBall:    data->perkCrystalBallActiveForPlayer    = true; break;
+        case (int)SPRITE_ID::Perk_HorseShoe: data->perkHorseShoeActiveForPlayer = true; break;
+        case (int)SPRITE_ID::Perk_LadyBug:  data->perkLadyBugActiveForPlayer  = true; break;
+        case (int)SPRITE_ID::Perk_Lucky7:  data->perkLucky7ActiveForPlayer  = true; break;
+        case (int)SPRITE_ID::Perk_LuckyCoin:  data->perkLuckyCoinActiveForPlayer  = true; break;
+        case (int)SPRITE_ID::Perk_LuckyStar:  data->perkLuckyStarActiveForPlayer  = true; break;
+        case (int)SPRITE_ID::Perk_RabbitsFoot:  data->perkRabbitsFootActiveForPlayer  = true; break;
         case (int)SPRITE_ID::TestPerk9:  data->testPerk9ActiveForPlayer  = true; break;
         case (int)SPRITE_ID::TestPerk10: data->testPerk10ActiveForPlayer = true; break;
         case (int)SPRITE_ID::TestPerk11: data->testPerk11ActiveForPlayer = true; break;

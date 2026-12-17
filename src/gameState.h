@@ -1,19 +1,22 @@
 #pragma once
 #include "arena.h"
 #include "audioSystem.h"
-#include "camera.h"
-#include "fontLibrary.h"
-#include "imgui/imgui_internal.h"
-#include "input.h"
-#include "spriteLibrary.h"
-#include "card.h"
+#include "bet.h"
 #include "button.h"
-#include "effects.h"
+#include "camera.h"
+#include "card.h"
 #include "cardFlip.h"
 #include "converter.h"
+#include "effects.h"
+#include "fontLibrary.h"
 #include "gamePhase.h"
-//#include "shop.h"
+#include "imgui/imgui_internal.h"
+#include "input.h"
 #include "perks.h"
+#include "spriteLibrary.h"
+
+//#include "shop.h"
+
 
 struct MainPanel;
 
@@ -58,8 +61,8 @@ struct GameData {
   int roundIndex;
   int levelIndex;
   int levelDifficultyModifier;
-  int drawTheCorrectCardOnScreen;
-  int drawThePreviousCardOnScreen;
+  //int drawTheCorrectCardOnScreen;
+  //int drawThePreviousCardOnScreen;
   int higherOrLower;
   int scripAmount;
   int scripAmountBetted;
@@ -97,15 +100,16 @@ struct GameData {
   static const int AMOUNT_OF_PERKS_PLAYER_CAN_HAVE_AT_ONCE = 3;
   Perks perksAvailableInShop[AMOUNT_OF_PERKS_IN_GAME];               // hela listan, blandas
   Perks perksShownToPlayerInShop[AMOUNT_OF_PERKS_PLAYER_CAN_HAVE_AT_ONCE];   // de tre som visas just nu
-  
-  bool perkDaredevilActiveForPlayer= false;
-  bool perkPadishahActiveForPlayer =  false;
-  bool perkHeartattackActiveForPlayer = false;
-  bool testPerk4ActiveForPlayer = false;
-  bool testPerk5ActiveForPlayer = false;
-  bool testPerk6ActiveForPlayer = false;
-  bool testPerk7ActiveForPlayer = false;
-  bool testPerk8ActiveForPlayer = false;
+ 
+  bool perkTheCrownActiveForPlayer = false; 
+  bool perkCrystalBallActiveForPlayer= false;
+  bool perkHorseShoeActiveForPlayer = false;
+  bool perkLadyBugActiveForPlayer = false;
+  bool perkLucky7ActiveForPlayer =  false;
+  bool perkLuckyCoinActiveForPlayer = false;
+  bool perkLuckyStarActiveForPlayer = false;
+  bool perkRabbitsFootActiveForPlayer = false;
+
   bool testPerk9ActiveForPlayer = false;
   bool testPerk10ActiveForPlayer = false;
   bool testPerk11ActiveForPlayer = false;
@@ -118,6 +122,16 @@ struct GameData {
   int           betRound     = 0;      // 0 = första insatsen, 1 = andra
   bool          paused       = false;
 
+
+  static const int HAND_SIZE = 5;           // antal kort i varje hand
+  Card cardsInPlayersHand[HAND_SIZE];       // spelarens hand
+  Card cardsInOpponentsHand[HAND_SIZE];     // motståndarens hand
+  int deckIndex;            // nästa kort att dra ur leken
+  int playerChoice;         // 0 = inget valt, 1 till 5 = valt kort
+  int playersPlayedCard;    // bildnummer för spelarens spelade kort
+  int opponentsPlayedCard;  // bildnummer för motståndarens spelade kort
+
+  BetSlider betSlider;
 
  };
 

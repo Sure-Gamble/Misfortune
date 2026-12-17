@@ -166,6 +166,7 @@ void PressButton(Button *button, GameData *data){
     break;
   case ButtonType::ITEM_6:
     break;
+  /*
   case ButtonType::BET_25:
     SetBet(data, 25);
     break;
@@ -186,6 +187,7 @@ void PressButton(Button *button, GameData *data){
   case ButtonType::CONVERT:
     ConfirmConversion(data);
     break;
+    */
   case ButtonType::COIN_SLOT:
     break;
   case ButtonType::QUIT:
