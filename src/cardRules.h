@@ -14,7 +14,10 @@ struct TrickOutcome {
   Card opponentCard;
 };
 
+SDL_FRect GetPlayerCardRect(const GameData* data, int i);   // kortets plats i spelarens hand (ej lyft)
+
+
 void DealHands(GameData* data);                 // delar ut 5 kort var, från data->deckIndex
 bool HandsAreEmpty(const GameData* data);       // true när spelaren spelat alla sina kort
-TrickOutcome HandleCardInput(GameData* data);   // läser tangent 1-5, P (spela) och D (kasta)
+TrickOutcome HandleCardInput(GameData* data, float mx, float my, bool mousePressedNow);   // läser tangent 1-5, P (spela) och D (kasta)
 void DrawHands(GameData* data, SDL_Renderer* renderer);

@@ -1,10 +1,16 @@
 // cardRules.cpp
 #include "cardRules.h"
 #include "gameState.h"
+#include "imgui/imgui.h"
 #include "panel.h"
 #include "input.h"
+#include "perkEffects.h"
 #include "spriteLibrary.h"
 #include "SDL3/SDL_scancode.h"
+#include <string>
+
+
+
 
 // Delar ut fem kort var. Anroparen ska ha blandat leken och satt deckIndex.
 void DealHands(GameData* data){
@@ -68,10 +74,16 @@ static TrickOutcome DiscardOrPlay(GameData* data, bool play){
         chosen.has_been_played = true;
         answer.has_been_played = true;
 
+        int playerRank   = chosen.rank + PlayerRankBonus(data);
+        if(playerRank > 14) playerRank = 14;                        // ess stannar på 14
+        int opponentRank = answer.rank;
+
+
         // PLATSHÅLLARE?: högst rank vinner. Ersätt med era riktiga regler.
-        if(chosen.rank > answer.rank)      out.result = TrickResult::PLAYER_WINS;
-        else if(chosen.rank < answer.rank) out.result = TrickResult::OPPONENT_WINS;
-        else                               out.result = TrickResult::TIE;
+        if(answer.suit != chosen.suit)         out.result = TrickResult::PLAYER_WINS;   // fel färg kan inte vinna
+        else if(playerRank > opponentRank)     out.result = TrickResult::PLAYER_WINS;
+        else if(playerRank < opponentRank)     out.result = TrickResult::OPPONENT_WINS;
+        else                                   out.result = TrickResult::TIE;
     }
     else{
         if(data->deckIndex + 2 > data->DECK_SIZE) return out;     // leken är slut
@@ -118,6 +130,7 @@ void DrawHands(GameData* data, SDL_Renderer* renderer){
     if(data->mainPanel == nullptr) return;
     const bool SHOW_OPPONENTS_CARDS = true;            // false = motståndarens kort ritas med baksidan
 
+
     SDL_FRect area = data->mainPanel->gamePanel.rect;
     float cardW   = area.w * 0.10f;                    // kortbredd, 10 % av spelpanelen
     float cardH   = cardW * 4.0f / 3.0f;               // kortformat 3:4
@@ -153,4 +166,5 @@ void DrawHands(GameData* data, SDL_Renderer* renderer){
         SDL_FRect r { centerX + gap, midY, cardW, cardH };
         SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)data->opponentsPlayedCard, data->spriteBuffer)->texture, NULL, &r);
     }
+
 }

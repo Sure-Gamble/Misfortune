@@ -113,10 +113,7 @@ extern "C" {
   data->levelIndex = 1;
   InitShop(data);
 
-  //Test av perk
-#ifdef _DEBUG   // TEST-TOOLS: bara i debugbygget
-    data->perkTheCrownActiveForPlayer = true;
-#endif
+
 
 
   //FLIPP
@@ -203,7 +200,7 @@ void OnLevelCleared(GameData* data){
     data->levelIndex++;
     data->roundIndex = 0;
     data->luckyTokenAmount = 0;
-    data->scripAmount = 100;
+    data->scripAmount = 1000;
     data->quotaOfTokensRequiredToWin += 5;
     ShuffleDeck(data);
     data->deckIndex = 0;
@@ -216,10 +213,12 @@ void ApplyTrickOutcome(GameData* data, const TrickOutcome& t){
     switch(t.result){
         case TrickResult::PLAYER_WINS:
             OnCorrectGuess(data, t.playerCard);
+            PlaySFX(SFX_ID::TRICK_WON, 1.0f);
             data->higherOrLower = (int)SPRITE_ID::Higher;
             break;
         case TrickResult::OPPONENT_WINS:
             OnInCorrectGuess(data);
+            PlaySFX(SFX_ID::TRICK_LOOSE, 1.0f);
             data->higherOrLower = (int)SPRITE_ID::PlayerGuessedWrong;
             break;
         case TrickResult::TIE:
@@ -826,7 +825,7 @@ if(data->higherOrLower != 0)
             SDL_RenderTexture(renderer, GetSprite(SPRITE_ID::Jackpot, data->spriteBuffer)->texture, NULL, &jackpotPos);
         }
 
-
+/*
     if (data->scripAmount <= 0 || data->roundIndex == 51)
     {
        SDL_RenderTexture(renderer, GetSprite((SPRITE_ID::GameOverScreen), data->spriteBuffer)->texture, NULL, &card_pos5); 
@@ -836,7 +835,7 @@ if(data->higherOrLower != 0)
        SDL_RenderTexture(renderer, GetSprite((SPRITE_ID::VictoryScreen), data->spriteBuffer)->texture, NULL, &card_pos6); 
     }
     
-
+*/
     
     for(int i = 0; i<data->buttonCount; i++){
         Button* b = &data-> buttons[i];
