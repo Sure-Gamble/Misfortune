@@ -57,23 +57,23 @@ void SetupButton(Button* button, ButtonType type, Sprite* spriteBuffer, SDL_FRec
   case ButtonType::SCRIP_LESS:
     button->sprite = GetSprite(SPRITE_ID::arrow_down, spriteBuffer);
     break;
-  case ButtonType::QUOTA_1:
-    button->sprite = GetSprite(SPRITE_ID::Button_Basic, spriteBuffer);
+  case ButtonType::ITEM_1:
+    button->sprite = GetSprite(SPRITE_ID::TestPerk10, spriteBuffer);
     break;
-  case ButtonType::QUOTA_2:
-    button->sprite = GetSprite(SPRITE_ID::Button_Basic, spriteBuffer);
+  case ButtonType::ITEM_2:
+    button->sprite = GetSprite(SPRITE_ID::TestPerk11, spriteBuffer);
     break;
-  case ButtonType::QUOTA_3:
-    button->sprite = GetSprite(SPRITE_ID::Button_Basic, spriteBuffer);
+  case ButtonType::ITEM_3:
+    button->sprite = GetSprite(SPRITE_ID::TestPerk12, spriteBuffer);
     break;
-  case ButtonType::QUOTA_4:
-    button->sprite = GetSprite(SPRITE_ID::Button_Basic, spriteBuffer);
+  case ButtonType::ITEM_4:
+    button->sprite = GetSprite(SPRITE_ID::TestPerk4, spriteBuffer);
     break;
-  case ButtonType::QUOTA_5:
-    button->sprite = GetSprite(SPRITE_ID::Button_Basic, spriteBuffer);
+  case ButtonType::ITEM_5:
+    button->sprite = GetSprite(SPRITE_ID::TestPerk5, spriteBuffer);
     break;
-  case ButtonType::QUOTA_6:
-    button->sprite = GetSprite(SPRITE_ID::Button_Basic, spriteBuffer);
+  case ButtonType::ITEM_6:
+    button->sprite = GetSprite(SPRITE_ID::TestPerk6, spriteBuffer);
     break;
   case ButtonType::BET_25:
     button->sprite = GetSprite(SPRITE_ID::bet_25, spriteBuffer);
@@ -154,17 +154,17 @@ void PressButton(Button *button, GameData *data){
   case ButtonType::SCRIP_LESS:
     AdjustBuyTokens(data, -1);
     break;
-  case ButtonType::QUOTA_1:
+  case ButtonType::ITEM_1:
     break;
-  case ButtonType::QUOTA_2:
+  case ButtonType::ITEM_2:
     break;
-  case ButtonType::QUOTA_3:
+  case ButtonType::ITEM_3:
     break;
-  case ButtonType::QUOTA_4:
+  case ButtonType::ITEM_4:
     break;
-  case ButtonType::QUOTA_5:
+  case ButtonType::ITEM_5:
     break;
-  case ButtonType::QUOTA_6:
+  case ButtonType::ITEM_6:
     break;
   case ButtonType::BET_25:
     SetBet(data, 25);

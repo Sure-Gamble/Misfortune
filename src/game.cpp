@@ -30,6 +30,7 @@
 using namespace std;
 using namespace Memory;
 
+/*
 void StartCardReveal(GameData* data){
     GamePanel* g = &data->mainPanel->gamePanel;
     // Startar där korthögen ligger i förhållande till kortets viloplats
@@ -37,7 +38,7 @@ void StartCardReveal(GameData* data){
     data->cardFlip.startOffsetY = g->covererd_card_icon_rect.y - g->open_card_icon_rect.y;
     PlayRevealFlip(&data->cardFlip);
 }
-
+*/
 void OnCorrectGuess(GameData* data){
     int  winnings = data->scripAmountBetted * data->equalCardBonus;   // räknas ut INNAN bonusen nollställs
     bool jackpot  = (data->equalCardBonus == 2);                      // två lika kort i rad, sedan rätt gissning
@@ -121,7 +122,7 @@ extern "C" {
   //FLIPP
   ResetFlip(&data->cardFlip);
   //PlayRevealFlip(&data->cardFlip); //Kort flippar in vid start
-    StartCardReveal(data);
+//    StartCardReveal(data);
 
   for (int i = 0; i < data->DECK_SIZE; ++i){
   // Card* card = &data->cards[i];
@@ -332,6 +333,7 @@ void OnLevelCleared(GameData* data){
 
             }
 */
+/* BUTTON UPDATE IS DONE NOW IN PANEL CONTROL
             GamePanel* game = &data->mainPanel->gamePanel;
 
             if (game->is_active)
@@ -375,7 +377,7 @@ void OnLevelCleared(GameData* data){
                     &bet->bet_int_5,
                 };
 
-
+*/
 
 
 
@@ -1136,17 +1138,17 @@ data->pendingGuess = 0; //Stops buttons from working when game over.
 
 
 
-RenderMainPanel(data->mainPanel, renderer, data, &data->font, &data->camera);
+RenderMainPanel(data->mainPanel, data, renderer, &data->font, &data->camera);
 
     //FLIPP SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)(data->drawTheCorrectCardOnScreen + 1), data->spriteBuffer)->texture, NULL, &card_pos);
     SDL_Texture* backTex  = GetSprite(SPRITE_ID::Back, data->spriteBuffer)->texture;
     SDL_Texture* frontTex = GetSprite((SPRITE_ID)(data->drawTheCorrectCardOnScreen + 1), data->spriteBuffer)->texture;
     //DrawFlip(&data->cardFlip, renderer, backTex, frontTex, card_pos);
-    DrawFlip(&data->cardFlip, renderer, backTex, frontTex, data->mainPanel->gamePanel.open_card_icon_rect);
+//    DrawFlip(&data->cardFlip, renderer, backTex, frontTex, data->mainPanel->gamePanel.open_card_icon_rect);
 
 
 if(data->higherOrLower != 0)
-        SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)(data->higherOrLower), data->spriteBuffer)->texture, NULL, &data->mainPanel->gamePanel.result_rect);
+//        SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)(data->higherOrLower), data->spriteBuffer)->texture, NULL, &data->mainPanel->gamePanel.result_rect);
 
 
     //EFFECTS
@@ -1195,5 +1197,5 @@ if(data->higherOrLower != 0)
     SDL_DestroyRenderer(renderer);
   }
 
-}
+
 
