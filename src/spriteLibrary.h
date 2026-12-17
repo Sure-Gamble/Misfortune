@@ -90,6 +90,10 @@ enum class SPRITE_ID{
   King_of_heart,
   King_of_spade, //71
 
+
+  drawer,
+  tokenbox,
+  counter,
   Higher,
   Lower,
   Result,
@@ -135,7 +139,7 @@ enum class SPRITE_ID{
   TestPerk10,
   TestPerk11,
   TestPerk12,
-
+/*
   Level_1,
   Level_2,
   Level_3,
@@ -145,6 +149,7 @@ enum class SPRITE_ID{
   Level_7,
   Level_8,
   Level_9
+*/
 };
 
 const int NOT_SET = -1;

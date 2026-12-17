@@ -31,6 +31,7 @@
 using namespace std;
 using namespace Memory;
 
+/*
 void StartCardReveal(GameData* data){
     GamePanel* g = &data->mainPanel->gamePanel;
     // Startar där korthögen ligger i förhållande till kortets viloplats
@@ -40,6 +41,8 @@ void StartCardReveal(GameData* data){
 }
 
 void OnCorrectGuess(GameData* data, const Card& card){
+*/
+void OnCorrectGuess(GameData* data){
     int  winnings = data->scripAmountBetted * data->equalCardBonus;   // räknas ut INNAN bonusen nollställs
     bool jackpot  = (data->equalCardBonus == 2);                      // två lika kort i rad, sedan rätt gissning
 
@@ -120,7 +123,7 @@ InitBetSlider(data, SDL_FRect{100, 200, 360, 16});   // plats och storlek på sl
   //FLIPP
   ResetFlip(&data->cardFlip);
   //PlayRevealFlip(&data->cardFlip); //Kort flippar in vid start
-    StartCardReveal(data);
+//    StartCardReveal(data);
 
 //HÄR FÅR KORTEN RÄTT SPRITE
     int k = 0;                                     // plats i leken, 0 till 51
@@ -283,6 +286,105 @@ void ApplyTrickOutcome(GameData* data, const TrickOutcome& t){
     bool shopWasOpen = data->timeToGoToTheShop;
     UpdateShop(data);
 
+    if (data->timeToGoToTheShop == false && data->roundIndex < 51)
+    {
+        if (data->scripAmount > 0 || data->luckyTokenAmount > data->quotaOfTokensRequiredToWin)
+        {
+         int currentlyShownCardRank = data->cards[data->roundIndex].rank;
+         int pickedCardRank = data->cards[data->roundIndex + 1].rank; // will crash if deck does not contain any cards!
+
+
+         // mouse position
+        /* float mx, my;
+         SDL_MouseButtonFlags flags = SDL_GetMouseState(&mx, &my);
+
+         bool mouseDown          = (flags & SDL_BUTTON_LMASK) !=0;
+         bool mousePressedNow    = mouseDown && !data->prevMouseDown;
+         bool mouseReleasedNow   = !mouseDown && data->prevMouseDown;
+         data->prevMouseDown     = mouseDown;
+*/
+
+         //FLIP
+        // UpdateFlip(&data->cardFlip, dt);
+
+         //UPDATE PANEL BUTTONS
+/*
+        for(int i = 0; i<data->buttonCount; i++)
+        {
+            UpdateButton(&data->buttons[i], data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
+        }
+        // Update the six pay-off buttons stored directly in SidePanel.
+        if (data->mainPanel && data->mainPanel->is_active) {
+            //UpdateButton(&sidePanel->pay_off_1, data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
+            //UpdateButton(&sidePanel->pay_off_2, data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
+            //UpdateButton(&sidePanel->pay_off_3, data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
+            //UpdateButton(&sidePanel->pay_off_4, data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
+            //UpdateButton(&sidePanel->pay_off_5, data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
+            //UpdateButton(&sidePanel->pay_off_6, data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
+
+            SidePanel* side = &data->mainPanel->sidePanel;
+            if (side->is_active)
+                {
+                    Button* sidePanelButtons[] = {
+                        &side->pay_off_1,
+                        &side->pay_off_2,
+                        &side->pay_off_3,
+                        &side->pay_off_4,
+                        &side->pay_off_5,
+                        &side->pay_off_6,
+                        &side->lucky_token_up,
+                        &side->lucky_token_down,
+                        &side->scrip_up,
+                        &side->scrip_down,
+                        &side->convert,
+                    };
+                for (Button* button : sidePanelButtons){
+                    UpdateButton(button, data, mx, my, mouseDown,
+                                mousePressedNow, mouseReleasedNow);
+                    }
+                }
+
+                ValueBox* quota_boxes[] = {
+                    &side-> quota_int_1,
+                    &side-> quota_int_2,
+                    &side-> quota_int_3,
+                    &side-> quota_int_4,
+                    &side-> quota_int_5,
+                };
+
+                SetValueBoxDigits(data->quotaOfTokensRequiredToWin, quota_boxes, 5);
+
+            }
+*/
+/* BUTTON UPDATE IS DONE NOW IN PANEL CONTROL
+            GamePanel* game = &data->mainPanel->gamePanel;
+
+            if (game->is_active)
+            {
+                Button* gamePanelButtons[] = {
+                    &game->higher_button,
+                    &game->lower_button,
+                };
+
+                for (Button* button : gamePanelButtons)
+                {
+                    UpdateButton(button, data, mx, my, mouseDown,
+                                mousePressedNow, mouseReleasedNow);
+                }
+            }
+
+            BetPanel* bet = &data->mainPanel->betPanel;
+
+            if (bet->is_active)
+            {
+                Button* betPanelButtons[] = {
+                    &bet->bet_scrip_button,
+                    &bet->reset_bet_button,
+                    &bet->value_1_button,
+                    &bet->value_2_button,
+                    &bet->value_3_button,
+                    &bet->value_4_button,
+                };
 
     // Duellen: tangent 1-5 väljer kort, P spelar, D kastar
     if(!shopWasOpen && data->timeToGoToTheShop == false && data->scripAmount > 0){
@@ -294,6 +396,54 @@ void ApplyTrickOutcome(GameData* data, const TrickOutcome& t){
             if(data->deckIndex + data->HAND_SIZE * 2 > data->DECK_SIZE){
                 ShuffleDeck(data);
                 data->deckIndex = 0;
+                ValueBox* total_bet[] = {
+                    &bet->bet_int_1,
+                    &bet->bet_int_2,
+                    &bet->bet_int_3,
+                    &bet->bet_int_4,
+                    &bet->bet_int_5,
+                };
+
+*/
+
+
+
+         bool playerPressedUp   = KeyPressed(&data->input, SDL_SCANCODE_UP)   || data->pendingGuess == 1;
+         bool playerPressedDown = KeyPressed(&data->input, SDL_SCANCODE_DOWN) || data->pendingGuess == 2;
+         data->pendingGuess = 0;   // gissningen är konsumerad, så den inte räknas två gånger
+
+
+         bool pickedCardRankIsHigher = pickedCardRank > currentlyShownCardRank;
+         bool pickedCardRankIsLower = pickedCardRank < currentlyShownCardRank;
+
+         if (playerPressedUp == true && playerPressedDown == true)
+         {
+             playerPressedUp = true;
+             playerPressedDown = false;
+         }
+
+         if(playerPressedUp == true || playerPressedDown == true)
+         {
+            if (playerPressedUp == true && (pickedCardRankIsHigher == true || data->cards[data->roundIndex + 1].isAce == true) && pickedCardRank != currentlyShownCardRank)
+            {
+                // Player guessed right!
+
+                OnCorrectGuess(data);
+                data->higherOrLower = (int)SPRITE_ID::Higher;
+            }
+            if (playerPressedUp == true && (pickedCardRankIsHigher == false && data->cards[data->roundIndex + 1].isAce == false) && pickedCardRank != currentlyShownCardRank)
+            {
+                // Player guessed wrong!
+
+                OnInCorrectGuess(data);
+                data->higherOrLower = (int)SPRITE_ID::PlayerGuessedWrong;
+            }
+            else if (playerPressedDown == true && (pickedCardRankIsLower == true || data->cards[data->roundIndex].isAce == true) && pickedCardRank != currentlyShownCardRank)
+            {
+                // Player guessed right!
+
+                OnCorrectGuess(data);
+                data->higherOrLower = (int)SPRITE_ID::Lower;
             }
             DealHands(data);
         }
@@ -807,14 +957,19 @@ void ApplyTrickOutcome(GameData* data, const TrickOutcome& t){
 
 */
 
-RenderMainPanel(data->mainPanel, renderer, data, &data->font, &data->camera);
+RenderMainPanel(data->mainPanel, data, renderer, &data->font, &data->camera);
 
 DrawHands(data, renderer);
+    //FLIPP SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)(data->drawTheCorrectCardOnScreen + 1), data->spriteBuffer)->texture, NULL, &card_pos);
+    SDL_Texture* backTex  = GetSprite(SPRITE_ID::Back, data->spriteBuffer)->texture;
+    SDL_Texture* frontTex = GetSprite((SPRITE_ID)(data->drawTheCorrectCardOnScreen + 1), data->spriteBuffer)->texture;
+    //DrawFlip(&data->cardFlip, renderer, backTex, frontTex, card_pos);
+//    DrawFlip(&data->cardFlip, renderer, backTex, frontTex, data->mainPanel->gamePanel.open_card_icon_rect);
 
 if(data->timeToGoToTheShop == false) DrawBetSlider(data, renderer);
 
 if(data->higherOrLower != 0)
-        SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)(data->higherOrLower), data->spriteBuffer)->texture, NULL, &data->mainPanel->gamePanel.result_rect);
+//        SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)(data->higherOrLower), data->spriteBuffer)->texture, NULL, &data->mainPanel->gamePanel.result_rect);
 
 
     //EFFECTS
@@ -862,6 +1017,7 @@ if(data->higherOrLower != 0)
   void OnQuit(SDL_Renderer* renderer){
     SDL_DestroyRenderer(renderer);
   }
+
 
 
 }

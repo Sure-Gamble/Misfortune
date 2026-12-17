@@ -118,8 +118,10 @@ static const SpriteDataEntry all_sprite_data[] = {
   {SPRITE_ID::bet_100, "assets/sprites/buttons/Button_scrip_numbers_100.png", 0, 0, 3, 1},
   {SPRITE_ID::place_bet_text, "assets/sprites/text_animated/Text_Place_your_bet_not_blinking.png"},
 
-
-  {SPRITE_ID::layoutTest, "assets/sprites/Background.png"},
+  {SPRITE_ID::counter, "assets/sprites/counter.png"},
+  {SPRITE_ID::drawer, "assets/sprites/drawer.png"},
+  {SPRITE_ID::tokenbox, "assets/sprites/tokenbox.png"},
+  {SPRITE_ID::layoutTest, "assets/sprites/bg.jpg"},
   {SPRITE_ID::buttonTest01, "assets/sprites/buttonTest01.png", 0, 0, 3, 1},  //x, y, squares-x, squares-y
   {SPRITE_ID::Stars, "assets/sprites/starsTest.png", 0, 0, 3, 1},
   {SPRITE_ID::Jackpot, "assets/sprites/Jackpot.png"},
@@ -141,7 +143,7 @@ static const SpriteDataEntry all_sprite_data[] = {
   {SPRITE_ID::TestPerk10, "assets/sprites/Test_trinket_10.png"},
   {SPRITE_ID::TestPerk11, "assets/sprites/Test_trinket_11.png"},
   {SPRITE_ID::TestPerk12, "assets/sprites/Test_trinket_12.png"},
-
+/*
   {SPRITE_ID::Level_1, "assets/sprites/Level_1.png"},
   {SPRITE_ID::Level_2, "assets/sprites/Level_2.png"},
   {SPRITE_ID::Level_3, "assets/sprites/Level_3.png"},
@@ -151,6 +153,7 @@ static const SpriteDataEntry all_sprite_data[] = {
   {SPRITE_ID::Level_7, "assets/sprites/Level_7.png"},
   {SPRITE_ID::Level_8, "assets/sprites/Level_8.png"},
   {SPRITE_ID::Level_9, "assets/sprites/Level_9.png"} 
+  */
   };
 
 Sprite* GetSprite(SPRITE_ID sprite_id, Sprite* spriteBuffer){
