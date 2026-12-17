@@ -75,8 +75,8 @@ void SetupButton(Button* button, ButtonType type, Sprite* spriteBuffer, SDL_FRec
   case ButtonType::ITEM_6:
     button->sprite = GetSprite(SPRITE_ID::Perk_HorseShoe, spriteBuffer);
     break;
-  case ButtonType::BET_25:
-    button->sprite = GetSprite(SPRITE_ID::bet_25, spriteBuffer);
+  case ButtonType::DRAWER_BUTTON:
+    button->sprite = GetSprite(SPRITE_ID::arrow_down, spriteBuffer);
     break;
   case ButtonType::BET_50:
     button->sprite = GetSprite(SPRITE_ID::bet_50, spriteBuffer);
@@ -165,6 +165,8 @@ void PressButton(Button *button, GameData *data){
   case ButtonType::ITEM_5:
     break;
   case ButtonType::ITEM_6:
+    break;
+  case ButtonType::DRAWER_BUTTON:
     break;
   /*
   case ButtonType::BET_25:

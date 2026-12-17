@@ -21,7 +21,7 @@ enum class ButtonType {
   ITEM_4,
   ITEM_5,
   ITEM_6,
-  BET_25,
+  DRAWER_BUTTON,
   BET_50,
   BET_75,
   BET_100,

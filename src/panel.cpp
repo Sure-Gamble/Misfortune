@@ -374,7 +374,7 @@ void InitializeLayout (MainPanel* main_panel, GameData* data){
     main_panel->player_show_rect = GetElementRect(parent, ElementLayout::PLAYER_SHOW);
     main_panel->round_counter_rect = GetElementRect(parent, ElementLayout::ROUND_COUNTER);
 
-    SetupButton (&main_panel->drawer_button, ButtonType::START_GAME, data->spriteBuffer, GetElementRect(parent, ElementLayout::DRAWER_BUTTON), Alignment::Centered);
+    SetupButton (&main_panel->drawer_button, ButtonType::DRAWER_BUTTON, data->spriteBuffer, GetElementRect(parent, ElementLayout::DRAWER_BUTTON), Alignment::Centered);
 };
 
 void RenderMainPanel(MainPanel* main_panel, GameData* data, SDL_Renderer* renderer, FontAtlas* font, Camera* camera){

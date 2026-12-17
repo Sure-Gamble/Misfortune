@@ -75,6 +75,7 @@ struct TrinketBox : Panel {
 
 struct Drawer : Panel {
 	PANEL_TYPE type = PANEL_TYPE::DRAWER;
+	bool is_open = false;
 	Button item_1;
 	Button item_2;
 	Button item_3;
