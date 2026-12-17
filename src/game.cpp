@@ -243,6 +243,8 @@ void ApplyTrickOutcome(GameData* data, const TrickOutcome& t){
   void Update(GameData* data, float dt){
     EditorData* editorData = &data->editor_data;
 
+     
+
 //TEST
 #ifdef _DEBUG   // TEST-TOOLS
     if(KeyPressed(&data->input, SDL_SCANCODE_B)) OpenShop(data);               // öppnar butiken direkt
@@ -282,7 +284,7 @@ void ApplyTrickOutcome(GameData* data, const TrickOutcome& t){
 
     // Duellen: tangent 1-5 väljer kort, P spelar, D kastar
     if(!shopWasOpen && data->timeToGoToTheShop == false && data->scripAmount > 0){
-        TrickOutcome outcome = HandleCardInput(data);
+        TrickOutcome outcome = HandleCardInput(data, mx, my, mousePressedNow);
         ApplyTrickOutcome(data, outcome);
 
         // PLATSHÅLLARE: när händerna är slut delas nya ut. Leken blandas om när den inte räcker.

@@ -106,7 +106,10 @@ static TrickOutcome DiscardOrPlay(GameData* data, bool play){
     return out;
 }
 
-TrickOutcome HandleCardInput(GameData* data){
+
+
+
+TrickOutcome HandleCardInput(GameData* data, float mx, float my, bool mousePressedNow){
     TrickOutcome out;
     if(data->timeToGoToTheShop) return out;            // tangent 1-3 används också i butiken
 
@@ -122,7 +125,34 @@ TrickOutcome HandleCardInput(GameData* data){
     for(int i = 0; i < 5; ++i){
         if(KeyPressed(&data->input, keys[i])) data->playerChoice = i + 1;
     }
+    
+        // Klick på ett kort väljer det, precis som tangent 1-5
+    if(mousePressedNow){
+        for(int i = 0; i < data->HAND_SIZE; ++i){
+            if(data->cardsInPlayersHand[i].has_been_played) continue;
+            SDL_FRect r = GetPlayerCardRect(data, i);
+            float lift = r.h * 0.15f;                   // inkludera ytan som kortet lyfts upp i, så det inte fladdrar
+            if(mx >= r.x && mx <= r.x + r.w && my >= r.y - lift && my <= r.y + r.h){
+                data->playerChoice = i + 1;
+                break;
+            }
+        }
+    }
     return out;
+}
+
+
+//Klicka kort
+SDL_FRect GetPlayerCardRect(const GameData* data, int i){
+    if(data->mainPanel == nullptr) return SDL_FRect{0, 0, 0, 0};
+    SDL_FRect area = data->mainPanel->gamePanel.rect;
+    float cardW   = area.w * 0.10f;
+    float cardH   = cardW * 4.0f / 3.0f;
+    float gap     = cardW * 0.20f;
+    float handW   = data->HAND_SIZE * cardW + (data->HAND_SIZE - 1) * gap;
+    float startX  = area.x + (area.w - handW) / 2.0f;
+    float bottomY = area.y + area.h - cardH - area.h * 0.05f;
+    return SDL_FRect{ startX + i * (cardW + gap), bottomY, cardW, cardH };
 }
 
 // Ritar händerna i spelpanelens yta, så att layouten följer panelen.
@@ -153,9 +183,9 @@ void DrawHands(GameData* data, SDL_Renderer* renderer){
     for(int i = 0; i < data->HAND_SIZE; ++i){                       // spelarens hand, nere
         const Card& c = data->cardsInPlayersHand[i];
         if(c.has_been_played) continue;
-        SDL_FRect r { startX + i * (cardW + gap), bottomY, cardW, cardH };
+        SDL_FRect r = GetPlayerCardRect(data, i);
         if(data->playerChoice == i + 1) r.y -= cardH * 0.15f;       // valt kort lyfts
-        SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)c.cardImageNumber, data->spriteBuffer)->texture, NULL, &r);
+       SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)c.cardImageNumber, data->spriteBuffer)->texture, NULL, &r);
     }
 
     if(data->playersPlayedCard > 0){                                // spelade kort i mitten
