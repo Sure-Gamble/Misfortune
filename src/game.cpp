@@ -85,7 +85,8 @@ extern "C" {
   
   void Initialize(GameData* data, SDL_Window* window, SDL_Renderer* renderer){
     SetUpBoilerplate(data, window, renderer);
-    //StartCardReveal(data);
+
+InitBetSlider(data, SDL_FRect{100, 200, 360, 16});   // plats och storlek på slider, flytta efter layouten
 
 
     // Initialize Buttons
@@ -96,8 +97,8 @@ extern "C" {
     data->higherOrLower = 0;        //start value
     data->pendingGuess = 0;
     data->jackpotTimer = 0;     //EFFECTS
-    data->converter.SetRate(100);   //Växlingskurs, 1 Lucky mot 100 scrip
-    ResetConversion(data);
+    //data->converter.SetRate(100);   //Växlingskurs, 1 Lucky mot 100 scrip
+    //ResetConversion(data);
     for(int i = 0; i < GameData::MAX_PARTICLES; i++) data->particles[i].active = false;    //EFFECTS
 
 
@@ -243,7 +244,7 @@ void ApplyTrickOutcome(GameData* data, const TrickOutcome& t){
   void Update(GameData* data, float dt){
     EditorData* editorData = &data->editor_data;
 
-     
+
 
 //TEST
 #ifdef _DEBUG   // TEST-TOOLS
@@ -277,6 +278,7 @@ void ApplyTrickOutcome(GameData* data, const TrickOutcome& t){
         }
 
     UpdatePanelButtons(data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
+    UpdateBetSlider(data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
     UpdatePanelValues(data);
     bool shopWasOpen = data->timeToGoToTheShop;
     UpdateShop(data);
@@ -809,12 +811,7 @@ RenderMainPanel(data->mainPanel, renderer, data, &data->font, &data->camera);
 
 DrawHands(data, renderer);
 
-    //FLIPP SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)(data->drawTheCorrectCardOnScreen + 1), data->spriteBuffer)->texture, NULL, &card_pos);
-    //SDL_Texture* backTex  = GetSprite(SPRITE_ID::Back, data->spriteBuffer)->texture;
-    //SDL_Texture* frontTex = GetSprite((SPRITE_ID)(data->drawTheCorrectCardOnScreen + 1), data->spriteBuffer)->texture;
-    //DrawFlip(&data->cardFlip, renderer, backTex, frontTex, card_pos);
-    //DrawFlip(&data->cardFlip, renderer, backTex, frontTex, data->mainPanel->gamePanel.open_card_icon_rect);
-
+if(data->timeToGoToTheShop == false) DrawBetSlider(data, renderer);
 
 if(data->higherOrLower != 0)
         SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)(data->higherOrLower), data->spriteBuffer)->texture, NULL, &data->mainPanel->gamePanel.result_rect);

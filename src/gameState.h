@@ -1,19 +1,22 @@
 #pragma once
 #include "arena.h"
 #include "audioSystem.h"
-#include "camera.h"
-#include "fontLibrary.h"
-#include "imgui/imgui_internal.h"
-#include "input.h"
-#include "spriteLibrary.h"
-#include "card.h"
+#include "bet.h"
 #include "button.h"
-#include "effects.h"
+#include "camera.h"
+#include "card.h"
 #include "cardFlip.h"
 #include "converter.h"
+#include "effects.h"
+#include "fontLibrary.h"
 #include "gamePhase.h"
-//#include "shop.h"
+#include "imgui/imgui_internal.h"
+#include "input.h"
 #include "perks.h"
+#include "spriteLibrary.h"
+
+//#include "shop.h"
+
 
 struct MainPanel;
 
@@ -127,6 +130,8 @@ struct GameData {
   int playerChoice;         // 0 = inget valt, 1 till 5 = valt kort
   int playersPlayedCard;    // bildnummer för spelarens spelade kort
   int opponentsPlayedCard;  // bildnummer för motståndarens spelade kort
+
+  BetSlider betSlider;
 
  };
 

@@ -27,9 +27,9 @@ void UpdatePanelButtons(GameData *data, float mx, float my, bool mouseDown, bool
 	GamePanel* g = &data->mainPanel->gamePanel;
 
 	Button* panelButtons[] = {
-		&b->value_1_button, &b->value_2_button, &b->value_3_button, &b->value_4_button,
+		//&b->value_1_button, &b->value_2_button, &b->value_3_button, &b->value_4_button,
 		&b->reset_bet_button, &b->bet_scrip_button,
-		&s->lucky_token_up, &s->lucky_token_down, &s->scrip_up, &s->scrip_down, &s->convert,
+		//&s->lucky_token_up, &s->lucky_token_down, &s->scrip_up, &s->scrip_down, &s->convert,
 		&s->pay_off_1, &s->pay_off_2, &s->pay_off_3, &s->pay_off_4, &s->pay_off_5, &s->pay_off_6,   // NYTT
 		//&g->higher_button, &g->lower_button                                                           // NYTT
 	};
@@ -57,11 +57,11 @@ void UpdatePanelValues(GameData *data){
 	SetValueBoxDigits(data->scripAmountBetted, betBoxes, 5);
 	SetValueBoxDigits(data->quotaOfTokensRequiredToWin, quotaBoxes, 5);
 
-
+/*
 	int tokens = data->convertSellTokens + data->convertBuyTokens;   // bara en av dem är större än 0
 	s->token_convert.value    = tokens;
 	s->scrip_convert.value    = tokens * data->converter.scripExchange;
 	s->conversion_ratio.value = data->converter.scripExchange;
-
+*/
 
 }

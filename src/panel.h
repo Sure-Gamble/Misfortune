@@ -91,10 +91,10 @@ struct BetPanel : Panel {
 	ValueBox scrip_value;
 	Sprite* prompt_bet_texture;
 	SDL_FRect prompt_bet_rect;
-	Button value_1_button;
-	Button value_2_button;
-	Button value_3_button;
-	Button value_4_button;
+	//Button value_1_button;
+	//Button value_2_button;
+	//Button value_3_button;
+	//Button value_4_button;
 	Button bet_scrip_button;
 	Button reset_bet_button;
 	ValueBox bet_int_1;

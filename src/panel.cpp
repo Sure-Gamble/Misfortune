@@ -226,6 +226,7 @@ void RenderSidePanel(SidePanel* side_panel, SDL_Renderer* renderer, GameData* da
 
     RenderButton (&side_panel-> coin_slot_button, false, renderer);
 
+/*
     ValueBox_Display(&side_panel->conversion_ratio, renderer, font, Colors::brown_1, camera);
     ValueBox_Display(&side_panel->token_convert, renderer, font, Colors::brown_1, camera);
     ValueBox_Display(&side_panel->scrip_convert, renderer, font, Colors::brown_1, camera);
@@ -235,6 +236,7 @@ void RenderSidePanel(SidePanel* side_panel, SDL_Renderer* renderer, GameData* da
 	RenderButton (&side_panel-> scrip_up, false, renderer);
 	RenderButton (&side_panel-> scrip_down, false, renderer);
 	RenderButton (&side_panel-> convert,false, renderer);
+*/
 
     Button* sidePanelButtons [] = {
         &side_panel-> pay_off_1, 
@@ -319,10 +321,10 @@ void InitializeBetPanel(BetPanel* bet_panel, GameData* data, FontAtlas* font){
 
     SetupButton (&bet_panel-> bet_scrip_button, ButtonType::CONFIRM_BET, data->spriteBuffer, GetElementRect(parent, ElementLayout::BET_BUTTON), Alignment::Left);
 	SetupButton (&bet_panel-> reset_bet_button, ButtonType::RESET, data->spriteBuffer, GetElementRect(parent, ElementLayout::RESET_BUTTON),  Alignment::Left);
-	SetupButton (&bet_panel-> value_1_button, ButtonType::BET_25, data->spriteBuffer, GetElementRect(parent, ElementLayout::VALUE_1), Alignment::Left);
-	SetupButton (&bet_panel-> value_2_button, ButtonType::BET_50, data->spriteBuffer, GetElementRect(parent, ElementLayout::VALUE_2), Alignment::Left);
-	SetupButton (&bet_panel-> value_3_button, ButtonType::BET_75, data->spriteBuffer, GetElementRect(parent, ElementLayout::VALUE_3), Alignment::Left);
-	SetupButton (&bet_panel-> value_4_button, ButtonType::BET_100, data->spriteBuffer, GetElementRect(parent, ElementLayout::VALUE_4), Alignment::Left);
+	//SetupButton (&bet_panel-> value_1_button, ButtonType::BET_25, data->spriteBuffer, GetElementRect(parent, ElementLayout::VALUE_1), Alignment::Left);
+	//SetupButton (&bet_panel-> value_2_button, ButtonType::BET_50, data->spriteBuffer, GetElementRect(parent, ElementLayout::VALUE_2), Alignment::Left);
+	//SetupButton (&bet_panel-> value_3_button, ButtonType::BET_75, data->spriteBuffer, GetElementRect(parent, ElementLayout::VALUE_3), Alignment::Left);
+	//SetupButton (&bet_panel-> value_4_button, ButtonType::BET_100, data->spriteBuffer, GetElementRect(parent, ElementLayout::VALUE_4), Alignment::Left);
 
     bet_panel-> bet_int_1.box = GetElementRect(parent, ElementLayout::BET_INT_1);
     bet_panel-> bet_int_2.box = GetElementRect(parent, ElementLayout::BET_INT_2);
@@ -348,12 +350,12 @@ void RenderBetPanel(BetPanel* bet_panel, SDL_Renderer* renderer, GameData* data,
     Button* betPanelButtons [] = {
         &bet_panel-> bet_scrip_button,
         &bet_panel-> reset_bet_button,
-        &bet_panel-> value_1_button,
-        &bet_panel-> value_2_button,
-        &bet_panel-> value_3_button, 
-        &bet_panel-> value_4_button,
+        //&bet_panel-> value_1_button,
+        //&bet_panel-> value_2_button,
+        //&bet_panel-> value_3_button, 
+        //&bet_panel-> value_4_button,
     };
-    for (int i = 0; i < 6; i++){
+    for (int i = 0; i < 2; i++){
         RenderButton(betPanelButtons[i], false, renderer);
     };
     ValueBox* total_bet [] = {
