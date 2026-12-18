@@ -20,7 +20,26 @@ static void SetDigits5(ValueBox* d1, ValueBox* d2, ValueBox* d3, ValueBox* d4, V
 void UpdatePanelButtons(GameData *data, float mx, float my, bool mouseDown, bool mousePressedNow, bool mouseReleasedNow){
 	if(data->mainPanel == nullptr) return;
 	if(data->timeToGoToTheShop) return;   // inga klick medan butiken är öppen
-	// TODO: koppla på kollegans nya knappar (tokenBox.place_bet, drawer, ...) när panel.cpp är genomgången
+
+  MainPanel* m = data->mainPanel;
+  Drawer* d = &m->drawer;
+  TokenBox* t = &m->tokenBox;
+
+  Button* panelButtons[] = {
+      &t->place_bet,
+      &d->item_1,
+      &d->item_2,
+      &d->item_3,
+      &d->item_4,
+      &d->item_5,
+      &d->item_6,
+      &m->drawer_button
+  };
+
+  for(Button* btn : panelButtons) {
+      UpdateButton(btn, data, mx, my, mouseDown,
+                    mousePressedNow, mouseReleasedNow);
+  }
 }
 
 
