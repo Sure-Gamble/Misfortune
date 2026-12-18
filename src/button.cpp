@@ -155,8 +155,7 @@ void PressButton(Button *button, GameData *data){
     AdjustBuyTokens(data, -1);
     break;
   case ButtonType::ITEM_1:
-    break;
-  case ButtonType::ITEM_2:
+     case ButtonType::ITEM_2:
     break;
   case ButtonType::ITEM_3:
     break;
@@ -168,28 +167,22 @@ void PressButton(Button *button, GameData *data){
     break;
   case ButtonType::DRAWER_BUTTON:
     break;
-  /*
-  case ButtonType::BET_25:
-    SetBet(data, 25);
-    break;
+  
+
   case ButtonType::BET_50:
-    SetBet(data, 50);
-    break;
+    
   case ButtonType::BET_75:
-    SetBet(data, 75);
-    break;
+    
   case ButtonType::BET_100:
-    SetBet(data, 100);
-    break;   
+      
   case ButtonType::RESET:
-    SetBet(data, 25);   //Tillbaka till startbet
-    break;
+   
   case ButtonType::CONFIRM_BET:
     break;
   case ButtonType::CONVERT:
     ConfirmConversion(data);
     break;
-    */
+    
   case ButtonType::COIN_SLOT:
     break;
   case ButtonType::QUIT:
