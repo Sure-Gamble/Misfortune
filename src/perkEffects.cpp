@@ -23,31 +23,39 @@ static bool RollPercent(int percent){                       // true med percent 
     return dist(generator) < percent;
 }
 
+// Bonusar per vunnet stick. Betalas ut i slutet av handen (SettleHand).
 void PerksOnCorrectGuess(GameData* data, int winnings, const Card& card){
-    if(data->perkTheCrownActiveForPlayer){                       // 15 % extra scrip på vinsten
-        data->scripAmount += (int)round(winnings * 0.15f);
-    }
-    if(data->perkCrystalBallActiveForPlayer && card.rank == 13){ // en kung ger en extra token
+    if(data->perkCrystalBallActiveForPlayer && card.rank == 13){   // en kung ger en extra token
         data->luckyTokenAmount++;
     }
-    if(data->perkLadyBugActiveForPlayer && (card.suit == 2 || card.suit == 3)){   // röda kort: 25 extra scrip
-        data->scripAmount += 25;
+    if(data->perkLadyBugActiveForPlayer && (card.suit == 2 || card.suit == 3)){      // röda kort: 25 extra scrip
+        data->perkBonusThisHand += 25;
     }
-    if(data->perkHorseShoeActiveForPlayer && (card.suit == 1 || card.suit == 4)){   // svarta kort (klöver, spader): 25 extra scrip
-        data->scripAmount += 25;
+    if(data->perkHorseShoeActiveForPlayer && (card.suit == 1 || card.suit == 4)){    // svarta kort: 25 extra scrip
+        data->perkBonusThisHand += 25;
     }
-     if(data->perkTheCrownActiveForPlayer && (card.rank == 11 || card.rank == 12 || card.rank == 13 || card.rank == 14)){   // Klädda kort ger bonus
-        data->scripAmount += 25;
+    if(data->perkTheCrownActiveForPlayer && card.rank >= 11){                        // klädda kort och ess: 25 extra scrip
+        data->perkBonusThisHand += 25;
     }
-    if(data->perkLuckyStarActiveForPlayer && RollPercent(25)){   // 25 % chans att dubbla vinsten
-        data->scripAmount += winnings;                           // lägger på samma belopp en gång till
-    }
-
-
 }
+
+// Procentperkar som gäller insatsvinsten. Returnerar den slutliga vinsten.
+int PerksOnHandWon(GameData* data, int winnings){
+    int total = winnings;
+    if(data->perkTheCrownActiveForPlayer){                       // Crown: 15 % extra på vinsten
+        total += (int)round(winnings * 0.15f);
+    }
+    if(data->perkLuckyStarActiveForPlayer && RollPercent(25)){   // LuckyStar: 25 % chans att dubbla vinsten
+        total += winnings;
+    }
+    return total;
+}
+
+
 
 void PerksOnIncorrectGuess(GameData* data){
     if(data->perkTheCrownActiveForPlayer)   data->luckyTokenAmount--;
     if(data->perkCrystalBallActiveForPlayer) data->luckyTokenAmount--;
     if(data->luckyTokenAmount < 0) data->luckyTokenAmount = 0;    // aldrig negativa tokens
 }
+

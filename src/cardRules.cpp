@@ -13,6 +13,31 @@
 static const int MAX_DISCARDS = 3;     // antal kast (byten) per hand
 
 
+static const int TRICK_BONUS = 25;     // scrip per vunnet stick, betalas i slutet av handen
+
+void PlaceBet(GameData* data){
+    if(data->tricksPlayed > 0) return;       // för sent, första sticket är redan spelat
+    data->betLocked = true;
+}
+
+// Betalar ut handen: insatsen (dubbel vinst om du vann sista sticket), stickbonus och perkbonus.
+void SettleHand(GameData* data){
+    int bet = data->scripAmountBetted;
+    if(data->lastTrickWon){
+        int winnings = PerksOnHandWon(data, bet * 2);
+        data->scripAmount += winnings;
+    }
+    else{
+        data->scripAmount -= bet;
+    }
+    data->scripAmount += TRICK_BONUS * data->tricksWon;
+    data->scripAmount += data->perkBonusThisHand;
+
+    if(data->scripAmount < 0) data->scripAmount = 0;
+    if(data->scripAmountBetted > data->scripAmount) data->scripAmountBetted = data->scripAmount;
+}
+
+
 // Delar ut fem kort var. Anroparen ska ha blandat leken och satt deckIndex.
 void DealHands(GameData* data){
     for(int i = 0; i < data->HAND_SIZE; ++i){
@@ -29,6 +54,10 @@ void DealHands(GameData* data){
     data->amountOfDiscards = 0;
     data->tricksPlayed = 0;
     data->opponentHasLead = false;
+    data->betLocked = false;
+    data->tricksWon = 0;
+    data->lastTrickWon = false;
+    data->perkBonusThisHand = 0;
 }
 
 bool HandsAreEmpty(const GameData* data){
@@ -122,6 +151,7 @@ static TrickOutcome DiscardOrPlay(GameData* data, bool play){
         }
 
         data->tricksPlayed++;
+        data->betLocked = true;                   // spelar du utan att trycka place_bet låses insatsen ändå
         data->opponentHasLead = false;
 
         // Vinner datorn leder den nästa stick och lägger ut sitt kort direkt.
@@ -138,7 +168,7 @@ static TrickOutcome DiscardOrPlay(GameData* data, bool play){
     }
     else{
         // Kast: max 3, och bara innan första sticket.
-        if(data->tricksPlayed > 0 || data->amountOfDiscards >= MAX_DISCARDS) return out;
+         if(data->betLocked || data->tricksPlayed > 0 || data->amountOfDiscards >= MAX_DISCARDS) return out;
         if(data->deckIndex + 2 > data->DECK_SIZE) return out;      // leken är slut
 
         chosen = data->cards[data->deckIndex++];                   // spelaren byter kortet
@@ -159,6 +189,9 @@ static TrickOutcome DiscardOrPlay(GameData* data, bool play){
     data->playerChoice = 0;
     return out;
 }
+
+
+
 
 
 
