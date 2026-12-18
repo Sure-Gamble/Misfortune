@@ -41,12 +41,13 @@ void SetupButton(Button* button, ButtonType type, Sprite* spriteBuffer, SDL_FRec
   case ButtonType::START_GAME:
     button->sprite = GetSprite(SPRITE_ID::Button_Basic, spriteBuffer);
     break;
+    /*
   case ButtonType::HIGHER:
     button->sprite = GetSprite(SPRITE_ID::button_higher_OFFHOVERON, spriteBuffer);
     break;
   case ButtonType::LOWER:
     button->sprite = GetSprite(SPRITE_ID::button_lower_OFFHOVERON, spriteBuffer);
-    break;
+    break;*/
   case ButtonType::TOKEN_MORE:
     button->sprite = GetSprite(SPRITE_ID::arrow_up, spriteBuffer);
     break;
@@ -80,6 +81,7 @@ void SetupButton(Button* button, ButtonType type, Sprite* spriteBuffer, SDL_FRec
   case ButtonType::DRAWER_BUTTON:
     button->sprite = GetSprite(SPRITE_ID::arrow_down, spriteBuffer);
     break;
+    /*
   case ButtonType::BET_50:
     button->sprite = GetSprite(SPRITE_ID::bet_50, spriteBuffer);
     break;
@@ -88,16 +90,17 @@ void SetupButton(Button* button, ButtonType type, Sprite* spriteBuffer, SDL_FRec
     break;
   case ButtonType::BET_100:
     button->sprite = GetSprite(SPRITE_ID::bet_100, spriteBuffer);
-    break;
+    break;*/
   case ButtonType::RESET:
     button->sprite = GetSprite(SPRITE_ID::scrip_reset, spriteBuffer);
     break;
+    /*
   case ButtonType::CONVERT:
     button->sprite = GetSprite(SPRITE_ID::convert, spriteBuffer);
     break;
   case ButtonType::COIN_SLOT:
     button->sprite = GetSprite(SPRITE_ID::coin_slot, spriteBuffer);
-    break;
+    break;*/
   case ButtonType::CONFIRM_BET:
     button->sprite = GetSprite(SPRITE_ID::scrip_bet, spriteBuffer);
     break;
@@ -138,12 +141,13 @@ void PressButton(Button *button, GameData *data){
     break;
   case ButtonType::START_GAME:
     break;
+    /*
   case ButtonType::HIGHER:
     data->pendingGuess = 1;   // spelaren gissar högre
     break;
   case ButtonType::LOWER:
     data->pendingGuess = 2;   // spelaren gissar lägre
-    break;
+    break;*/
   case ButtonType::TOKEN_MORE:
     AdjustSellTokens(data, +1);
     break;
@@ -183,17 +187,11 @@ void PressButton(Button *button, GameData *data){
     break;
   case ButtonType::BET_100:
     SetBet(data, 100);
-    break;   
+    break;  */ 
   case ButtonType::RESET:
     SetBet(data, 25);   //Tillbaka till startbet
     break;
   case ButtonType::CONFIRM_BET:
-    break;
-  case ButtonType::CONVERT:
-    ConfirmConversion(data);
-    break;
-    */
-  case ButtonType::COIN_SLOT:
     break;
   case ButtonType::QUIT:
     data->running = false;

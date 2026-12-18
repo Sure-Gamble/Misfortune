@@ -161,10 +161,10 @@ void RenderTokenBox(TokenBox* token_box, GameData* data, SDL_Renderer* renderer,
 void InitializeTrinketBox(TrinketBox* trinket_box, GameData* data, FontAtlas* font){
     SDL_FRect parent = trinket_box->rect;
 
-    trinket_box->trinket_1 = GetSprite(SPRITE_ID::Apple, data->spriteBuffer);
-    trinket_box->trinket_2 = GetSprite(SPRITE_ID::Apple, data->spriteBuffer);
-    trinket_box->trinket_3 = GetSprite(SPRITE_ID::Apple, data->spriteBuffer);
-    trinket_box->trinket_4 = GetSprite(SPRITE_ID::Apple, data->spriteBuffer);
+    trinket_box->trinket_1 = GetSprite(SPRITE_ID::Perk_Empty, data->spriteBuffer);
+    trinket_box->trinket_2 = GetSprite(SPRITE_ID::Perk_Empty, data->spriteBuffer);
+    trinket_box->trinket_3 = GetSprite(SPRITE_ID::Perk_Empty, data->spriteBuffer);
+    trinket_box->trinket_4 = GetSprite(SPRITE_ID::Perk_Empty, data->spriteBuffer);
 
     trinket_box->trinket_1_rect = GetElementRect(parent, ElementLayout::TRINKET_SLOT_1);
     trinket_box->trinket_2_rect = GetElementRect(parent, ElementLayout::TRINKET_SLOT_2);
@@ -216,11 +216,11 @@ void RenderDrawer(Drawer* drawer, GameData* data, SDL_Renderer* renderer, FontAt
 void InitializeWonHands(WonHands* won_hands, GameData* data, FontAtlas* font){
     SDL_FRect parent = won_hands->rect;
 
-    won_hands->won_1 = GetSprite(SPRITE_ID::Apple, data->spriteBuffer);
-    won_hands->won_2 = GetSprite(SPRITE_ID::Apple, data->spriteBuffer);
-    won_hands->won_3 = GetSprite(SPRITE_ID::Apple, data->spriteBuffer);
-    won_hands->won_4 = GetSprite(SPRITE_ID::Apple, data->spriteBuffer);
-    won_hands->won_5 = GetSprite(SPRITE_ID::Apple, data->spriteBuffer);
+    won_hands->won_1 = GetSprite(SPRITE_ID::Placeholder_grey, data->spriteBuffer);
+    won_hands->won_2 = GetSprite(SPRITE_ID::Placeholder_grey, data->spriteBuffer);
+    won_hands->won_3 = GetSprite(SPRITE_ID::Placeholder_grey, data->spriteBuffer);
+    won_hands->won_4 = GetSprite(SPRITE_ID::Placeholder_grey, data->spriteBuffer);
+    won_hands->won_5 = GetSprite(SPRITE_ID::Placeholder_grey, data->spriteBuffer);
 
     won_hands->won_1_rect = GetElementRect(parent, ElementLayout::W_HAND_1);
     won_hands->won_2_rect = GetElementRect(parent, ElementLayout::W_HAND_2);

@@ -223,16 +223,16 @@ void ApplyTrickOutcome(GameData* data, const TrickOutcome& t){
         case TrickResult::PLAYER_WINS:
             OnCorrectGuess(data, t.playerCard);
             PlaySFX(SFX_ID::TRICK_WON, 1.0f);
-            data->higherOrLower = (int)SPRITE_ID::Higher;
+            //data->higherOrLower = (int)SPRITE_ID::Higher;
             break;
         case TrickResult::OPPONENT_WINS:
             OnInCorrectGuess(data);
             PlaySFX(SFX_ID::TRICK_LOOSE, 1.0f);
-            data->higherOrLower = (int)SPRITE_ID::PlayerGuessedWrong;
+            //data->higherOrLower = (int)SPRITE_ID::PlayerGuessedWrong;
             break;
         case TrickResult::TIE:
             data->equalCardBonus = 2;                         // bonus på nästa vinst, som förut
-            data->higherOrLower = (int)SPRITE_ID::BothCardsWereEqual;
+            //data->higherOrLower = (int)SPRITE_ID::BothCardsWereEqual;
             break;
         default:
             return;
