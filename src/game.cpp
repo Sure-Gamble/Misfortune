@@ -6,6 +6,7 @@
 #include "SDL3/SDL_rect.h"
 #include "SDL3/SDL_render.h"
 #include "SDL3/SDL_video.h"
+#include "SDL3/SDL_scancode.h"
 #include "audioSystem.h"
 #include "button.h"
 #include "card.h"
@@ -52,27 +53,26 @@ void OnCorrectGuess(GameData* data, const Card& card){
     bool jackpot  = (data->equalCardBonus == 2);                      // två lika kort i rad, sedan rätt gissning
 
     data->luckyTokenAmount++;
+    data->tricksWon++;
     data->scripAmount += winnings;
     data->equalCardBonus = 1;
     data->threeCorrectGuessesInARow++;
 
     //EFFECTS
-    SpawnBurst(data, 1275, 275, 40);              // explosion från kortets mitt
+    SpawnBurst(data, 960, 275, 40);              // explosion från kortets mitt
     if(jackpot){
         data->jackpotTimer = 2.0f;                // JACKPOTT blinkar i 2 sekunder
-        SpawnBurst(data, 960, 500, 80);           // extra stor explosion
+        SpawnBurst(data, 960, 275, 60);           // extra stor explosion
     }
 
-    PerksOnCorrectGuess(data, winnings, card);    // kortet som just drogs
+    PerksOnCorrectGuess(data, 0, card);           // perkbonus samlas till slutet av handen
 }
 
 void OnInCorrectGuess(GameData* data){
-    data->scripAmount -= data->scripAmountBetted * data->equalCardBonus;
-    data->equalCardBonus = 1;
     data->threeCorrectGuessesInARow = 0;
-
     PerksOnIncorrectGuess(data);
 }
+
 
 extern "C" {
 
@@ -94,7 +94,7 @@ extern "C" {
   void Initialize(GameData* data, SDL_Window* window, SDL_Renderer* renderer){
     SetUpBoilerplate(data, window, renderer);
 
-InitBetSlider(data, SDL_FRect{100, 200, 360, 16});   // plats och storlek på slider, flytta efter layouten
+InitBetSlider(data, SDL_FRect{155, 255, 180, 3});   // plats och storlek på slider, flytta efter layouten
 
 
     // Initialize Buttons
@@ -240,6 +240,9 @@ void ApplyTrickOutcome(GameData* data, const TrickOutcome& t){
 
     PerksOnCardPlayed(data, t.playerCard);
 
+    data->lastTrickWon = (t.result == TrickResult::PLAYER_WINS);
+    if(HandsAreEmpty(data)) SettleHand(data);          // sista sticket: betala ut handen
+
     if(data->luckyTokenAmount >= data->quotaOfTokensRequiredToWin) OnLevelCleared(data);
 }
 
@@ -286,10 +289,15 @@ void ApplyTrickOutcome(GameData* data, const TrickOutcome& t){
         }
 
     UpdatePanelButtons(data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
-    UpdateBetSlider(data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
+    if(!data->betLocked) UpdateBetSlider(data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
     UpdatePanelValues(data);
     bool shopWasOpen = data->timeToGoToTheShop;
     UpdateShop(data);
+
+    // Insatsen läggs med place_bet (Enter fungerar också, för test)
+    Button* placeBet = &data->mainPanel->tokenBox.place_bet;
+    if(!data->timeToGoToTheShop && mouseReleasedNow && IsHoveredOver(placeBet, mx, my)) PlaceBet(data);
+    if(!data->timeToGoToTheShop && KeyPressed(&data->input, SDL_SCANCODE_RETURN)) PlaceBet(data);
 
 
     // Duellen: tangent 1-5 eller klick väljer kort, P spelar, D kastar

@@ -138,6 +138,15 @@ struct GameData {
   int playersPlayedCard;    // bildnummer för spelarens spelade kort
   int opponentsPlayedCard;  // bildnummer för motståndarens spelade kort
 
+  int  amountOfDiscards;      // antal kast i den här handen
+  int  tricksPlayed;          // antal stick spelade i den här handen
+  bool opponentHasLead;       // datorn har lagt ut ett kort och väntar på spelaren
+  Card opponentLeadCard;      // datorns utlagda ledarkort
+  bool betLocked;           // insatsen är lagd, slidern och kasten är låsta
+  int  tricksWon;           // vunna stick i den här handen
+  bool lastTrickWon;        // vann spelaren det senaste sticket
+  int  perkBonusThisHand;   // perkbonusar som betalas ut i slutet av handen
+
   BetSlider betSlider;
 
  };
