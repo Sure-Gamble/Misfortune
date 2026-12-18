@@ -84,6 +84,7 @@ namespace ElementLayout{
     //drawer
     constexpr NormalizedRect DRAWER_ACTIVE = {0.7300f, 0.7172f, 0.2707f, 0.2725f};
     constexpr NormalizedRect DRAWER_BUTTON = {0.9680f, 0.7972f, 0.0304f, 0.0955f};
+    constexpr NormalizedRect DRAWER_BUTTON_OPEN = {0.6973f, 0.7972f, 0.0304f, 0.0955f};
 }
 
 namespace Colors{
@@ -207,7 +208,7 @@ void RenderDrawer(Drawer* drawer, GameData* data, SDL_Renderer* renderer, FontAt
         &drawer->item_6,
     };
 
-    for (int i = 0; i < 5; i++){
+    for (int i = 0; i < 6; i++){
         RenderButton(drawer_buttons[i], false, renderer);
     };
 }
@@ -388,12 +389,18 @@ void RenderMainPanel(MainPanel* main_panel, GameData* data, SDL_Renderer* render
     RenderPanel(&main_panel->counter, renderer);
     RenderPanel(&main_panel->deckBox, renderer);
 
-    RenderTokenBox(&main_panel->tokenBox, data, renderer, font, camera);
-    RenderTrinketBox(&main_panel->trinketBox, data, renderer, font, camera);
-    RenderDrawer(&main_panel->drawer, data, renderer, font, camera);
-    RenderWonHands(&main_panel->wonHands, data, renderer, font, camera);
-    RenderCounter(&main_panel->counter, data, renderer, font, camera);
-    RenderDeckBox(&main_panel->deckBox, data, renderer, font, camera);
+    if (main_panel->tokenBox.is_active)
+        RenderTokenBox(&main_panel->tokenBox, data, renderer, font, camera);
+    if (main_panel->trinketBox.is_active)
+        RenderTrinketBox(&main_panel->trinketBox, data, renderer, font, camera);
+    if (main_panel->drawer.is_active)
+        RenderDrawer(&main_panel->drawer, data, renderer, font, camera);
+    if (main_panel->wonHands.is_active)
+        RenderWonHands(&main_panel->wonHands, data, renderer, font, camera);
+    if (main_panel->counter.is_active)
+        RenderCounter(&main_panel->counter, data, renderer, font, camera);
+    if (main_panel->deckBox.is_active)
+        RenderDeckBox(&main_panel->deckBox, data, renderer, font, camera);
 /*
     //cpu1
 
@@ -432,3 +439,69 @@ void RenderMainPanel(MainPanel* main_panel, GameData* data, SDL_Renderer* render
 
     RenderButton(&main_panel->drawer_button, false, renderer);
 }
+
+void UpdateDrawerLayout(Drawer* drawer){
+    SDL_FRect parent = drawer->rect;
+
+    drawer->item_1.rect = GetElementRect(parent, ElementLayout::DRAWER_ITEM_1);
+    drawer->item_2.rect = GetElementRect(parent, ElementLayout::DRAWER_ITEM_2);
+    drawer->item_3.rect = GetElementRect(parent, ElementLayout::DRAWER_ITEM_3);
+    drawer->item_4.rect = GetElementRect(parent, ElementLayout::DRAWER_ITEM_4);
+    drawer->item_5.rect = GetElementRect(parent, ElementLayout::DRAWER_ITEM_5);
+    drawer->item_6.rect = GetElementRect(parent, ElementLayout::DRAWER_ITEM_6);
+}
+
+void OpenDrawer(GameData* data){
+    MainPanel* main_panel = data->mainPanel;
+    Drawer* drawer = &data->mainPanel->drawer;
+    Counter* counter = &data->mainPanel->counter;
+    drawer->is_open = !drawer->is_open;
+
+    if(drawer->is_open){
+
+        counter->is_active = false;
+        drawer->rect = ToScreenRect(ElementLayout::DRAWER_ACTIVE);
+        main_panel->drawer_button.rect = GetElementRect(main_panel->rect, ElementLayout::DRAWER_BUTTON_OPEN);
+        UpdateDrawerLayout(drawer);
+    }
+    else{
+        counter->is_active = true;
+        drawer->rect = ToScreenRect(PanelLayouts::DRAWER);
+        main_panel->drawer_button.rect = GetElementRect(main_panel->rect, ElementLayout::DRAWER_BUTTON);
+        UpdateDrawerLayout(drawer);
+    }
+        
+}
+/*
+void DebugDrawButtons(Button* const buttons[], int buttonCount, SDL_Renderer* renderer)
+{
+    if (buttons == nullptr || renderer == nullptr) return;
+
+    for (int i = 0; i < buttonCount; i++)
+    {
+        Button* button = buttons[i];
+
+        if (button == nullptr || !button->is_active)
+            continue;
+
+        SDL_FRect rect = button->rect;
+
+        switch (button->state)
+        {
+        case ButtonState::NEUTRAL:
+            SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
+            break;
+
+        case ButtonState::HOVER:
+            SDL_SetRenderDrawColor(renderer, 0, 255, 0, 255);
+            break;
+
+        case ButtonState::PRESSED:
+            SDL_SetRenderDrawColor(renderer, 255, 0, 0, 255);
+            break;
+        }
+
+        SDL_RenderRect(renderer, &rect);
+    }
+}
+*/

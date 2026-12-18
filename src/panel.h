@@ -187,3 +187,5 @@ void RenderWonHands(WonHands* won_hands, GameData* data, SDL_Renderer* renderer,
 void RenderCounter(Counter* counter, GameData* data, SDL_Renderer* renderer, FontAtlas* font, Camera* camera);
 
 void InitializeLayout (MainPanel* main_panel, GameData* data);
+
+//void OpenDrawer(GameData* data);
