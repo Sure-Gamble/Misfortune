@@ -44,10 +44,6 @@ void StartCardReveal(GameData* data){
 void OnCorrectGuess(GameData* data, const Card& card){
 */
 
-
-
-
-
 void OnCorrectGuess(GameData* data, const Card& card){
     int  winnings = data->scripAmountBetted * data->equalCardBonus;   // räknas ut INNAN bonusen nollställs
     bool jackpot  = (data->equalCardBonus == 2);                      // två lika kort i rad, sedan rätt gissning
