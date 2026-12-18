@@ -11,11 +11,11 @@
 namespace PanelLayouts{
     constexpr NormalizedRect MAIN_PANEL = {0.0f, 0.0f, 1.0f, 1.0f};
     constexpr NormalizedRect DECK = {0.2812f, 0.1833f, 0.4512f, 1.1246f};
-    constexpr NormalizedRect TOKEN_BOX = {0.0572f, 0.0920f, 0.1670f, 0.2003f};
+    constexpr NormalizedRect TOKEN_BOX = {0.0572f, 0.0920f, 0.1670f, 0.2003f}; 
     constexpr NormalizedRect TRINKET_BOX = {0.7637f, 0.0647f, 0.2047f, 0.0902f};
     constexpr NormalizedRect WON_HANDS = {0.0465f, 0.8399f, 0.1897f, 0.0948f};
     constexpr NormalizedRect COUNTER = {0.8008f, 0.7815f, 0.1361f, 0.1299f};
-    constexpr NormalizedRect DRAWER = {1.0010f, 0.7224f, 0.2707f, 0.2725f};
+    constexpr NormalizedRect DRAWER = {1.1010f, 0.7224f, 0.2707f, 0.2725f};
 }
 namespace ElementLayout{
     // DECK
@@ -24,21 +24,21 @@ namespace ElementLayout{
     constexpr NormalizedRect DISCARD_PILE = {0.5806f, 0.1083f, 0.2866f, 0.3143f};
     constexpr NormalizedRect DECK_INACTIVE = {0.3406f, 0.7298f, 0.2866f, 0.3143f};
     // TOKEN_BOX
-    constexpr NormalizedRect TOKENS_TOTAL = {0.4000f, 0.1108f, 0.3877f, 0.2533f};
-    constexpr NormalizedRect BET_VALUE = {0.1602f, 0.4508f, 0.2779f, 0.1700f};
-    constexpr NormalizedRect PLACE_BET = {0.5591f, 0.4442f, 0.2868f, 0.1900f};
+    constexpr NormalizedRect TOKENS_TOTAL = {0.100f, 0.25f, 0.3877f, 0.2533f};
+    constexpr NormalizedRect BET_VALUE = {0.75f, 0.57f, 0.2779f, 0.1700f};
+    constexpr NormalizedRect PLACE_BET = {0.75f, 0.35f, 0.2868f, 0.1900f};
     // TRINKET_PANEL
     constexpr NormalizedRect TRINKET_SLOT_1 = {0.0275f, 0.1037f, 0.2018f, 0.8074f};
     constexpr NormalizedRect TRINKET_SLOT_2 = {0.2752f, 0.1037f, 0.2018f, 0.8074f};
     constexpr NormalizedRect TRINKET_SLOT_3 = {0.5248f, 0.1037f, 0.2018f, 0.8074f};
     constexpr NormalizedRect TRINKET_SLOT_4 = {0.7725f, 0.1037f, 0.2018f, 0.8074f};
     // DRAWER
-    constexpr NormalizedRect DRAWER_ITEM_1 = {0.2292f, 0.1416f, 0.1694f, 0.3103f};
-    constexpr NormalizedRect DRAWER_ITEM_2 = {0.4465f, 0.1416f, 0.1694f, 0.3103f};
-    constexpr NormalizedRect DRAWER_ITEM_3 = {0.6681f, 0.1416f, 0.1694f, 0.3103f};
-    constexpr NormalizedRect DRAWER_ITEM_4 = {0.2292f, 0.4815f, 0.1694f, 0.3103f};
-    constexpr NormalizedRect DRAWER_ITEM_5 = {0.4465f, 0.4815f, 0.1694f, 0.3103f};
-    constexpr NormalizedRect DRAWER_ITEM_6 = {0.6681f, 0.4815f, 0.1694f, 0.3103f};
+    constexpr NormalizedRect DRAWER_ITEM_1 = {0.0826f, 0.0901f, 0.2273f, 0.3676f};
+    constexpr NormalizedRect DRAWER_ITEM_2 = {0.3894f, 0.0901f, 0.2273f, 0.3676f};
+    constexpr NormalizedRect DRAWER_ITEM_3 = {0.6932f, 0.0901f, 0.2273f, 0.3676f};
+    constexpr NormalizedRect DRAWER_ITEM_4 = {0.0826f, 0.5423f, 0.2273f, 0.3676f};
+    constexpr NormalizedRect DRAWER_ITEM_5 = {0.3894f, 0.5423f, 0.2273f, 0.3676f};
+    constexpr NormalizedRect DRAWER_ITEM_6 = {0.6932f, 0.5423f, 0.2273f, 0.3676f};
     // WON_HANDS
     constexpr NormalizedRect W_HAND_1 = {0.0344f, 0.1144f, 0.1321f, 0.7283f};
     constexpr NormalizedRect W_HAND_2 = {0.2326f, 0.1144f, 0.1321f, 0.7283f};
@@ -82,9 +82,9 @@ namespace ElementLayout{
     constexpr NormalizedRect PLAYER_SHOW = {0.4542f, 0.5588f, 0.0894f, 0.2444f};
     constexpr NormalizedRect ROUND_COUNTER = {0.3701f, 0.2576f, 0.2602f, 0.1055f};
     //drawer
-    constexpr NormalizedRect DRAWER_ACTIVE = {0.7300f, 0.7172f, 0.2707f, 0.2725f};
+    constexpr NormalizedRect DRAWER_ACTIVE = {0.7700f, 0.7372f, 0.2307f, 0.2525f};
     constexpr NormalizedRect DRAWER_BUTTON = {0.9680f, 0.7972f, 0.0304f, 0.0955f};
-    constexpr NormalizedRect DRAWER_BUTTON_OPEN = {0.6973f, 0.7972f, 0.0304f, 0.0955f};
+    constexpr NormalizedRect DRAWER_BUTTON_OPEN = {0.7373f, 0.7972f, 0.0304f, 0.0955f};
 }
 
 namespace Colors{
