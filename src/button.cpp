@@ -6,6 +6,8 @@
 #include "spriteLibrary.h"
 #include "convertControl.h"
 
+struct GameData;
+void OpenDrawer(GameData* data);
 
 bool IsHoveredOver(Button* button, float x, float y){
   if(button == nullptr) return false;
@@ -167,6 +169,7 @@ void PressButton(Button *button, GameData *data){
   case ButtonType::ITEM_6:
     break;
   case ButtonType::DRAWER_BUTTON:
+    OpenDrawer(data);
     break;
   /*
   case ButtonType::BET_25:
