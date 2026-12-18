@@ -100,6 +100,7 @@ InitBetSlider(data, SDL_FRect{155, 255, 180, 3});   // plats och storlek på sli
     // Initialize Buttons
     //SetupButton(&data->buttons[0], ButtonType::HIGHER, data->spriteBuffer, SDL_FRect{1750, 540, 300, 120}, Alignment::Centered, nullptr, "");
     //SetupButton(&data->buttons[1], ButtonType::LOWER, data->spriteBuffer, SDL_FRect{1750, 660, 300, 120}, Alignment::Centered, nullptr, "");
+    data->trickPauseTimer = 0.0f;
     data->buttonCount = 0;
     data->prevMouseDown = false;    //start value
     data->higherOrLower = 0;        //start value
@@ -218,6 +219,8 @@ void OnLevelCleared(GameData* data){
     ShopOnLevelCleared(data);          // räknar nivån och öppnar butiken var tredje gång
 }
 
+static const float TRICK_PAUSE_SECONDS = 2.0f;     // så länge sticket ligger kvar på bordet
+
 void ApplyTrickOutcome(GameData* data, const TrickOutcome& t){
     switch(t.result){
         case TrickResult::PLAYER_WINS:
@@ -300,18 +303,32 @@ void ApplyTrickOutcome(GameData* data, const TrickOutcome& t){
     if(!data->timeToGoToTheShop && KeyPressed(&data->input, SDL_SCANCODE_RETURN)) PlaceBet(data);
 
 
-    // Duellen: tangent 1-5 eller klick väljer kort, P spelar, D kastar
+       // Duellen: tangent 1-5 eller klick väljer kort, P spelar, D kastar
     if(!shopWasOpen && data->timeToGoToTheShop == false && data->scripAmount > 0){
-        TrickOutcome outcome = HandleCardInput(data, mx, my, mousePressedNow);
-        ApplyTrickOutcome(data, outcome);
-
-        // PLATSHÅLLARE: när händerna är slut delas nya ut. Leken blandas om när den inte räcker.
-        if(data->timeToGoToTheShop == false && HandsAreEmpty(data)){
-            if(data->deckIndex + data->HAND_SIZE * 2 > data->DECK_SIZE){
-                ShuffleDeck(data);
-                data->deckIndex = 0;
+        if(data->trickPauseTimer > 0.0f){
+            // Paus efter ett stick: ingen inmatning, korten ligger kvar så man ser vem som spelade vad
+            data->trickPauseTimer -= dt;
+            if(data->trickPauseTimer <= 0.0f){
+                data->trickPauseTimer = 0.0f;
+                if(HandsAreEmpty(data)){
+                    // PLATSHÅLLARE: när händerna är slut delas nya ut. Leken blandas om när den inte räcker.
+                    if(data->deckIndex + data->HAND_SIZE * 2 > data->DECK_SIZE){
+                        ShuffleDeck(data);
+                        data->deckIndex = 0;
+                    }
+                    DealHands(data);
+                }
+                else{
+                    data->playersPlayedCard   = 0;      // bordet rensas, datorns ledarkort (om den leder) läggs ut
+                    data->opponentsPlayedCard = data->opponentHasLead ? data->opponentLeadCard.cardImageNumber : 0;
+                }
             }
-            DealHands(data);
+        }
+        else{
+            int tricksBefore = data->tricksPlayed;
+            TrickOutcome outcome = HandleCardInput(data, mx, my, mousePressedNow);
+            ApplyTrickOutcome(data, outcome);
+            if(data->tricksPlayed != tricksBefore) data->trickPauseTimer = TRICK_PAUSE_SECONDS;
         }
     }
     data->pendingGuess = 0;   // den gamla gissningen används inte längre

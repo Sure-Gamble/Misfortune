@@ -159,8 +159,8 @@ static TrickOutcome DiscardOrPlay(GameData* data, bool play){
             int lead = ChooseOpponentLead(data);
             if(lead >= 0){
                 data->cardsInOpponentsHand[lead].has_been_played = true;
-                data->opponentLeadCard    = data->cardsInOpponentsHand[lead];
-                data->opponentHasLead     = true;
+                data->opponentLeadCard = data->cardsInOpponentsHand[lead];
+                data->opponentHasLead  = true;
                 data->playersPlayedCard   = 0;
                 data->opponentsPlayedCard = data->opponentLeadCard.cardImageNumber;
             }
@@ -267,7 +267,7 @@ static SDL_FRect GetOpponentCardRect(const GameData* data, int i){
 
 void DrawHands(GameData* data, SDL_Renderer* renderer){
     if(data->mainPanel == nullptr) return;
-    const bool SHOW_OPPONENTS_CARDS = true;            // false = motståndarens kort ritas med baksidan
+    const bool SHOW_OPPONENTS_CARDS = false;            // false = motståndarens kort ritas med baksidan
 
     for(int i = 0; i < data->HAND_SIZE; ++i){                       // motståndarens hand
         const Card& c = data->cardsInOpponentsHand[i];
