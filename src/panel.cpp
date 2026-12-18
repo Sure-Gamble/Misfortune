@@ -11,7 +11,7 @@
 namespace PanelLayouts{
     constexpr NormalizedRect MAIN_PANEL = {0.0f, 0.0f, 1.0f, 1.0f};
     constexpr NormalizedRect DECK = {0.2812f, 0.1833f, 0.4512f, 1.1246f};
-    constexpr NormalizedRect TOKEN_BOX = {0.0572f, 0.0920f, 0.1670f, 0.2003f};
+    constexpr NormalizedRect TOKEN_BOX = {0.0572f, 0.0920f, 0.1670f, 0.2003f}; 
     constexpr NormalizedRect TRINKET_BOX = {0.7637f, 0.0647f, 0.2047f, 0.0902f};
     constexpr NormalizedRect WON_HANDS = {0.0465f, 0.8399f, 0.1897f, 0.0948f};
     constexpr NormalizedRect COUNTER = {0.8008f, 0.7815f, 0.1361f, 0.1299f};
@@ -24,9 +24,9 @@ namespace ElementLayout{
     constexpr NormalizedRect DISCARD_PILE = {0.5806f, 0.1083f, 0.2866f, 0.3143f};
     constexpr NormalizedRect DECK_INACTIVE = {0.3406f, 0.7298f, 0.2866f, 0.3143f};
     // TOKEN_BOX
-    constexpr NormalizedRect TOKENS_TOTAL = {0.4000f, 0.1108f, 0.3877f, 0.2533f};
-    constexpr NormalizedRect BET_VALUE = {0.1602f, 0.4508f, 0.2779f, 0.1700f};
-    constexpr NormalizedRect PLACE_BET = {0.5591f, 0.4442f, 0.2868f, 0.1900f};
+    constexpr NormalizedRect TOKENS_TOTAL = {0.100f, 0.25f, 0.3877f, 0.2533f};
+    constexpr NormalizedRect BET_VALUE = {0.75f, 0.57f, 0.2779f, 0.1700f};
+    constexpr NormalizedRect PLACE_BET = {0.75f, 0.35f, 0.2868f, 0.1900f};
     // TRINKET_PANEL
     constexpr NormalizedRect TRINKET_SLOT_1 = {0.0275f, 0.1037f, 0.2018f, 0.8074f};
     constexpr NormalizedRect TRINKET_SLOT_2 = {0.2752f, 0.1037f, 0.2018f, 0.8074f};

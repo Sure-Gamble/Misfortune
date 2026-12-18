@@ -94,7 +94,7 @@ extern "C" {
   void Initialize(GameData* data, SDL_Window* window, SDL_Renderer* renderer){
     SetUpBoilerplate(data, window, renderer);
 
-InitBetSlider(data, SDL_FRect{100, 200, 360, 16});   // plats och storlek på slider, flytta efter layouten
+InitBetSlider(data, SDL_FRect{155, 255, 180, 3});   // plats och storlek på slider, flytta efter layouten
 
 
     // Initialize Buttons
