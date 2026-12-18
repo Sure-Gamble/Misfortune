@@ -51,6 +51,9 @@ struct GameData {
   Perks perksAvailableInShop[12];
   Perks perksShownToPlayerInShop[3];
 
+  int amountOfDiscards;
+  bool timeForPlayerToPlayAgainstOpponentsCard;
+  int timeToShuffleDeck;
   int roundIndex;
   int deckIndex;
   int levelIndex;

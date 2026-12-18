@@ -121,6 +121,8 @@ void DEV::Draw(GameData* data, SDL_Renderer* renderer){
   ImGui::Text("data->cardsInOpponentsHandVector[4].rank: %d", data->cardsInOpponentsHandVector[4].rank);
   ImGui::Text("data->cardsInOpponentsHandVector[4].suit: %d", data->cardsInOpponentsHandVector[4].suit);
 
+  ImGui::Text("data->amountOfDiscards: %d", data->amountOfDiscards);
+
   ImGui::Text("drawTheCorrectCardOnScreen: %d", data->drawTheCorrectCardOnScreen);
 
   ImGui::End();

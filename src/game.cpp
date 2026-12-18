@@ -59,6 +59,7 @@ extern "C" {
   data->quotaOfTokensRequiredToWin = 15;
   data->scripAmount = 100;  
   data->scripAmountBetted = 25;
+  data->amountOfDiscards = 0;
   data->roundIndex = 0;
   data->deckIndex = 10;
   data->levelIndex = 1;
@@ -67,6 +68,8 @@ extern "C" {
   data->drawThePreviousCardOnScreen = 0;
   data->timeToGoToTheShop = false;
   data->shopIndex = 0;
+  data->timeToShuffleDeck = 0;
+  data->timeForPlayerToPlayAgainstOpponentsCard = false;
 
   data->perksAvailableInShop[0].spriteID = 81;
   data->perksAvailableInShop[0].name = "Daredevil";
@@ -776,6 +779,104 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
     }
 
 
+    void PlayerToPlayAgainstOpponentsCard(GameData* data){
+
+
+        int opponentsCardRank;
+        int opponentsCardSuit;
+
+        for (int i = 0; i < data->HAND_SIZE; ++i)
+        {
+            if (data->opponentsPlayedCard == data->cardsInOpponentsHand[i].cardImageNumber)
+            {
+               opponentsCardRank = data->cardsInOpponentsHand[i].rank;
+               opponentsCardSuit = data->cardsInOpponentsHand[i].suit;
+            }
+        }
+
+        bool playerHasACardWithTheSameSuitAsOpponent = false;
+
+        for (int i = 0; i < data->HAND_SIZE; ++i)
+        {
+            if (data->cardsInPlayersHand[i].has_been_played == false)
+            {
+                if (data->cardsInPlayersHand[i].suit == opponentsCardSuit)
+                {
+                    playerHasACardWithTheSameSuitAsOpponent = true;
+                }
+            }
+        }
+
+        bool aCardWithSameSuitWasPlayed = false;
+
+        if (playerHasACardWithTheSameSuitAsOpponent == true && aCardWithSameSuitWasPlayed == false)
+        {
+            if (data->cardsInPlayersHand[data->playerChoice - 1].suit == opponentsCardSuit)
+            {
+                if (data->cardsInPlayersHand[data->playerChoice - 1].rank > opponentsCardRank)
+                {
+                    data->luckyTokenAmount++;
+
+                    // Spelaren vinner sticket
+
+                    data->timeForPlayerToPlayAgainstOpponentsCard = false;
+                }
+                if (data->cardsInPlayersHand[data->playerChoice - 1].rank <= opponentsCardRank)
+                {
+                    data->cardsInPlayersHand[data->playerChoice - 1].has_been_played = true;
+
+                    // Datorn vinner sticket
+
+                    // Datorn måste nu lägga ut nästa kort och spelaren måste spela mot den.
+
+                    for (int i = 0; i < 5; ++i)
+                    {
+                        if (data->cardsInOpponentsHand[i].has_been_played == false)
+                        {
+                            data->opponentsPlayedCard = data->cardsInOpponentsHand[i].cardImageNumber;
+                            data->cardsInOpponentsHand[i].has_been_played = true;
+                            i = 5;
+                        }
+                    }
+                
+
+                    // Call to function that allows player to play a card?
+                }
+                
+
+                aCardWithSameSuitWasPlayed = true;
+            }
+        }
+        if (playerHasACardWithTheSameSuitAsOpponent == false && aCardWithSameSuitWasPlayed == false)
+        {
+            if (data->cardsInPlayersHand[data->playerChoice - 1].suit != opponentsCardSuit)
+            {
+                data->cardsInPlayersHand[data->playerChoice - 1].has_been_played = true;
+
+                // Datorn vinner sticket
+
+                // Datorn måste nu lägga ut nästa kort och spelaren måste spela mot den.
+
+                for (int i = 0; i < 5; ++i)
+                    {
+                        if (data->cardsInOpponentsHand[i].has_been_played == false)
+                        {
+                            data->opponentsPlayedCard = data->cardsInOpponentsHand[i].cardImageNumber;
+                            data->cardsInOpponentsHand[i].has_been_played = true;
+                            i = 5;
+                        }
+                    }
+
+                // Call to function that allows player to play a card?
+            }
+        }
+
+
+
+        data->playerChoice = 0;
+    }
+
+
     void DiscardOrPlay(GameData* data, bool play){
             
            if (play == true && data->cardsInPlayersHand[data->playerChoice - 1].has_been_played == false)
@@ -870,6 +971,9 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
                         data->opponentsPlayedCard = data->cardsInOpponentsHand[i].cardImageNumber;
                         data->cardsInOpponentsHand[i].has_been_played = true;
                         cardHasBeenPlayed = true;
+
+
+                        data->timeForPlayerToPlayAgainstOpponentsCard = true;
 
 
                        // std::rotate(data->cardsInOpponentsHandVector.begin(), data->cardsInOpponentsHandVector.begin() + i, data->cardsInOpponentsHandVector.end());
@@ -1029,18 +1133,62 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
                     }
                 }
 
-                // data->roundIndex++;
-                // if (data->roundIndex == 5)
-                // {
-                //    data->roundIndex = 0;
-                // }
+                 data->roundIndex++;
+                 if (data->roundIndex == 5)
+                 {
+                    for (int i = 0; i < data->HAND_SIZE; ++i)
+                    {
+                        if (data->cardsInOpponentsHand[i].cardImageNumber == data->opponentsPlayedCard && data->cardsInOpponentsHand[i].rank < data->cardsInPlayersHand[data->playerChoice - 1].rank)
+                        {
+                           data->luckyTokenAmount++;
+                        }
+                    }
 
-               
+                    data->cardsInPlayersHand[0] = data->cards[0 + data->deckIndex];
+                    data->cardsInPlayersHand[1] = data->cards[1 + data->deckIndex];
+                    data->cardsInPlayersHand[2] = data->cards[2 + data->deckIndex];
+                    data->cardsInPlayersHand[3] = data->cards[3 + data->deckIndex];
+                    data->cardsInPlayersHand[4] = data->cards[4 + data->deckIndex];
+
+                    data->cardsInOpponentsHand[0] = data->cards[5 + data->deckIndex];
+                    data->cardsInOpponentsHand[1] = data->cards[6 + data->deckIndex];
+                    data->cardsInOpponentsHand[2] = data->cards[7 + data->deckIndex];
+                    data->cardsInOpponentsHand[3] = data->cards[8 + data->deckIndex];
+                    data->cardsInOpponentsHand[4] = data->cards[9 + data->deckIndex];
+
+                    data->deckIndex += 10;
+                    data->roundIndex = 0;
+                    data->amountOfDiscards = 0;
+
+
+                    data->timeToShuffleDeck++;
+                    if (data->timeToShuffleDeck == 3)
+                    {
+                        ShuffleDeck(data);
+
+                        data->cardsInPlayersHand[0] = data->cards[0];
+                        data->cardsInPlayersHand[1] = data->cards[1];
+                        data->cardsInPlayersHand[2] = data->cards[2];
+                        data->cardsInPlayersHand[3] = data->cards[3];
+                        data->cardsInPlayersHand[4] = data->cards[4];
+
+                        data->cardsInOpponentsHand[0] = data->cards[5];
+                        data->cardsInOpponentsHand[1] = data->cards[6];
+                        data->cardsInOpponentsHand[2] = data->cards[7];
+                        data->cardsInOpponentsHand[3] = data->cards[8];
+                        data->cardsInOpponentsHand[4] = data->cards[9];
+
+                        data->timeToGoToTheShop = true;
+                        data->deckIndex = 10;
+                        data->levelIndex++;
+                        data->timeToShuffleDeck = 0;
+                    }
+                 }
 
                 data->playerChoice = 0;
            }
            
-           if (play == false)
+           if (play == false && data->amountOfDiscards < 3)
            {
                data->cardsInPlayersHand[data->playerChoice - 1] = data->cards[data->deckIndex];
                data->deckIndex++;
@@ -1057,8 +1205,8 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
                   }
                }
 
-
-               data->playerChoice = 0; 
+               data->amountOfDiscards++;
+               data->playerChoice = 0;
            }
 }
 
@@ -1071,20 +1219,42 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
 
 
 
-    bool playerPressed1 = KeyPressed(&data->input, SDL_SCANCODE_1);
-    bool playerPressed2 = KeyPressed(&data->input, SDL_SCANCODE_2);
-    bool playerPressed3 = KeyPressed(&data->input, SDL_SCANCODE_3);
-    bool playerPressed4 = KeyPressed(&data->input, SDL_SCANCODE_4);
-    bool playerPressed5 = KeyPressed(&data->input, SDL_SCANCODE_5);
+    bool playerPressed1 = false;
+    bool playerPressed2 = false;
+    bool playerPressed3 = false;
+    bool playerPressed4 = false;
+    bool playerPressed5 = false;
 
-    bool playerPressedP = KeyPressed(&data->input, SDL_SCANCODE_P);
-    bool playerPressedD = KeyPressed(&data->input, SDL_SCANCODE_D);
+    bool playerPressedP = false;
+    bool playerPressedD = false;
+
+
+
+    if (data->timeToGoToTheShop == false)
+    {
+        playerPressed1 = KeyPressed(&data->input, SDL_SCANCODE_1);
+        playerPressed2 = KeyPressed(&data->input, SDL_SCANCODE_2);
+        playerPressed3 = KeyPressed(&data->input, SDL_SCANCODE_3);
+        playerPressed4 = KeyPressed(&data->input, SDL_SCANCODE_4);
+        playerPressed5 = KeyPressed(&data->input, SDL_SCANCODE_5);
+
+        playerPressedP = KeyPressed(&data->input, SDL_SCANCODE_P);
+        playerPressedD = KeyPressed(&data->input, SDL_SCANCODE_D);
+    }
 
 
 
     if (playerPressedP == true && playerPressedD == false && data->playerChoice > 0)
-    {
-        DiscardOrPlay(data, true);
+    {        
+        if (data->timeForPlayerToPlayAgainstOpponentsCard == false)
+        {
+            DiscardOrPlay(data, true);
+        }
+
+        if (data->timeForPlayerToPlayAgainstOpponentsCard == true)
+        {
+            PlayerToPlayAgainstOpponentsCard(data);
+        }
     }
     if (playerPressedP == false && playerPressedD == true && data->playerChoice > 0)
     {
@@ -1589,7 +1759,7 @@ if (data->timeToGoToTheShop == true)
     SDL_FRect card_pos5 {0, 0, 1920, 1080};
     SDL_FRect card_pos6 {0, 0, 1920, 1080};
 
-    SDL_FRect level_pos {0, 0, 150, 150};
+    SDL_FRect level_pos {0, 0, 200, 200};
     SDL_FRect shop_pos {0, 0, 1920, 1080};
 
     SDL_FRect perk_1_pos {300, 800, 300, 300};    
