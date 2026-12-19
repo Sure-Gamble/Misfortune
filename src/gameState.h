@@ -34,8 +34,9 @@ struct ScreenInfo{
   int monitor_height = 0;
   SDL_FRect viewport{};
   float scale = 1.0f;
-
 };
+
+static const int MAX_OPPONENTS = 3;
 
 struct GameData {
   EditorData editor_data;
@@ -132,15 +133,19 @@ struct GameData {
 
   static const int HAND_SIZE = 5;           // antal kort i varje hand
   Card cardsInPlayersHand[HAND_SIZE];       // spelarens hand
-  Card cardsInOpponentsHand[HAND_SIZE];     // motståndarens hand
+  Card cardsInOpponentsHand[MAX_OPPONENTS][HAND_SIZE];     // motståndarnas händer
   int deckIndex;            // nästa kort att dra ur leken
   int playerChoice;         // 0 = inget valt, 1 till 5 = valt kort
   int playersPlayedCard;    // bildnummer för spelarens spelade kort
-  int opponentsPlayedCard;  // bildnummer för motståndarens spelade kort
+  int opponentsPlayedCard[MAX_OPPONENTS];  // bildnummer för varje motståndares spelade kort
 
   int  amountOfDiscards;      // antal kast i den här handen
   int  tricksPlayed;          // antal stick spelade i den här handen
   bool opponentHasLead;       // datorn har lagt ut ett kort och väntar på spelaren
+  int opponentCount;        // antal motståndare i nuvarande hand (1-3)
+  int opponentCountNext;    // antal till nästa utdelning
+  int opponentLeader;       // vilken motståndare som leder, gäller när opponentHasLead är true
+
   Card opponentLeadCard;      // datorns utlagda ledarkort
   bool betLocked;           // insatsen är lagd, slidern och kasten är låsta
   int  tricksWon;           // vunna stick i den här handen
