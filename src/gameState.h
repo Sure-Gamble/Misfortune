@@ -146,6 +146,7 @@ struct GameData {
   int  tricksWon;           // vunna stick i den här handen
   bool lastTrickWon;        // vann spelaren det senaste sticket
   int  perkBonusThisHand;   // perkbonusar som betalas ut i slutet av handen
+  float trickPauseTimer;    // sekunder kvar av pausen efter ett stick, 0 = ingen paus
 
   BetSlider betSlider;
 
