@@ -23,3 +23,5 @@ TrickOutcome HandleCardInput(GameData* data, float mx, float my, bool mousePress
 void DrawHands(GameData* data, SDL_Renderer* renderer);
 void PlaceBet(GameData* data);
 void SettleHand(GameData* data);
+void ClearTable(GameData* data);
+void SetOpponentCount(GameData* data, int n);

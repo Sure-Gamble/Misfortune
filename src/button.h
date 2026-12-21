@@ -9,12 +9,14 @@ struct GameData;
 enum class ButtonType {
   NONE,
   START_GAME,
+  /*
   HIGHER,
-  LOWER,
+  LOWER,*/
   TOKEN_MORE,
   TOKEN_LESS,
   SCRIP_MORE,
   SCRIP_LESS,
+  
   ITEM_1,
   ITEM_2,
   ITEM_3,
@@ -22,12 +24,14 @@ enum class ButtonType {
   ITEM_5,
   ITEM_6,
   DRAWER_BUTTON,
+  /*
   BET_50,
   BET_75,
   BET_100,
   COIN_SLOT,
-  CONFIRM_BET,
   CONVERT,
+*/
+  CONFIRM_BET,
   RESET,
   QUIT
 };

@@ -44,27 +44,12 @@ void StartCardReveal(GameData* data){
 void OnCorrectGuess(GameData* data, const Card& card){
 */
 
-
-
-
-
 void OnCorrectGuess(GameData* data, const Card& card){
-    int  winnings = data->scripAmountBetted * data->equalCardBonus;   // räknas ut INNAN bonusen nollställs
-    bool jackpot  = (data->equalCardBonus == 2);                      // två lika kort i rad, sedan rätt gissning
-
-    data->luckyTokenAmount++;
+    data->luckyTokenAmount++;                     // tills vidare: kvoten räknas på tokens
     data->tricksWon++;
-    data->scripAmount += winnings;
-    data->equalCardBonus = 1;
     data->threeCorrectGuessesInARow++;
 
-    //EFFECTS
-    SpawnBurst(data, 960, 275, 40);              // explosion från kortets mitt
-    if(jackpot){
-        data->jackpotTimer = 2.0f;                // JACKPOTT blinkar i 2 sekunder
-        SpawnBurst(data, 960, 275, 60);           // extra stor explosion
-    }
-
+    SpawnBurst(data, 960, 275, 40);               // explosion från kortets mitt
     PerksOnCorrectGuess(data, 0, card);           // perkbonus samlas till slutet av handen
 }
 
@@ -104,6 +89,7 @@ InitBetSlider(data, SDL_FRect{155, 255, 180, 3});   // plats och storlek på sli
     data->prevMouseDown = false;    //start value
     data->higherOrLower = 0;        //start value
     data->pendingGuess = 0;
+    data->trickPauseTimer = 0.0f;
     data->jackpotTimer = 0;     //EFFECTS
     //data->converter.SetRate(100);   //Växlingskurs, 1 Lucky mot 100 scrip
     //ResetConversion(data);
@@ -161,7 +147,10 @@ InitBetSlider(data, SDL_FRect{155, 255, 180, 3});   // plats och storlek på sli
     std::cout << "\n";
    // std::cout << data->cards[51].rank;
 
+    
+    data->opponentCountNext = 1;     // starta med en motståndare
     data->deckIndex = 0;   // nästa kort att dra ur leken
+   
     DealHands(data);       // fem kort var till spelaren och motståndaren
 
 // std::cout << "hello!";
@@ -218,21 +207,24 @@ void OnLevelCleared(GameData* data){
     ShopOnLevelCleared(data);          // räknar nivån och öppnar butiken var tredje gång
 }
 
+
+static const float TRICK_PAUSE_SECONDS = 1.0f;     // så länge sticket ligger kvar på bordet
+
 void ApplyTrickOutcome(GameData* data, const TrickOutcome& t){
     switch(t.result){
         case TrickResult::PLAYER_WINS:
             OnCorrectGuess(data, t.playerCard);
             PlaySFX(SFX_ID::TRICK_WON, 1.0f);
-            data->higherOrLower = (int)SPRITE_ID::Higher;
+            //data->higherOrLower = (int)SPRITE_ID::Higher;
             break;
         case TrickResult::OPPONENT_WINS:
             OnInCorrectGuess(data);
             PlaySFX(SFX_ID::TRICK_LOOSE, 1.0f);
-            data->higherOrLower = (int)SPRITE_ID::PlayerGuessedWrong;
+            //data->higherOrLower = (int)SPRITE_ID::PlayerGuessedWrong;
             break;
         case TrickResult::TIE:
             data->equalCardBonus = 2;                         // bonus på nästa vinst, som förut
-            data->higherOrLower = (int)SPRITE_ID::BothCardsWereEqual;
+            //data->higherOrLower = (int)SPRITE_ID::BothCardsWereEqual;
             break;
         default:
             return;
@@ -300,21 +292,34 @@ void ApplyTrickOutcome(GameData* data, const TrickOutcome& t){
     if(!data->timeToGoToTheShop && KeyPressed(&data->input, SDL_SCANCODE_RETURN)) PlaceBet(data);
 
 
-    // Duellen: tangent 1-5 eller klick väljer kort, P spelar, D kastar
+// Duellen: tangent 1-5 eller klick väljer kort, P spelar, D kastar
     if(!shopWasOpen && data->timeToGoToTheShop == false && data->scripAmount > 0){
-        TrickOutcome outcome = HandleCardInput(data, mx, my, mousePressedNow);
-        ApplyTrickOutcome(data, outcome);
-
-        // PLATSHÅLLARE: när händerna är slut delas nya ut. Leken blandas om när den inte räcker.
-        if(data->timeToGoToTheShop == false && HandsAreEmpty(data)){
-            if(data->deckIndex + data->HAND_SIZE * 2 > data->DECK_SIZE){
-                ShuffleDeck(data);
-                data->deckIndex = 0;
+        if(data->trickPauseTimer > 0.0f){
+            // Paus efter ett stick: ingen inmatning, korten ligger kvar så man ser vem som spelade vad
+            data->trickPauseTimer -= dt;
+            if(data->trickPauseTimer <= 0.0f){
+                data->trickPauseTimer = 0.0f;
+                if(HandsAreEmpty(data)){
+                    if(data->deckIndex + (data->HAND_SIZE + 3) * (1 + data->opponentCountNext) > data->DECK_SIZE){
+                        ShuffleDeck(data);
+                        data->deckIndex = 0;
+                    }
+                    DealHands(data);
+                }
+                else{
+                    ClearTable(data);      // bordet rensas, motståndarens ledarkort läggs ut
+                }
             }
-            DealHands(data);
+        }
+        else{
+            int tricksBefore = data->tricksPlayed;
+            TrickOutcome outcome = HandleCardInput(data, mx, my, mousePressedNow);
+            ApplyTrickOutcome(data, outcome);
+            if(data->tricksPlayed != tricksBefore) data->trickPauseTimer = TRICK_PAUSE_SECONDS;
         }
     }
     data->pendingGuess = 0;   // den gamla gissningen används inte längre
+
   }
 
    void Draw(GameData* data, SDL_Renderer* renderer){
@@ -377,6 +382,7 @@ if(data->timeToGoToTheShop == false) DrawBetSlider(data, renderer);
 
     //DrawOwnedPerks(data, renderer);
     DrawShop(data, renderer);
+    DrawTrinketTooltip(data, renderer);
 
     DEV::Draw(data, renderer);
     SDL_RenderPresent(renderer);
