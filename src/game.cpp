@@ -147,7 +147,10 @@ InitBetSlider(data, SDL_FRect{155, 255, 180, 3});   // plats och storlek på sli
     std::cout << "\n";
    // std::cout << data->cards[51].rank;
 
+    
+    data->opponentCountNext = 1;     // starta med en motståndare
     data->deckIndex = 0;   // nästa kort att dra ur leken
+   
     DealHands(data);       // fem kort var till spelaren och motståndaren
 
 // std::cout << "hello!";
@@ -297,16 +300,14 @@ void ApplyTrickOutcome(GameData* data, const TrickOutcome& t){
             if(data->trickPauseTimer <= 0.0f){
                 data->trickPauseTimer = 0.0f;
                 if(HandsAreEmpty(data)){
-                    // PLATSHÅLLARE: när händerna är slut delas nya ut. Leken blandas om när den inte räcker.
-                    if(data->deckIndex + data->HAND_SIZE * 2 > data->DECK_SIZE){
+                    if(data->deckIndex + (data->HAND_SIZE + 3) * (1 + data->opponentCountNext) > data->DECK_SIZE){
                         ShuffleDeck(data);
                         data->deckIndex = 0;
                     }
                     DealHands(data);
                 }
                 else{
-                    data->playersPlayedCard   = 0;      // bordet rensas, datorns ledarkort (om den leder) läggs ut
-                    data->opponentsPlayedCard = data->opponentHasLead ? data->opponentLeadCard.cardImageNumber : 0;
+                    ClearTable(data);      // bordet rensas, motståndarens ledarkort läggs ut
                 }
             }
         }
