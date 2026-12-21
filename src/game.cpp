@@ -1,3 +1,4 @@
+// game.cpp
 #include "game.h"
 #include "SDL3/SDL_blendmode.h"
 #include "SDL3/SDL_events.h"
@@ -32,6 +33,14 @@
 using namespace std;
 using namespace Memory;
 
+static const int HANDS_PER_LEVEL  = 3;    // händer per bana
+static const int START_SCRIP      = 100;  // scrip vid start av varje bana
+static const int TOKENS_PER_LEVEL = 10;   // lucky tokens att handla för efter varje klarad bana
+
+static int ScripGoalForLevel(int level){  // bana 1 = 300, bana 2 = 500, bana 3 = 700 ...
+    return 300 + 200 * (level - 1);
+}
+
 /*
 void StartCardReveal(GameData* data){
     GamePanel* g = &data->mainPanel->gamePanel;
@@ -45,7 +54,6 @@ void OnCorrectGuess(GameData* data, const Card& card){
 */
 
 void OnCorrectGuess(GameData* data, const Card& card){
-    data->luckyTokenAmount++;                     // tills vidare: kvoten räknas på tokens
     data->tricksWon++;
     data->threeCorrectGuessesInARow++;
 
@@ -79,33 +87,33 @@ extern "C" {
   void Initialize(GameData* data, SDL_Window* window, SDL_Renderer* renderer){
     SetUpBoilerplate(data, window, renderer);
 
-InitBetSlider(data, SDL_FRect{155, 255, 180, 3});   // plats och storlek på slider, flytta efter layouten
+    InitBetSlider(data, SDL_FRect{155, 255, 180, 3});   // plats och storlek på slider, flytta efter layouten
 
 
-    // Initialize Buttons
-    //SetupButton(&data->buttons[0], ButtonType::HIGHER, data->spriteBuffer, SDL_FRect{1750, 540, 300, 120}, Alignment::Centered, nullptr, "");
-    //SetupButton(&data->buttons[1], ButtonType::LOWER, data->spriteBuffer, SDL_FRect{1750, 660, 300, 120}, Alignment::Centered, nullptr, "");
+
     data->buttonCount = 0;
     data->prevMouseDown = false;    //start value
     data->higherOrLower = 0;        //start value
     data->pendingGuess = 0;
     data->trickPauseTimer = 0.0f;
     data->jackpotTimer = 0;     //EFFECTS
-    //data->converter.SetRate(100);   //Växlingskurs, 1 Lucky mot 100 scrip
-    //ResetConversion(data);
     for(int i = 0; i < GameData::MAX_PARTICLES; i++) data->particles[i].active = false;    //EFFECTS
 
 
   data->equalCardBonus = 1;
-  data->luckyTokenAmount = 1;
-  data->quotaOfTokensRequiredToWin = 200;
-  data->scripAmount = 1000;  
+  data->luckyTokenAmount = 0;                  // tokens kommer från avklarade banor
+  data->quotaOfTokensRequiredToWin = 200;      // används inte längre, banan avgörs av scrip
+  data->scripAmount = START_SCRIP;
   data->scripAmountBetted = 25;
   data->roundIndex = 0;
   //data->drawTheCorrectCardOnScreen = 0;
   //data->drawThePreviousCardOnScreen = 0;
   data->threeCorrectGuessesInARow = 0;
   data->levelIndex = 1;
+  data->phase = GamePhase::GAMEPLAY;           // tills vidare startar vi direkt i spelet
+  data->gameplayPhase = GameplayPhase::DISCARD;
+  data->handsPlayedThisLevel = 0;
+  data->scripGoal = ScripGoalForLevel(data->levelIndex);
   InitShop(data);
 
 
@@ -194,17 +202,56 @@ void AddButton(GameData* data, ButtonType type, SDL_FRect rect){
   
   }
 
-void OnLevelCleared(GameData* data){
-    data->levelIndex++;
-    data->roundIndex = 0;
-    data->luckyTokenAmount = 0;
-    data->scripAmount = 1000;
-    data->quotaOfTokensRequiredToWin += 5;
+// Startar en ny bana: scrip nollställs till 100, ny lek och ny hand.
+static void StartLevel(GameData* data){
+    data->handsPlayedThisLevel = 0;
+    data->scripAmount = START_SCRIP;
+    if(data->scripAmountBetted > data->scripAmount) data->scripAmountBetted = data->scripAmount;
+    data->scripGoal = ScripGoalForLevel(data->levelIndex);
+    data->phase = GamePhase::GAMEPLAY;
     ShuffleDeck(data);
     data->deckIndex = 0;
+    data->trickPauseTimer = 0.0f;
     DealHands(data);
-    PlayRevealFlip(&data->cardFlip);   // första kortet på nya nivån flippar in
-    ShopOnLevelCleared(data);          // räknar nivån och öppnar butiken var tredje gång
+}
+
+// Banan klarad: butiken öppnas. Nästa bana startar när butiken stängs (se Update).
+void OnLevelCleared(GameData* data){
+    data->levelIndex++;
+    data->luckyTokenAmount += TOKENS_PER_LEVEL;   // sparas om de inte används i butiken
+    OpenShop(data);
+}
+
+static void GameOver(GameData* data){
+    data->phase = GamePhase::GAME_OVER;
+}
+
+// Anropas när sista stickets paus är slut och handen är betald.
+static void OnHandFinished(GameData* data){
+    data->handsPlayedThisLevel++;
+    if(data->scripAmount <= 0){ GameOver(data); return; }            // slut på scrip: förlorat direkt
+
+    if(data->handsPlayedThisLevel >= HANDS_PER_LEVEL){               // sista handen på banan
+        if(data->scripAmount >= data->scripGoal) OnLevelCleared(data);
+        else GameOver(data);
+        return;
+    }
+
+    int needed = (data->HAND_SIZE + 3) * (1 + data->opponentCountNext);   // ny hand, med plats för 3 kast var
+    if(data->deckIndex + needed > data->DECK_SIZE){
+        ShuffleDeck(data);
+        data->deckIndex = 0;
+    }
+    DealHands(data);
+}
+
+// Börjar om från bana 1. Perks nollställs och butiken startas om.
+static void RestartGame(GameData* data){
+    InitShop(data);                      // nollställer alla perks och butiken
+    data->timeToGoToTheShop = false;
+    data->levelIndex = 1;
+    data->luckyTokenAmount = 0;
+    StartLevel(data);
 }
 
 
@@ -234,8 +281,6 @@ void ApplyTrickOutcome(GameData* data, const TrickOutcome& t){
 
     data->lastTrickWon = (t.result == TrickResult::PLAYER_WINS);
     if(HandsAreEmpty(data)) SettleHand(data);          // sista sticket: betala ut handen
-
-    if(data->luckyTokenAmount >= data->quotaOfTokensRequiredToWin) OnLevelCleared(data);
 }
 
 
@@ -272,6 +317,10 @@ void ApplyTrickOutcome(GameData* data, const TrickOutcome& t){
          bool mouseReleasedNow   = !mouseDown && data->prevMouseDown;
          data->prevMouseDown     = mouseDown;   //spara till nästa frame
 
+    if(data->phase == GamePhase::GAME_OVER){
+        if(KeyPressed(&data->input, SDL_SCANCODE_R)) RestartGame(data);   // R börjar om
+        return;
+    }
 
 
         if(data->timeToGoToTheShop == false){
@@ -285,6 +334,7 @@ void ApplyTrickOutcome(GameData* data, const TrickOutcome& t){
     UpdatePanelValues(data);
     bool shopWasOpen = data->timeToGoToTheShop;
     UpdateShop(data);
+    if(shopWasOpen && !data->timeToGoToTheShop) StartLevel(data);   // butiken har just stängts: ny bana
 
     // Insatsen läggs med place_bet (Enter fungerar också, för test)
     Button* placeBet = &data->mainPanel->tokenBox.place_bet;
@@ -292,23 +342,15 @@ void ApplyTrickOutcome(GameData* data, const TrickOutcome& t){
     if(!data->timeToGoToTheShop && KeyPressed(&data->input, SDL_SCANCODE_RETURN)) PlaceBet(data);
 
 
-// Duellen: tangent 1-5 eller klick väljer kort, P spelar, D kastar
-    if(!shopWasOpen && data->timeToGoToTheShop == false && data->scripAmount > 0){
+    // Duellen: tangent 1-5 eller klick väljer kort, P spelar, D kastar
+    if(!shopWasOpen && data->timeToGoToTheShop == false && data->phase == GamePhase::GAMEPLAY){
         if(data->trickPauseTimer > 0.0f){
             // Paus efter ett stick: ingen inmatning, korten ligger kvar så man ser vem som spelade vad
             data->trickPauseTimer -= dt;
             if(data->trickPauseTimer <= 0.0f){
                 data->trickPauseTimer = 0.0f;
-                if(HandsAreEmpty(data)){
-                    if(data->deckIndex + (data->HAND_SIZE + 3) * (1 + data->opponentCountNext) > data->DECK_SIZE){
-                        ShuffleDeck(data);
-                        data->deckIndex = 0;
-                    }
-                    DealHands(data);
-                }
-                else{
-                    ClearTable(data);      // bordet rensas, motståndarens ledarkort läggs ut
-                }
+                if(HandsAreEmpty(data)) OnHandFinished(data);
+                else                    ClearTable(data);      // bordet rensas, motståndarens ledarkort läggs ut
             }
         }
         else{
@@ -383,6 +425,10 @@ if(data->timeToGoToTheShop == false) DrawBetSlider(data, renderer);
     //DrawOwnedPerks(data, renderer);
     DrawShop(data, renderer);
     DrawTrinketTooltip(data, renderer);
+
+    if(data->phase == GamePhase::GAME_OVER){
+        SDL_RenderTexture(renderer, GetSprite(SPRITE_ID::GameOverScreen, data->spriteBuffer)->texture, NULL, &card_pos5);
+    }
 
     DEV::Draw(data, renderer);
     SDL_RenderPresent(renderer);

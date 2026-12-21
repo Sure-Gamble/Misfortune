@@ -152,8 +152,13 @@ struct GameData {
   bool lastTrickWon;        // vann spelaren det senaste sticket
   int  perkBonusThisHand;   // perkbonusar som betalas ut i slutet av handen
   float trickPauseTimer;    // sekunder kvar av pausen efter ett stick, 0 = ingen paus
+  
+  int handsPlayedThisLevel;   // antal avslutade händer på nuvarande bana
+  int scripGoal;              // scrip du ska ha efter sista handen för att klara banan
 
   BetSlider betSlider;
+
+
 
  };
 

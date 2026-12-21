@@ -13,7 +13,7 @@
 using namespace std;
 
 static const int PERK_COUNT = 12;               // ska vara samma som AMOUNT_OF_PERKS_IN_GAME
-static const int DEFAULT_PERK_COST = 100;       // pris för alla perks tills de får egna
+static const int DEFAULT_PERK_COST = 5;       // pris för alla perks tills de får egna
 
 static_assert(PERK_COUNT == GameData::AMOUNT_OF_PERKS_IN_GAME, "Perk-listan i shop.cpp måste vara lika lång som AMOUNT_OF_PERKS_IN_GAME");
 
@@ -105,9 +105,15 @@ void ActivatePerk(GameData* data, int choice){
 
 int GetPerkCost(int spriteID){
     switch(spriteID){
-        // Individuella priser läggs in här, en rad per perk, t.ex.:
-        // case (int)SPRITE_ID::Perk_Daredevil: return 150;
-        default: return DEFAULT_PERK_COST;
+        case (int)SPRITE_ID::Perk_HorseShoe:    return 3;       //Vad kostar Perks
+        case (int)SPRITE_ID::Perk_LadyBug:      return 3;
+        case (int)SPRITE_ID::Perk_Lucky7:       return 4;
+        case (int)SPRITE_ID::Perk_CrystalBall:  return 4;
+        case (int)SPRITE_ID::Perk_LuckyCoin:    return 5;
+        case (int)SPRITE_ID::Perk_Crown:        return 6;
+        case (int)SPRITE_ID::Perk_LuckyStar:    return 7;
+        case (int)SPRITE_ID::Perk_RabbitsFoot:  return 8;
+        default: return DEFAULT_PERK_COST;      // testperksen
     }
 }
 
@@ -144,10 +150,10 @@ void UpdateShop(GameData* data){
 
     // Kostnaden. Har spelaren inte råd händer ingenting och butiken står kvar öppen.
     int cost = GetPerkCost(data->perksShownToPlayerInShop[choice].spriteID);
-    if(data->scripAmount < cost) return;
+    if(data->luckyTokenAmount < cost) return;      // inte råd: butiken står kvar öppen
 
-    data->scripAmount -= cost;
-    if(data->scripAmountBetted > data->scripAmount) data->scripAmountBetted = data->scripAmount;
+    data->luckyTokenAmount -= cost;
+    //if(data->scripAmountBetted > data->scripAmount) data->scripAmountBetted = data->scripAmount;
 
     ActivatePerk(data, choice);
     ShufflePerksAvailableInShop(data);
@@ -163,8 +169,8 @@ void UpdateShop(GameData* data){
         }
     }
 
-    data->timeToGoToTheShop = false;
-    data->shopIndex = 0;
+    //data->timeToGoToTheShop = false;
+    //data->shopIndex = 0;
 }
 
 void DrawShop(GameData* data, SDL_Renderer* renderer){
@@ -177,12 +183,17 @@ void DrawShop(GameData* data, SDL_Renderer* renderer){
 
     SDL_RenderTexture(renderer, GetSprite(SPRITE_ID::ShopScreen, data->spriteBuffer)->texture, NULL, &shop_pos);
 
+    char tokenText[32];
+    snprintf(tokenText, sizeof(tokenText), "Tokens: %d", data->luckyTokenAmount);
+    RenderText(&data->font, tokenText, renderer, nullptr, 960.0f, 400.0f, Alignment::Centered);   // justera y efter din bild
+
+
     for(int i = 0; i < 3; ++i){
         SDL_RenderTexture(renderer, GetSprite(frames[i], data->spriteBuffer)->texture, NULL, &perk_pos[i]);
 
         int id   = data->perksShownToPlayerInShop[i].spriteID;
         int cost = GetPerkCost(id);
-        bool canAfford = data->scripAmount >= cost;
+        bool canAfford = data->luckyTokenAmount >= cost;
 
         SDL_Texture* perkTex = GetSprite((SPRITE_ID)id, data->spriteBuffer)->texture;
         Uint8 shade = canAfford ? 255 : 110;                      // mörkare om spelaren inte har råd
