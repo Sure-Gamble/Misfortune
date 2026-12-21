@@ -40,25 +40,49 @@ void SettleHand(GameData* data){
 
 // Delar ut fem kort var. Anroparen ska ha blandat leken och satt deckIndex.
 void DealHands(GameData* data){
+    data->opponentCount = data->opponentCountNext;
     for(int i = 0; i < data->HAND_SIZE; ++i){
         data->cardsInPlayersHand[i] = data->cards[data->deckIndex++];
         data->cardsInPlayersHand[i].has_been_played = false;
     }
-    for(int i = 0; i < data->HAND_SIZE; ++i){
-        data->cardsInOpponentsHand[i] = data->cards[data->deckIndex++];
-        data->cardsInOpponentsHand[i].has_been_played = false;
+    for(int o = 0; o < data->opponentCount; ++o){
+        for(int i = 0; i < data->HAND_SIZE; ++i){
+            data->cardsInOpponentsHand[o][i] = data->cards[data->deckIndex++];
+            data->cardsInOpponentsHand[o][i].has_been_played = false;
+        }
     }
     data->playerChoice = 0;
     data->playersPlayedCard = 0;
-    data->opponentsPlayedCard = 0;
+    for(int o = 0; o < MAX_OPPONENTS; ++o) data->opponentsPlayedCard[o] = 0;
     data->amountOfDiscards = 0;
     data->tricksPlayed = 0;
     data->opponentHasLead = false;
+    data->opponentLeader = 0;
     data->betLocked = false;
     data->tricksWon = 0;
     data->lastTrickWon = false;
     data->perkBonusThisHand = 0;
 }
+
+// Byter antal motståndare. Delar ut en ny hand direkt om leken räcker, annars gäller det från nästa hand.
+void SetOpponentCount(GameData* data, int n){
+    if(n < 1) n = 1;
+    if(n > MAX_OPPONENTS) n = MAX_OPPONENTS;
+    data->opponentCountNext = n;
+    int needed = (data->HAND_SIZE + 3) * (1 + n);               // händer plus 3 kast var
+    if(data->deckIndex + needed <= data->DECK_SIZE) DealHands(data);
+}
+
+// Tömmer bordet efter pausen. Leder en motståndare ligger hens kort kvar.
+void ClearTable(GameData* data){
+    data->playersPlayedCard = 0;
+    for(int o = 0; o < MAX_OPPONENTS; ++o) data->opponentsPlayedCard[o] = 0;
+    if(data->opponentHasLead) data->opponentsPlayedCard[data->opponentLeader] = data->opponentLeadCard.cardImageNumber;
+}
+
+
+
+
 
 bool HandsAreEmpty(const GameData* data){
     for(int i = 0; i < data->HAND_SIZE; ++i){
@@ -67,17 +91,19 @@ bool HandsAreEmpty(const GameData* data){
     return true;
 }
 
-// Motståndarens svar när spelaren leder, i kollegans prioritetsordning:
-// samma färg (högre, lika, lägre), sedan annan färg (lägre, lika, högre). Returnerar -1 om inga kort finns kvar.
-static int ChooseOpponentCard(const GameData* data, const Card& p){
-    struct Pass { bool sameSuit; int rel; };           // rel: 1 = högre, 0 = lika, -1 = lägre
+
+
+
+// Motståndare o svarar på ledarkortet p. Samma färg (högre, lika, lägre), sedan annan färg (lägre, lika, högre).
+static int ChooseOpponentCard(const GameData* data, int opp, const Card& p){
+    struct Pass { bool sameSuit; int rel; };
     static const Pass passes[6] = {
         {true, 1}, {true, 0}, {true, -1},
         {false, -1}, {false, 0}, {false, 1}
     };
     for(const Pass& pass : passes){
         for(int i = 0; i < data->HAND_SIZE; ++i){
-            const Card& o = data->cardsInOpponentsHand[i];
+            const Card& o = data->cardsInOpponentsHand[opp][i];
             if(o.has_been_played) continue;
             if((o.suit == p.suit) != pass.sameSuit) continue;
             int rel = (o.rank > p.rank) - (o.rank < p.rank);
@@ -87,16 +113,17 @@ static int ChooseOpponentCard(const GameData* data, const Card& p){
     return -1;
 }
 
-// Datorn leder med sitt högsta kort. Returnerar -1 om inga kort finns kvar.
-static int ChooseOpponentLead(const GameData* data){
+// Motståndare opp leder med sitt högsta kort.
+static int ChooseOpponentLead(const GameData* data, int opp){
     int best = -1;
     for(int i = 0; i < data->HAND_SIZE; ++i){
-        const Card& o = data->cardsInOpponentsHand[i];
+        const Card& o = data->cardsInOpponentsHand[opp][i];
         if(o.has_been_played) continue;
-        if(best < 0 || o.rank > data->cardsInOpponentsHand[best].rank) best = i;
+        if(best < 0 || o.rank > data->cardsInOpponentsHand[opp][best].rank) best = i;
     }
     return best;
 }
+
 
 static bool PlayerHasSuit(const GameData* data, int suit){
     for(int i = 0; i < data->HAND_SIZE; ++i){
@@ -106,82 +133,95 @@ static bool PlayerHasSuit(const GameData* data, int suit){
     return false;
 }
 
+
+// cardRules.cpp  (ersätter DiscardOrPlay)
 static TrickOutcome DiscardOrPlay(GameData* data, bool play){
     TrickOutcome out;
     int idx = data->playerChoice - 1;
     if(idx < 0 || idx >= data->HAND_SIZE) return out;
 
     Card& chosen = data->cardsInPlayersHand[idx];
-    if(chosen.has_been_played) return out;             // kortet är redan spelat
+    if(chosen.has_been_played) return out;
+
+    int n = data->opponentCount;
 
     if(play){
-        Card answer;
         bool opponentLeads = data->opponentHasLead;
+        Card leadCard = opponentLeads ? data->opponentLeadCard : chosen;
 
-        if(opponentLeads){
-            answer = data->opponentLeadCard;
-            // Spelaren måste följa färg om hen kan. Ogiltigt val: inget händer, valet står kvar.
-            if(chosen.suit != answer.suit && PlayerHasSuit(data, answer.suit)) return out;
-        }
-        else{
-            int o = ChooseOpponentCard(data, chosen);
-            if(o < 0) return out;                      // motståndaren har inga kort kvar
-            answer = data->cardsInOpponentsHand[o];
-            data->cardsInOpponentsHand[o].has_been_played = true;
+        // Spelaren måste följa färg om hen kan. Ogiltigt val: inget händer.
+        if(opponentLeads && chosen.suit != leadCard.suit && PlayerHasSuit(data, leadCard.suit)) return out;
+
+        // Alla andra motståndare väljer kort. Hittar någon inget avbryts innan något ändrats.
+        int pick[MAX_OPPONENTS];
+        for(int o = 0; o < n; ++o){
+            pick[o] = -1;
+            if(opponentLeads && o == data->opponentLeader) continue;   // ledaren ligger redan ute
+            pick[o] = ChooseOpponentCard(data, o, leadCard);
+            if(pick[o] < 0) return out;
         }
 
-        data->playersPlayedCard   = chosen.cardImageNumber;
-        data->opponentsPlayedCard = answer.cardImageNumber;
+        Card played[MAX_OPPONENTS];
+        for(int o = 0; o < n; ++o){
+            if(pick[o] >= 0){
+                played[o] = data->cardsInOpponentsHand[o][pick[o]];
+                data->cardsInOpponentsHand[o][pick[o]].has_been_played = true;
+            }
+            else played[o] = data->opponentLeadCard;
+        }
+
+        // Vem vinner? Plats 0 = spelaren, 1+o = motståndare o. Högst rank i ledarens färg, lika går till den som ledde.
+        int playerRank = chosen.rank + PlayerRankBonus(data);
+        if(playerRank > 14) playerRank = 14;
+        int bestSeat, bestRank;
+        if(opponentLeads){ bestSeat = 1 + data->opponentLeader; bestRank = leadCard.rank; }
+        else             { bestSeat = 0;                         bestRank = playerRank; }
+        if(chosen.suit == leadCard.suit && playerRank > bestRank){ bestSeat = 0; bestRank = playerRank; }
+        for(int o = 0; o < n; ++o){
+            if(played[o].suit == leadCard.suit && played[o].rank > bestRank){ bestSeat = 1 + o; bestRank = played[o].rank; }
+        }
+
+        data->playersPlayedCard = chosen.cardImageNumber;
+        for(int o = 0; o < n; ++o) data->opponentsPlayedCard[o] = played[o].cardImageNumber;
         out.playerCard   = chosen;
-        out.opponentCard = answer;
+        out.opponentCard = (bestSeat > 0) ? played[bestSeat - 1] : played[0];
+        out.result       = (bestSeat == 0) ? TrickResult::PLAYER_WINS : TrickResult::OPPONENT_WINS;
         chosen.has_been_played = true;
 
-        int playerRank = chosen.rank + PlayerRankBonus(data);
-        if(playerRank > 14) playerRank = 14;                        // ess stannar på 14
-        int opponentRank = answer.rank;
-        bool sameSuit = (chosen.suit == answer.suit);
-
-        if(opponentLeads){                             // datorn leder, spelaren följer
-            if(sameSuit && playerRank > opponentRank) out.result = TrickResult::PLAYER_WINS;
-            else                                      out.result = TrickResult::OPPONENT_WINS;
-        }
-        else{                                          // spelaren leder, datorn följer
-            if(sameSuit && opponentRank > playerRank) out.result = TrickResult::OPPONENT_WINS;
-            else                                      out.result = TrickResult::PLAYER_WINS;
-        }
-
         data->tricksPlayed++;
-        data->betLocked = true;                   // spelar du utan att trycka place_bet låses insatsen ändå
+        data->betLocked = true;
         data->opponentHasLead = false;
 
-        // Vinner datorn leder den nästa stick och lägger ut sitt kort direkt.
-        if(out.result == TrickResult::OPPONENT_WINS){
-            int lead = ChooseOpponentLead(data);
+        // Vinner en motståndare leder hen nästa stick och lägger ut sitt kort.
+        if(bestSeat > 0){
+            int w = bestSeat - 1;
+            int lead = ChooseOpponentLead(data, w);
             if(lead >= 0){
-                data->cardsInOpponentsHand[lead].has_been_played = true;
-                data->opponentLeadCard    = data->cardsInOpponentsHand[lead];
-                data->opponentHasLead     = true;
-                data->playersPlayedCard   = 0;
-                data->opponentsPlayedCard = data->opponentLeadCard.cardImageNumber;
+                data->cardsInOpponentsHand[w][lead].has_been_played = true;
+                data->opponentLeadCard = data->cardsInOpponentsHand[w][lead];
+                data->opponentHasLead  = true;
+                data->opponentLeader   = w;
             }
         }
     }
     else{
         // Kast: max 3, och bara innan första sticket.
-         if(data->betLocked || data->tricksPlayed > 0 || data->amountOfDiscards >= MAX_DISCARDS) return out;
-        if(data->deckIndex + 2 > data->DECK_SIZE) return out;      // leken är slut
+        if(data->betLocked || data->tricksPlayed > 0 || data->amountOfDiscards >= MAX_DISCARDS) return out;
+        if(data->deckIndex + 1 + n > data->DECK_SIZE) return out;     // leken är slut
 
-        chosen = data->cards[data->deckIndex++];                   // spelaren byter kortet
+        chosen = data->cards[data->deckIndex++];
         chosen.has_been_played = false;
 
-        int lowest = -1;                                           // motståndaren kastar sitt lägsta kort
-        for(int i = 0; i < data->HAND_SIZE; ++i){
-            const Card& o = data->cardsInOpponentsHand[i];
-            if(!o.has_been_played && (lowest < 0 || o.rank < data->cardsInOpponentsHand[lowest].rank)) lowest = i;
-        }
-        if(lowest >= 0){
-            data->cardsInOpponentsHand[lowest] = data->cards[data->deckIndex++];
-            data->cardsInOpponentsHand[lowest].has_been_played = false;
+        for(int opp = 0; opp < n; ++opp){                              // varje motståndare kastar sitt lägsta kort
+            int lowest = -1;
+            for(int i = 0; i < data->HAND_SIZE; ++i){
+                const Card& o = data->cardsInOpponentsHand[opp][i];
+                if(!o.has_been_played && (lowest < 0 || o.rank < data->cardsInOpponentsHand[opp][lowest].rank)) lowest = i;
+            }
+            if(lowest >= 0){
+                data->cardsInOpponentsHand[opp][lowest] = data->cards[data->deckIndex++];
+                data->cardsInOpponentsHand[opp][lowest].has_been_played = false;
+            }
         }
         data->amountOfDiscards++;
     }
@@ -195,9 +235,16 @@ static TrickOutcome DiscardOrPlay(GameData* data, bool play){
 
 
 
+
 TrickOutcome HandleCardInput(GameData* data, float mx, float my, bool mousePressedNow){
     TrickOutcome out;
     if(data->timeToGoToTheShop) return out;            // tangent 1-3 används också i butiken
+
+    static const SDL_Scancode oppKeys[3] = { SDL_SCANCODE_Y, SDL_SCANCODE_U, SDL_SCANCODE_I };
+    for(int i = 0; i < 3; ++i){
+        if(KeyPressed(&data->input, oppKeys[i])){ SetOpponentCount(data, i + 1); return out; }
+    }
+
 
     bool p = KeyPressed(&data->input, SDL_SCANCODE_P);
     bool d = KeyPressed(&data->input, SDL_SCANCODE_D);
@@ -237,6 +284,7 @@ TrickOutcome HandleCardInput(GameData* data, float mx, float my, bool mousePress
 }
 
 
+
 SDL_FRect GetPlayerCardRect(const GameData* data, int i){
     if(data->mainPanel == nullptr) return SDL_FRect{0, 0, 0, 0};
     const MainPanel* p = data->mainPanel;
@@ -250,50 +298,67 @@ SDL_FRect GetPlayerCardRect(const GameData* data, int i){
     return SDL_FRect{0, 0, 0, 0};
 }
 
-// Motståndaren i duellen är tills vidare cpu 1
-static SDL_FRect GetOpponentCardRect(const GameData* data, int i){
-    if(data->mainPanel == nullptr) return SDL_FRect{0, 0, 0, 0};
+
+
+
+// Motståndare 0 = uppe (cpu_2), 1 = vänster (cpu_1), 2 = höger (cpu_3)
+static SDL_FRect GetOpponentCardRect(const GameData* data, int opp, int i){
+    if(data->mainPanel == nullptr || opp < 0 || opp >= MAX_OPPONENTS || i < 0 || i >= 5) return SDL_FRect{0, 0, 0, 0};
     const MainPanel* p = data->mainPanel;
-    switch(i){
-        case 0: return p->cpu_2_1_rect;
-        case 1: return p->cpu_2_2_rect;
-        case 2: return p->cpu_2_3_rect;
-        case 3: return p->cpu_2_4_rect;
-        case 4: return p->cpu_2_5_rect;
-    }
-    return SDL_FRect{0, 0, 0, 0};
+    const SDL_FRect seats[MAX_OPPONENTS][5] = {
+        { p->cpu_2_1_rect, p->cpu_2_2_rect, p->cpu_2_3_rect, p->cpu_2_4_rect, p->cpu_2_5_rect },
+        { p->cpu_1_1_rect, p->cpu_1_2_rect, p->cpu_1_3_rect, p->cpu_1_4_rect, p->cpu_1_5_rect },
+        { p->cpu_3_1_rect, p->cpu_3_2_rect, p->cpu_3_3_rect, p->cpu_3_4_rect, p->cpu_3_5_rect }
+    };
+    return seats[opp][i];
 }
 
+// Var motståndarens utspelade kort ligger på bordet. Motståndare 1 och 2 placeras till vänster/höger om spelarens kort.
+static SDL_FRect GetOpponentShowRect(const GameData* data, int opp){
+    const MainPanel* p = data->mainPanel;
+    if(opp == 0) return p->cpu_2_show_rect;
+    SDL_FRect pr = p->player_show_rect;
+    SDL_FRect tr = p->cpu_2_show_rect;
+    float midY = (pr.y + tr.y) / 2.0f;
+    float dx   = pr.w * 1.2f;
+    return SDL_FRect{ (opp == 1) ? pr.x - dx : pr.x + dx, midY, pr.w, pr.h };
+}
 
 void DrawHands(GameData* data, SDL_Renderer* renderer){
     if(data->mainPanel == nullptr) return;
-    const bool SHOW_OPPONENTS_CARDS = true;            // false = motståndarens kort ritas med baksidan
+    const bool SHOW_OPPONENTS_CARDS = false;            // false = motståndarnas kort ritas med baksidan
 
-    for(int i = 0; i < data->HAND_SIZE; ++i){                       // motståndarens hand
-        const Card& c = data->cardsInOpponentsHand[i];
-        if(c.has_been_played) continue;
-        SDL_FRect r = GetOpponentCardRect(data, i);
-        SPRITE_ID id = SHOW_OPPONENTS_CARDS ? (SPRITE_ID)c.cardImageNumber : SPRITE_ID::Back;
-        SDL_RenderTexture(renderer, GetSprite(id, data->spriteBuffer)->texture, NULL, &r);
+    for(int opp = 0; opp < data->opponentCount; ++opp){             // motståndarnas händer
+        for(int i = 0; i < data->HAND_SIZE; ++i){
+            const Card& c = data->cardsInOpponentsHand[opp][i];
+            if(c.has_been_played) continue;
+            SDL_FRect r = GetOpponentCardRect(data, opp, i);
+            SPRITE_ID id = SHOW_OPPONENTS_CARDS ? (SPRITE_ID)c.cardImageNumber : SPRITE_ID::Back;
+            SDL_Texture* tex = GetSprite(id, data->spriteBuffer)->texture;
+            if(opp == 0) SDL_RenderTexture(renderer, tex, NULL, &r);
+            else         SDL_RenderTextureRotated(renderer, tex, NULL, &r, 90.0, NULL, SDL_FLIP_NONE);   // sidorna roteras som i kollegans gamla kod
+        }
     }
 
     for(int i = 0; i < data->HAND_SIZE; ++i){                       // spelarens hand
         const Card& c = data->cardsInPlayersHand[i];
         if(c.has_been_played) continue;
         SDL_FRect r = GetPlayerCardRect(data, i);
-        if(data->playerChoice == i + 1) r.y -= r.h * 0.15f;         // valt kort lyfts
+        if(data->playerChoice == i + 1) r.y -= r.h * 0.15f;
         SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)c.cardImageNumber, data->spriteBuffer)->texture, NULL, &r);
     }
 
-    if(data->playersPlayedCard > 0){                                // spelade kort
+    if(data->playersPlayedCard > 0){                                // utspelade kort
         SDL_FRect r = data->mainPanel->player_show_rect;
         SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)data->playersPlayedCard, data->spriteBuffer)->texture, NULL, &r);
     }
-    if(data->opponentsPlayedCard > 0){
-        SDL_FRect r = data->mainPanel->cpu_2_show_rect;
-        SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)data->opponentsPlayedCard, data->spriteBuffer)->texture, NULL, &r);
+    for(int opp = 0; opp < data->opponentCount; ++opp){
+        if(data->opponentsPlayedCard[opp] <= 0) continue;
+        SDL_FRect r = GetOpponentShowRect(data, opp);
+        SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)data->opponentsPlayedCard[opp], data->spriteBuffer)->texture, NULL, &r);
     }
 }
+
 
 /*
 void DrawHands(GameData* data, SDL_Renderer* renderer) {
