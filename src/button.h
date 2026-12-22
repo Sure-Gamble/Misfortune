@@ -17,12 +17,9 @@ enum class ButtonType {
   SCRIP_MORE,
   SCRIP_LESS,
   
-  ITEM_1,
-  ITEM_2,
-  ITEM_3,
-  ITEM_4,
-  ITEM_5,
-  ITEM_6,
+  TICKET_1,
+  TICKET_2,
+  TICKET_3,
   DRAWER_BUTTON,
   /*
   BET_50,

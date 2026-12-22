@@ -30,12 +30,9 @@ void UpdatePanelButtons(GameData *data, float mx, float my, bool mouseDown, bool
 
   Button* panelButtons[] = {
       &t->place_bet,
-      &d->item_1,
-      &d->item_2,
-      &d->item_3,
-      &d->item_4,
-      &d->item_5,
-      &d->item_6,
+      &d->ticket_1,
+      &d->ticket_2,
+      &d->ticket_3,
       &m->drawer_button
   };
 

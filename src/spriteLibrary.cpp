@@ -120,6 +120,7 @@ static const SpriteDataEntry all_sprite_data[] = {
   {SPRITE_ID::Result, "assets/sprites/buttons/result.png", 0, 0, 6, 1},
   {SPRITE_ID::arrow_up, "assets/sprites/buttons/buttons_arrow_up.png", 0, 0, 3, 1},
   {SPRITE_ID::arrow_down, "assets/sprites/buttons/buttons_arrow_down.png", 0, 0, 3, 1},
+  {SPRITE_ID::drawer_button, "assets/sprites/buttons/drawer_button.png"},
   //{SPRITE_ID::convert, "assets/sprites/buttons/UI_button_converter_offhoveron.png", 0, 0, 3, 1},
   //{SPRITE_ID::quota_meter, "assets/sprites/buttons/button_input_wheel_row.png", 0, 0, 6, 1},
   //{SPRITE_ID::coin_slot, "assets/sprites/buttons/Button_keyhole_shimmer.png", 0, 0, 8, 1},
@@ -132,7 +133,7 @@ static const SpriteDataEntry all_sprite_data[] = {
   //{SPRITE_ID::place_bet_text, "assets/sprites/text_animated/Text_Place_your_bet_not_blinking.png"},
 
   {SPRITE_ID::counter, "assets/sprites/counter.png"},
-  {SPRITE_ID::drawer, "assets/sprites/drawer.png"},
+  {SPRITE_ID::drawer, "assets/sprites/Panels/drawer.jpg"},
   {SPRITE_ID::tokenbox, "assets/sprites/tokenbox.png"},
   {SPRITE_ID::layoutTest, "assets/sprites/bg.jpg"},
   //{SPRITE_ID::buttonTest01, "assets/sprites/buttonTest01.png", 0, 0, 3, 1},  //x, y, squares-x, squares-y

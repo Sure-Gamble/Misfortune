@@ -33,12 +33,10 @@ namespace ElementLayout{
     constexpr NormalizedRect TRINKET_SLOT_3 = {0.5248f, 0.1037f, 0.2018f, 0.8074f};
     constexpr NormalizedRect TRINKET_SLOT_4 = {0.7725f, 0.1037f, 0.2018f, 0.8074f};
     // DRAWER
-    constexpr NormalizedRect DRAWER_ITEM_1 = {0.0826f, 0.0901f, 0.2273f, 0.3676f};
-    constexpr NormalizedRect DRAWER_ITEM_2 = {0.3894f, 0.0901f, 0.2273f, 0.3676f};
-    constexpr NormalizedRect DRAWER_ITEM_3 = {0.6932f, 0.0901f, 0.2273f, 0.3676f};
-    constexpr NormalizedRect DRAWER_ITEM_4 = {0.0826f, 0.5423f, 0.2273f, 0.3676f};
-    constexpr NormalizedRect DRAWER_ITEM_5 = {0.3894f, 0.5423f, 0.2273f, 0.3676f};
-    constexpr NormalizedRect DRAWER_ITEM_6 = {0.6932f, 0.5423f, 0.2273f, 0.3676f};
+    constexpr NormalizedRect TICKET_1 = {0.1965f, 0.1210f, 0.2837f, 0.2160f};
+    constexpr NormalizedRect TICKET_2 = {0.1965f, 0.3866f, 0.2837f, 0.2160f};
+    constexpr NormalizedRect TICKET_3 = {0.1965f, 0.6544f, 0.2837f, 0.2160f};
+    constexpr NormalizedRect SCRIP_VB = {0.6596f, 0.1210f, 0.2184f, 0.1361f};
     // WON_HANDS
     constexpr NormalizedRect W_HAND_1 = {0.0344f, 0.1144f, 0.1321f, 0.7283f};
     constexpr NormalizedRect W_HAND_2 = {0.2326f, 0.1144f, 0.1321f, 0.7283f};
@@ -83,8 +81,8 @@ namespace ElementLayout{
     constexpr NormalizedRect ROUND_COUNTER = {0.3701f, 0.2576f, 0.2602f, 0.1055f};
     //drawer
     constexpr NormalizedRect DRAWER_ACTIVE = {0.7700f, 0.7372f, 0.2307f, 0.2525f};
-    constexpr NormalizedRect DRAWER_BUTTON = {0.9680f, 0.7972f, 0.0304f, 0.0955f};
-    constexpr NormalizedRect DRAWER_BUTTON_OPEN = {0.7373f, 0.7972f, 0.0304f, 0.0955f};
+    constexpr NormalizedRect DRAWER_BUTTON = {0.9719f, 0.7992f, 0.0330f, 0.1255f};
+    constexpr NormalizedRect DRAWER_BUTTON_OPEN = {0.7363f, 0.8002f, 0.0340f, 0.1255f};
 }
 
 namespace Colors{
@@ -181,34 +179,27 @@ void RenderTrinketBox(TrinketBox* trinket_box, GameData* data, SDL_Renderer* ren
 
 void InitializeDrawer(Drawer* drawer, GameData* data, FontAtlas* font){
     SDL_FRect parent = drawer->rect;
+    drawer->scrip_vb.box = GetElementRect(parent, ElementLayout::SCRIP_VB);
+    ValueBox_INIT(&drawer->scrip_vb);
 
-    SetupButton (&drawer->item_1, ButtonType::ITEM_1, data->spriteBuffer, GetElementRect(parent, ElementLayout::DRAWER_ITEM_1), Alignment::Centered);
-    SetupButton (&drawer->item_2, ButtonType::ITEM_2, data->spriteBuffer, GetElementRect(parent, ElementLayout::DRAWER_ITEM_2), Alignment::Centered);
-    SetupButton (&drawer->item_3, ButtonType::ITEM_3, data->spriteBuffer, GetElementRect(parent, ElementLayout::DRAWER_ITEM_3), Alignment::Centered);
-    SetupButton (&drawer->item_4, ButtonType::ITEM_4, data->spriteBuffer, GetElementRect(parent, ElementLayout::DRAWER_ITEM_4), Alignment::Centered);
-    SetupButton (&drawer->item_5, ButtonType::ITEM_5, data->spriteBuffer, GetElementRect(parent, ElementLayout::DRAWER_ITEM_5), Alignment::Centered);
-    SetupButton (&drawer->item_6, ButtonType::ITEM_6, data->spriteBuffer, GetElementRect(parent, ElementLayout::DRAWER_ITEM_6), Alignment::Centered);
+    SetupButton (&drawer->ticket_1, ButtonType::TICKET_1, data->spriteBuffer, GetElementRect(parent, ElementLayout::TICKET_1), Alignment::Centered);
+    SetupButton (&drawer->ticket_2, ButtonType::TICKET_2, data->spriteBuffer, GetElementRect(parent, ElementLayout::TICKET_2), Alignment::Centered);
+    SetupButton (&drawer->ticket_3, ButtonType::TICKET_3, data->spriteBuffer, GetElementRect(parent, ElementLayout::TICKET_3), Alignment::Centered);
+
 }
 
 void RenderDrawer(Drawer* drawer, GameData* data, SDL_Renderer* renderer, FontAtlas* font, Camera* camera){
     
-    //RenderButton(&drawer->item_1, false, renderer);
-    //RenderButton(&drawer->item_2, false, renderer);
-    //RenderButton(&drawer->item_3, false, renderer);
-    //RenderButton(&drawer->item_4, false, renderer);
-    //RenderButton(&drawer->item_5, false, renderer);
-    //RenderButton(&drawer->item_6, false, renderer);
+    ValueBox_Display(&drawer->scrip_vb, renderer, font, Colors::brown_1, camera);
+
 
     Button* drawer_buttons [] = {
-        &drawer->item_1,
-        &drawer->item_2,
-        &drawer->item_3,
-        &drawer->item_4,
-        &drawer->item_5,
-        &drawer->item_6,
+        &drawer->ticket_1,
+        &drawer->ticket_2,
+        &drawer->ticket_3,
     };
 
-    for (int i = 0; i < 6; i++){
+    for (int i = 0; i < 3; i++){
         RenderButton(drawer_buttons[i], false, renderer);
     };
 }
@@ -443,12 +434,10 @@ void RenderMainPanel(MainPanel* main_panel, GameData* data, SDL_Renderer* render
 void UpdateDrawerLayout(Drawer* drawer){
     SDL_FRect parent = drawer->rect;
 
-    drawer->item_1.rect = GetElementRect(parent, ElementLayout::DRAWER_ITEM_1);
-    drawer->item_2.rect = GetElementRect(parent, ElementLayout::DRAWER_ITEM_2);
-    drawer->item_3.rect = GetElementRect(parent, ElementLayout::DRAWER_ITEM_3);
-    drawer->item_4.rect = GetElementRect(parent, ElementLayout::DRAWER_ITEM_4);
-    drawer->item_5.rect = GetElementRect(parent, ElementLayout::DRAWER_ITEM_5);
-    drawer->item_6.rect = GetElementRect(parent, ElementLayout::DRAWER_ITEM_6);
+    drawer->ticket_1.rect = GetElementRect(parent, ElementLayout::TICKET_1);
+    drawer->ticket_2.rect = GetElementRect(parent, ElementLayout::TICKET_2);
+    drawer->ticket_3.rect = GetElementRect(parent, ElementLayout::TICKET_3);
+
 }
 
 void OpenDrawer(GameData* data){
