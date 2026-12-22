@@ -21,3 +21,7 @@ void DealHands(GameData* data);                 // delar ut 5 kort var, från da
 bool HandsAreEmpty(const GameData* data);       // true när spelaren spelat alla sina kort
 TrickOutcome HandleCardInput(GameData* data, float mx, float my, bool mousePressedNow);   // läser tangent 1-5, P (spela) och D (kasta)
 void DrawHands(GameData* data, SDL_Renderer* renderer);
+void PlaceBet(GameData* data);
+void SettleHand(GameData* data);
+void ClearTable(GameData* data);
+void SetOpponentCount(GameData* data, int n);

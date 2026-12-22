@@ -30,36 +30,4 @@ static const char STOP_CHAR = '\0';
 inline bool IsStringEmpty(const char* str){
     return str == nullptr || str[0] == STOP_CHAR;
 }
-/*
-void DebugDrawButtons(Button* const buttons[], int buttonCount, SDL_Renderer* renderer)
-{
-    if (buttons == nullptr || renderer == nullptr) return;
 
-    for (int i = 0; i < buttonCount; i++)
-    {
-        Button* button = buttons[i];
-
-        if (button == nullptr || !button->is_active)
-            continue;
-
-        SDL_FRect rect = button->rect;
-
-        switch (button->state)
-        {
-        case ButtonState::NEUTRAL:
-            SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
-            break;
-
-        case ButtonState::HOVER:
-            SDL_SetRenderDrawColor(renderer, 0, 255, 0, 255);
-            break;
-
-        case ButtonState::PRESSED:
-            SDL_SetRenderDrawColor(renderer, 255, 0, 0, 255);
-            break;
-        }
-
-        SDL_RenderRect(renderer, &rect);
-    }
-}
-*/

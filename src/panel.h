@@ -75,6 +75,7 @@ struct TrinketBox : Panel {
 
 struct Drawer : Panel {
 	PANEL_TYPE type = PANEL_TYPE::DRAWER;
+	bool is_open = false;
 	Button item_1;
 	Button item_2;
 	Button item_3;
@@ -186,3 +187,5 @@ void RenderWonHands(WonHands* won_hands, GameData* data, SDL_Renderer* renderer,
 void RenderCounter(Counter* counter, GameData* data, SDL_Renderer* renderer, FontAtlas* font, Camera* camera);
 
 void InitializeLayout (MainPanel* main_panel, GameData* data);
+
+//void OpenDrawer(GameData* data);
