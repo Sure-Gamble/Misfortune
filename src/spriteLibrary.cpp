@@ -27,7 +27,7 @@ static const SpriteDataEntry all_sprite_data[] = {
   {SPRITE_ID::HigherButton, "assets/sprites/snake.png"},
   {SPRITE_ID::LowerButton, "assets/sprites/wall.png"},
 
-  {SPRITE_ID::Ace_of_diamonds, "assets/sprites/cards/Ace_of_diamonds.png"},
+  //{SPRITE_ID::Ace_of_diamonds, "assets/sprites/cards/Ace_of_diamonds.png"},
 
   {SPRITE_ID::Ace_of_club, "assets/sprites/cards/ace_of_club.png"},
   {SPRITE_ID::Ace_of_diamond, "assets/sprites/cards/ace_of_diamond.png"},

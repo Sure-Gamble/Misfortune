@@ -23,6 +23,7 @@
 #include "panel.h"
 #include "panelControl.h"
 #include "perkEffects.h"
+#include "rendering.h"
 #include "spriteLibrary.h"
 #include "shop.h"
 #include <emmintrin.h>
@@ -40,6 +41,15 @@ static const int TOKENS_PER_LEVEL = 10;   // lucky tokens att handla för efter 
 static int ScripGoalForLevel(int level){  // bana 1 = 300, bana 2 = 500, bana 3 = 700 ...
     return 300 + 200 * (level - 1);
 }
+
+static const float INTRO_SECONDS = 3.0f;      // hur länge introt visas om man inte hoppar över det
+
+static void SetPhase(GameData* data, GamePhase phase){
+    
+    data->phase = phase;
+    data->phaseTimer = 0.0f;                  // sekunder sedan fasen började
+}
+
 
 /*
 void StartCardReveal(GameData* data){
@@ -84,7 +94,11 @@ extern "C" {
     // PlaySong(SONG_ID::THEME); // just muted for my sanity
   }
   
+  
+
+
   void Initialize(GameData* data, SDL_Window* window, SDL_Renderer* renderer){
+    
     SetUpBoilerplate(data, window, renderer);
 
     InitBetSlider(data, SDL_FRect{155, 255, 180, 3});   // plats och storlek på slider, flytta efter layouten
@@ -110,7 +124,7 @@ extern "C" {
   //data->drawThePreviousCardOnScreen = 0;
   data->threeCorrectGuessesInARow = 0;
   data->levelIndex = 1;
-  data->phase = GamePhase::GAMEPLAY;           // tills vidare startar vi direkt i spelet
+  SetPhase(data, GamePhase::INTRO);           // spelet startar i introt
   data->gameplayPhase = GameplayPhase::DISCARD;
   data->handsPlayedThisLevel = 0;
   data->scripGoal = ScripGoalForLevel(data->levelIndex);
@@ -208,7 +222,7 @@ static void StartLevel(GameData* data){
     data->scripAmount = START_SCRIP;
     if(data->scripAmountBetted > data->scripAmount) data->scripAmountBetted = data->scripAmount;
     data->scripGoal = ScripGoalForLevel(data->levelIndex);
-    data->phase = GamePhase::GAMEPLAY;
+    SetPhase(data, GamePhase::GAMEPLAY);       // INTE intro: det är här spelet startar efter menyn
     ShuffleDeck(data);
     data->deckIndex = 0;
     data->trickPauseTimer = 0.0f;
@@ -223,7 +237,7 @@ void OnLevelCleared(GameData* data){
 }
 
 static void GameOver(GameData* data){
-    data->phase = GamePhase::GAME_OVER;
+    SetPhase(data, GamePhase::GAME_OVER);
 }
 
 // Anropas när sista stickets paus är slut och handen är betald.
@@ -247,6 +261,7 @@ static void OnHandFinished(GameData* data){
 
 // Börjar om från bana 1. Perks nollställs och butiken startas om.
 static void RestartGame(GameData* data){
+
     InitShop(data);                      // nollställer alla perks och butiken
     data->timeToGoToTheShop = false;
     data->levelIndex = 1;
@@ -289,45 +304,39 @@ void ApplyTrickOutcome(GameData* data, const TrickOutcome& t){
 
 
 
-  void Update(GameData* data, float dt){
-    EditorData* editorData = &data->editor_data;
+  // ---------- Update per fas ----------
 
+  static void UpdateIntro(GameData* data, bool mousePressedNow){
+    bool skip = KeyPressed(&data->input, SDL_SCANCODE_RETURN) || KeyPressed(&data->input, SDL_SCANCODE_SPACE) || mousePressedNow;
+    if(skip || data->phaseTimer > INTRO_SECONDS) SetPhase(data, GamePhase::MENU);
+  }
 
+  static void UpdateMenu(GameData* data){
 
+    // game.cpp (i UpdateMenu, före if-satsen)
+    if(KeyPressed(&data->input, SDL_SCANCODE_RETURN)) std::cout << "Enter i menyn" << std::endl;
+
+    if(KeyPressed(&data->input, SDL_SCANCODE_RETURN)) RestartGame(data);   // Enter startar nytt spel (Esc stänger spelet)
+  }
+
+  // Gäller både GAME_OVER och VICTORY
+  static void UpdateEndScreen(GameData* data){
+    if(KeyPressed(&data->input, SDL_SCANCODE_R))      RestartGame(data);                 // R börjar om direkt
+    if(KeyPressed(&data->input, SDL_SCANCODE_RETURN)) SetPhase(data, GamePhase::MENU);   // Enter tillbaka till menyn
+  }
+
+  static void UpdateGameplay(GameData* data, float dt, float mx, float my, bool mouseDown, bool mousePressedNow, bool mouseReleasedNow){
 //TEST
 #ifdef _DEBUG   // TEST-TOOLS
     if(KeyPressed(&data->input, SDL_SCANCODE_B)) OpenShop(data);               // öppnar butiken direkt
     if(KeyPressed(&data->input, SDL_SCANCODE_N)) OnLevelCleared(data);         // simulerar en klarad nivå
 #endif
 
-
-    //EFFECTS
-    UpdateParticles(data, dt);
-    if(data->jackpotTimer > 0) data->jackpotTimer -= dt;
-
-    //FLIP
-    UpdateFlip(&data->cardFlip, dt);
-
-     // mouse position
-         float mx, my;
-         SDL_MouseButtonFlags flags = SDL_GetMouseState(&mx, &my);
-
-         bool mouseDown          = (flags & SDL_BUTTON_LMASK) !=0;
-         bool mousePressedNow    = mouseDown && !data->prevMouseDown;
-         bool mouseReleasedNow   = !mouseDown && data->prevMouseDown;
-         data->prevMouseDown     = mouseDown;   //spara till nästa frame
-
-    if(data->phase == GamePhase::GAME_OVER){
-        if(KeyPressed(&data->input, SDL_SCANCODE_R)) RestartGame(data);   // R börjar om
-        return;
-    }
-
-
-        if(data->timeToGoToTheShop == false){
-            for(int i = 0; i < data->buttonCount; i++){
-                UpdateButton(&data->buttons[i], data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
-            }
+    if(data->timeToGoToTheShop == false){
+        for(int i = 0; i < data->buttonCount; i++){
+            UpdateButton(&data->buttons[i], data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
         }
+    }
 
     UpdatePanelButtons(data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
     if(!data->betLocked) UpdateBetSlider(data, mx, my, mouseDown, mousePressedNow, mouseReleasedNow);
@@ -340,7 +349,6 @@ void ApplyTrickOutcome(GameData* data, const TrickOutcome& t){
     Button* placeBet = &data->mainPanel->tokenBox.place_bet;
     if(!data->timeToGoToTheShop && mouseReleasedNow && IsHoveredOver(placeBet, mx, my)) PlaceBet(data);
     if(!data->timeToGoToTheShop && KeyPressed(&data->input, SDL_SCANCODE_RETURN)) PlaceBet(data);
-
 
     // Duellen: tangent 1-5 eller klick väljer kort, P spelar, D kastar
     if(!shopWasOpen && data->timeToGoToTheShop == false && data->phase == GamePhase::GAMEPLAY){
@@ -361,54 +369,80 @@ void ApplyTrickOutcome(GameData* data, const TrickOutcome& t){
         }
     }
     data->pendingGuess = 0;   // den gamla gissningen används inte längre
-
   }
 
-   void Draw(GameData* data, SDL_Renderer* renderer){
-     DEV::PreDraw(data->imGui_context);
-     SDL_SetRenderDrawColor(renderer, 155, 155, 155, 255);
-     SDL_RenderClear(renderer);
+  void Update(GameData* data, float dt){
+    //EFFECTS
+    UpdateParticles(data, dt);
+    if(data->jackpotTimer > 0) data->jackpotTimer -= dt;
 
+    //FLIP
+    UpdateFlip(&data->cardFlip, dt);
 
-    
-    SDL_FRect card_pos3 {16, 256, 200, 300};
-    SDL_FRect card_pos {1125, 75, 300, 400};
-    SDL_FRect card_pos2 {1200, 40, 500, 500};
-    //SDL_FRect card_pos4 {0, 0, 1920, 1080};
-    SDL_FRect card_pos5 {0, 0, 1920, 1080};
-    SDL_FRect card_pos6 {0, 0, 1920, 1080};
+    // mouse position
+    float mx, my;
+    SDL_MouseButtonFlags flags = SDL_GetMouseState(&mx, &my);
 
+    bool mouseDown          = (flags & SDL_BUTTON_LMASK) !=0;
+    bool mousePressedNow    = mouseDown && !data->prevMouseDown;
+    bool mouseReleasedNow   = !mouseDown && data->prevMouseDown;
+    data->prevMouseDown     = mouseDown;   //spara till nästa frame
 
-RenderMainPanel(data->mainPanel, data, renderer, &data->font, &data->camera);
+    data->phaseTimer += dt;
 
-DrawHands(data, renderer);
+    switch(data->phase){
+        case GamePhase::INTRO:     UpdateIntro(data, mousePressedNow); break;
+        case GamePhase::MENU:      UpdateMenu(data); break;
+        case GamePhase::GAMEPLAY:  UpdateGameplay(data, dt, mx, my, mouseDown, mousePressedNow, mouseReleasedNow); break;
+        case GamePhase::SHOP:      break;   // butiken styrs än så länge av timeToGoToTheShop inne i GAMEPLAY
+        case GamePhase::VICTORY:
+        case GamePhase::GAME_OVER: UpdateEndScreen(data); break;
+    }
+  }
 
+  // ---------- Draw per fas ----------
 
-if(data->timeToGoToTheShop == false) DrawBetSlider(data, renderer);
+  static void DrawIntro(GameData* data, SDL_Renderer* renderer){
+    SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
+    SDL_RenderClear(renderer);
+    RenderText(&data->font, "MISFORTUNE", renderer, nullptr, 960.0f, 450.0f, Alignment::Centered);
+    if(fmodf(data->phaseTimer, 1.0f) < 0.6f){      // blinkande hjälptext
+        RenderText(&data->font, "Press ENTER", renderer, nullptr, 960.0f, 600.0f, Alignment::Centered);
+    }
+  }
 
-//if(data->higherOrLower != 0)
-//        SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)(data->higherOrLower), data->spriteBuffer)->texture, NULL, &data->mainPanel->gamePanel.result_rect);
+  static void DrawMenu(GameData* data, SDL_Renderer* renderer){
+    SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
+    SDL_RenderClear(renderer);
+    SDL_FRect fullScreen {0, 0, 1920, 1080};
+    // Menybilden: byt namnet till rätt SPRITE_ID och ta bort kommentaren när du kollat namnet
+    SDL_RenderTexture(renderer, GetSprite(SPRITE_ID::MenueScreen, data->spriteBuffer)->texture, NULL, &fullScreen);
+    (void)fullScreen;
+    RenderText(&data->font, "MISFORTUNE",         renderer, nullptr, 960.0f, 250.0f, Alignment::Centered);
+    RenderText(&data->font, "ENTER - Start game", renderer, nullptr, 960.0f, 500.0f, Alignment::Centered);
+    RenderText(&data->font, "ESC - Quit",         renderer, nullptr, 960.0f, 600.0f, Alignment::Centered);
+  }
 
+  static void DrawGameplay(GameData* data, SDL_Renderer* renderer){
+    SDL_SetRenderDrawColor(renderer, 155, 155, 155, 255);
+    SDL_RenderClear(renderer);
+
+    RenderMainPanel(data->mainPanel, data, renderer, &data->font, &data->camera);
+
+    DrawHands(data, renderer);
+
+    if(data->timeToGoToTheShop == false) DrawBetSlider(data, renderer);
+
+    //if(data->higherOrLower != 0)
+    //        SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)(data->higherOrLower), data->spriteBuffer)->texture, NULL, &data->mainPanel->gamePanel.result_rect);
 
     //EFFECTS
     DrawParticles(data, renderer);
-        if(data->jackpotTimer > 0 && fmodf(data->jackpotTimer, 0.3f) > 0.15f){
-            SDL_FRect jackpotPos {560, 400, 800, 200};
-            SDL_RenderTexture(renderer, GetSprite(SPRITE_ID::Jackpot, data->spriteBuffer)->texture, NULL, &jackpotPos);
-        }
+    if(data->jackpotTimer > 0 && fmodf(data->jackpotTimer, 0.3f) > 0.15f){
+        SDL_FRect jackpotPos {560, 400, 800, 200};
+        SDL_RenderTexture(renderer, GetSprite(SPRITE_ID::Jackpot, data->spriteBuffer)->texture, NULL, &jackpotPos);
+    }
 
-/*
-    if (data->scripAmount <= 0 || data->roundIndex == 51)
-    {
-       SDL_RenderTexture(renderer, GetSprite((SPRITE_ID::GameOverScreen), data->spriteBuffer)->texture, NULL, &card_pos5); 
-    }
-    if (data->luckyTokenAmount >= data->quotaOfTokensRequiredToWin)
-    {
-       SDL_RenderTexture(renderer, GetSprite((SPRITE_ID::VictoryScreen), data->spriteBuffer)->texture, NULL, &card_pos6); 
-    }
-    
-*/
-    
     for(int i = 0; i<data->buttonCount; i++){
         Button* b = &data-> buttons[i];
         if(!b->is_active) continue;
@@ -425,17 +459,35 @@ if(data->timeToGoToTheShop == false) DrawBetSlider(data, renderer);
     //DrawOwnedPerks(data, renderer);
     DrawShop(data, renderer);
     DrawTrinketTooltip(data, renderer);
+  }
 
-    if(data->phase == GamePhase::GAME_OVER){
-        SDL_RenderTexture(renderer, GetSprite(SPRITE_ID::GameOverScreen, data->spriteBuffer)->texture, NULL, &card_pos5);
+  static void DrawEndScreen(GameData* data, SDL_Renderer* renderer, SPRITE_ID screen){
+    SDL_FRect fullScreen {0, 0, 1920, 1080};
+    SDL_RenderTexture(renderer, GetSprite(screen, data->spriteBuffer)->texture, NULL, &fullScreen);
+    RenderText(&data->font, "R - Restart     ENTER - Menu", renderer, nullptr, 960.0f, 980.0f, Alignment::Centered);
+  }
+
+  void Draw(GameData* data, SDL_Renderer* renderer){
+    DEV::PreDraw(data->imGui_context);
+
+
+
+
+
+
+
+    switch(data->phase){
+        case GamePhase::INTRO:     DrawIntro(data, renderer); break;
+        case GamePhase::MENU:      DrawMenu(data, renderer); break;
+        case GamePhase::GAMEPLAY:
+        case GamePhase::SHOP:      DrawGameplay(data, renderer); break;
+        case GamePhase::VICTORY:   DrawGameplay(data, renderer); DrawEndScreen(data, renderer, SPRITE_ID::VictoryScreen); break;
+        case GamePhase::GAME_OVER: DrawGameplay(data, renderer); DrawEndScreen(data, renderer, SPRITE_ID::GameOverScreen); break;
     }
 
     DEV::Draw(data, renderer);
     SDL_RenderPresent(renderer);
-
   }
-
-
 
   void OnQuit(SDL_Renderer* renderer){
     SDL_DestroyRenderer(renderer);
