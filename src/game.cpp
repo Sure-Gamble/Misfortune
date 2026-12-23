@@ -99,6 +99,7 @@ extern "C" {
     AssetManagement::LoadAllSFX(&data->audio);
     AssetManagement::LoadAllSprites(data->spriteBuffer, renderer);
     AssetManagement::LoadFont(renderer, "assets/fonts/Bernard MT Condensed Regular.ttf", &data->font, 48);
+    AssetManagement::LoadFont(renderer, "assets/fonts/ByteBounce.ttf", &data->menuFont, 48);
     InitializeLayout(data->mainPanel, data);
     data->imGui_context = ImGui::GetCurrentContext();
 
@@ -456,14 +457,14 @@ void ApplyTrickOutcome(GameData* data, const TrickOutcome& t){
   static void DrawMenu(GameData* data, SDL_Renderer* renderer){
     SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
     SDL_RenderClear(renderer);
+
     SDL_FRect fullScreen {0, 0, 1920, 1080};
-    // Menybilden: byt namnet till rätt SPRITE_ID och ta bort kommentaren när du kollat namnet
-    // SDL_RenderTexture(renderer, GetSprite(SPRITE_ID::MenueScreen, data->spriteBuffer)->texture, NULL, &fullScreen);
-    (void)fullScreen;
-    RenderText(&data->font, "MISFORTUNE",         renderer, nullptr, 960.0f, 250.0f, Alignment::Centered);
-    RenderText(&data->font, "ENTER - Start game", renderer, nullptr, 960.0f, 500.0f, Alignment::Centered);
-    RenderText(&data->font, "ESC - Quit",         renderer, nullptr, 960.0f, 600.0f, Alignment::Centered);
+    SDL_RenderTexture(renderer, GetSprite(SPRITE_ID::MenueScreen, data->spriteBuffer)->texture, NULL, &fullScreen);
+
+    RenderText(&data->menuFont, "ENTER - Start game", renderer, nullptr, 960.0f, 500.0f, Alignment::Centered);
+    RenderText(&data->menuFont, "ESC - Quit",         renderer, nullptr, 960.0f, 600.0f, Alignment::Centered);
   }
+
 
   static void DrawRoundBanner(GameData* data, SDL_Renderer* renderer){
     if(data->roundBannerTimer <= 0.0f) return;
