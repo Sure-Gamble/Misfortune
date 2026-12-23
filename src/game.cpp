@@ -37,6 +37,18 @@ using namespace Memory;
 static const int HANDS_PER_LEVEL  = 3;    // händer per bana
 static const int START_SCRIP      = 100;  // scrip vid start av varje bana
 static const int TOKENS_PER_LEVEL = 10;   // lucky tokens att handla för efter varje klarad bana
+static const float ROUND_BANNER_SECONDS = 2.0f;    // hur länge rundtexten visas
+static const float ROUND_BANNER_FADE    = 0.5f;    // så länge tonas den ut i slutet
+
+static const float PHASE_HINT_X     = 960.0f;   // mitten av texten, x
+static const float PHASE_HINT_Y     = 540.0f;   // mitten av texten, y. Justera efter din layout
+static const float PHASE_HINT_SCALE = 1.0f;     // storlek på texten
+static const float PLAY_HINT_SECONDS = 2.0f;    // hur länge "Play a card" visas
+static const float PLAY_HINT_FADE    = 0.5f;    // så länge tonas den ut i slutet
+static const float LEVEL_RESULT_SECONDS = 2.5f;   // hur länge YouWin/YouLoose visas
+static const float LEVEL_RESULT_FADE    = 0.5f;   // så länge tonas texten ut i slutet
+static const float HAND_END_PAUSE_SECONDS = 2.0f;   // paus efter handens sista stick, så texten hinner läsas
+static const float RESULT_TEXT_SCALE      = 0.6f;   // storlek på YouWin/YouLoose, justera efter kortens storlek
 
 static int ScripGoalForLevel(int level){  // bana 1 = 300, bana 2 = 500, bana 3 = 700 ...
     return 300 + 200 * (level - 1);
@@ -67,8 +79,9 @@ void OnCorrectGuess(GameData* data, const Card& card){
     data->tricksWon++;
     data->threeCorrectGuessesInARow++;
 
-    SpawnBurst(data, 960, 275, 40);               // explosion från kortets mitt
-    PerksOnCorrectGuess(data, 0, card);           // perkbonus samlas till slutet av handen
+    SDL_FRect r = data->mainPanel->player_show_rect;          // ditt utspelade kort
+    SpawnBurst(data, r.x + r.w / 2.0f, r.y + r.h / 2.0f, 40); // explosion från kortets mitt
+    PerksOnCorrectGuess(data, 0, card);                       // perkbonus samlas till slutet av handen
 }
 
 void OnInCorrectGuess(GameData* data){
@@ -110,6 +123,10 @@ extern "C" {
     data->higherOrLower = 0;        //start value
     data->pendingGuess = 0;
     data->trickPauseTimer = 0.0f;
+    data->roundBannerTimer = 0.0f;
+    data->playHintTimer = 0.0f;
+    data->levelResult = 0;
+    data->levelResultTimer = 0.0f;
     data->jackpotTimer = 0;     //EFFECTS
     for(int i = 0; i < GameData::MAX_PARTICLES; i++) data->particles[i].active = false;    //EFFECTS
 
@@ -223,9 +240,11 @@ static void StartLevel(GameData* data){
     if(data->scripAmountBetted > data->scripAmount) data->scripAmountBetted = data->scripAmount;
     data->scripGoal = ScripGoalForLevel(data->levelIndex);
     SetPhase(data, GamePhase::GAMEPLAY);       // INTE intro: det är här spelet startar efter menyn
+    data->roundBannerTimer = ROUND_BANNER_SECONDS;      // visa vilken runda det är
     ShuffleDeck(data);
     data->deckIndex = 0;
     data->trickPauseTimer = 0.0f;
+    data->playHintTimer = 0.0f;
     DealHands(data);
 }
 
@@ -243,15 +262,17 @@ static void GameOver(GameData* data){
 // Anropas när sista stickets paus är slut och handen är betald.
 static void OnHandFinished(GameData* data){
     data->handsPlayedThisLevel++;
-    if(data->scripAmount <= 0){ GameOver(data); return; }            // slut på scrip: förlorat direkt
 
-    if(data->handsPlayedThisLevel >= HANDS_PER_LEVEL){               // sista handen på banan
-        if(data->scripAmount >= data->scripGoal) OnLevelCleared(data);
-        else GameOver(data);
+    bool outOfScrip  = (data->scripAmount <= 0);                         // slut på scrip: förlorat direkt
+    bool lastHand    = (data->handsPlayedThisLevel >= HANDS_PER_LEVEL);  // sista handen på banan
+    if(outOfScrip || lastHand){
+        bool won = !outOfScrip && data->scripAmount >= data->scripGoal;
+        data->levelResult = won ? 1 : 2;                                 // texten visas, sedan går spelet vidare i UpdateGameplay
+        data->levelResultTimer = LEVEL_RESULT_SECONDS;
         return;
     }
 
-    int needed = (data->HAND_SIZE + 3) * (1 + data->opponentCountNext);   // ny hand, med plats för 3 kast var
+    int needed = (data->HAND_SIZE + 3) * (1 + data->opponentCountNext);  // ny hand, med plats för 3 kast var
     if(data->deckIndex + needed > data->DECK_SIZE){
         ShuffleDeck(data);
         data->deckIndex = 0;
@@ -326,6 +347,27 @@ void ApplyTrickOutcome(GameData* data, const TrickOutcome& t){
   }
 
   static void UpdateGameplay(GameData* data, float dt, float mx, float my, bool mouseDown, bool mousePressedNow, bool mouseReleasedNow){
+    if(data->roundBannerTimer > 0.0f) data->roundBannerTimer -= dt;
+    GameplayPhase newPhase = GetGameplayPhase(data);
+    if(newPhase == GameplayPhase::PLAY && data->gameplayPhase != GameplayPhase::PLAY) data->playHintTimer = PLAY_HINT_SECONDS;
+    data->gameplayPhase = newPhase;
+    if(data->playHintTimer > 0.0f) data->playHintTimer -= dt;
+
+        // Banan är slut: visa resultatet en stund, sedan butik eller game over
+    if(data->levelResult != 0){
+        UpdatePanelValues(data);
+        data->levelResultTimer -= dt;
+        if(data->levelResultTimer <= 0.0f){
+            bool won = (data->levelResult == 1);
+            data->levelResult = 0;
+            data->levelResultTimer = 0.0f;
+            if(won) OnLevelCleared(data);
+            else    GameOver(data);
+        }
+        return;                                      // ingen inmatning medan resultatet visas
+    }
+
+
 //TEST
 #ifdef _DEBUG   // TEST-TOOLS
     if(KeyPressed(&data->input, SDL_SCANCODE_B)) OpenShop(data);               // öppnar butiken direkt
@@ -365,7 +407,7 @@ void ApplyTrickOutcome(GameData* data, const TrickOutcome& t){
             int tricksBefore = data->tricksPlayed;
             TrickOutcome outcome = HandleCardInput(data, mx, my, mousePressedNow);
             ApplyTrickOutcome(data, outcome);
-            if(data->tricksPlayed != tricksBefore) data->trickPauseTimer = TRICK_PAUSE_SECONDS;
+            if(data->tricksPlayed != tricksBefore) data->trickPauseTimer = HandsAreEmpty(data) ? HAND_END_PAUSE_SECONDS : TRICK_PAUSE_SECONDS;
         }
     }
     data->pendingGuess = 0;   // den gamla gissningen används inte längre
@@ -416,19 +458,92 @@ void ApplyTrickOutcome(GameData* data, const TrickOutcome& t){
     SDL_RenderClear(renderer);
     SDL_FRect fullScreen {0, 0, 1920, 1080};
     // Menybilden: byt namnet till rätt SPRITE_ID och ta bort kommentaren när du kollat namnet
-    SDL_RenderTexture(renderer, GetSprite(SPRITE_ID::MenueScreen, data->spriteBuffer)->texture, NULL, &fullScreen);
+    // SDL_RenderTexture(renderer, GetSprite(SPRITE_ID::MenueScreen, data->spriteBuffer)->texture, NULL, &fullScreen);
     (void)fullScreen;
     RenderText(&data->font, "MISFORTUNE",         renderer, nullptr, 960.0f, 250.0f, Alignment::Centered);
     RenderText(&data->font, "ENTER - Start game", renderer, nullptr, 960.0f, 500.0f, Alignment::Centered);
     RenderText(&data->font, "ESC - Quit",         renderer, nullptr, 960.0f, 600.0f, Alignment::Centered);
   }
 
+  static void DrawRoundBanner(GameData* data, SDL_Renderer* renderer){
+    if(data->roundBannerTimer <= 0.0f) return;
+
+    float alpha = data->roundBannerTimer / ROUND_BANNER_FADE;     // 1 tills de sista 0,5 sekunderna
+    if(alpha > 1.0f) alpha = 1.0f;
+
+    int level = data->levelIndex;
+    if(level >= 1 && level <= 9){
+        Sprite* s = GetSprite((SPRITE_ID)((int)SPRITE_ID::Level_1 + (level - 1)), data->spriteBuffer);
+        float scale = 1.0f;                                       // ändra om bilden är för stor eller liten
+        SDL_FRect r { 960.0f - s->width * scale / 2.0f, 540.0f - s->height * scale / 2.0f, s->width * scale, s->height * scale };
+        SDL_SetTextureAlphaMod(s->texture, (Uint8)(255 * alpha));
+        SDL_RenderTexture(renderer, s->texture, NULL, &r);
+        SDL_SetTextureAlphaMod(s->texture, 255);                  // nollställ, texturen kan delas
+    }
+    else{
+        char text[32];
+        snprintf(text, sizeof(text), "Round %d", level);
+        RenderText(&data->font, text, renderer, nullptr, 960.0f, 500.0f, Alignment::Centered);
+    }
+  }
+
+
+  static void DrawPhaseHint(GameData* data, SDL_Renderer* renderer){
+    if(data->timeToGoToTheShop || data->roundBannerTimer > 0.0f || data->trickPauseTimer > 0.0f) return;
+
+    SPRITE_ID id;
+    float alpha = 1.0f;
+    switch(GetGameplayPhase(data)){
+        case GameplayPhase::DISCARD: id = SPRITE_ID::DiscardCard; break;
+        case GameplayPhase::BET:     id = SPRITE_ID::PlaceBet;    break;
+        case GameplayPhase::PLAY:
+            if(data->playHintTimer <= 0.0f) return;               // texten har tonat ut
+            alpha = data->playHintTimer / PLAY_HINT_FADE;
+            if(alpha > 1.0f) alpha = 1.0f;
+            id = SPRITE_ID::PlayCard;
+            break;
+        default: return;                                          // RESOLVE: ingen text
+    }
+
+    Sprite* s = GetSprite(id, data->spriteBuffer);
+    float w = s->width  * PHASE_HINT_SCALE;
+    float h = s->height * PHASE_HINT_SCALE;
+    SDL_FRect r { PHASE_HINT_X - w / 2.0f, PHASE_HINT_Y - h / 2.0f, w, h };
+    SDL_SetTextureAlphaMod(s->texture, (Uint8)(255 * alpha));
+    SDL_RenderTexture(renderer, s->texture, NULL, &r);
+    SDL_SetTextureAlphaMod(s->texture, 255);                      // nollställ, texturen kan delas
+  }
+
+
+  // YouWin på ditt kort om du tog handens sista stick, annars YouLoose på vinnande motståndarens kort
+  static void DrawHandResult(GameData* data, SDL_Renderer* renderer){
+    if(!HandsAreEmpty(data)) return;                          // bara efter handens sista stick
+    float t = (data->levelResult != 0) ? data->levelResultTimer : data->trickPauseTimer;
+    if(t <= 0.0f) return;
+
+    float alpha = t / LEVEL_RESULT_FADE;                      // 1 tills de sista 0,5 sekunderna
+    if(alpha > 1.0f) alpha = 1.0f;
+
+    bool playerWon = (data->lastTrickWinner < 0);
+    SDL_FRect card = playerWon ? data->mainPanel->player_show_rect
+                               : GetOpponentShowRect(data, data->lastTrickWinner);
+
+    Sprite* s = GetSprite(playerWon ? SPRITE_ID::YouWin : SPRITE_ID::YouLoose, data->spriteBuffer);
+    float w = s->width  * RESULT_TEXT_SCALE;
+    float h = s->height * RESULT_TEXT_SCALE;
+    SDL_FRect r { card.x + card.w / 2.0f - w / 2.0f, card.y + card.h / 2.0f - h / 2.0f, w, h };   // mitt på kortet
+    SDL_SetTextureAlphaMod(s->texture, (Uint8)(255 * alpha));
+    SDL_RenderTexture(renderer, s->texture, NULL, &r);
+    SDL_SetTextureAlphaMod(s->texture, 255);                  // nollställ, texturen kan delas
+  }
+
+
+
   static void DrawGameplay(GameData* data, SDL_Renderer* renderer){
     SDL_SetRenderDrawColor(renderer, 155, 155, 155, 255);
     SDL_RenderClear(renderer);
 
     RenderMainPanel(data->mainPanel, data, renderer, &data->font, &data->camera);
-
     DrawHands(data, renderer);
 
     if(data->timeToGoToTheShop == false) DrawBetSlider(data, renderer);
@@ -456,6 +571,10 @@ void ApplyTrickOutcome(GameData* data, const TrickOutcome& t){
         SDL_RenderTexture(renderer, s->texture, &src, &b->rect);
     }
 
+    DrawRoundBanner(data, renderer);
+    
+    DrawPhaseHint(data, renderer);
+    DrawHandResult(data, renderer);
     //DrawOwnedPerks(data, renderer);
     DrawShop(data, renderer);
     DrawTrinketTooltip(data, renderer);

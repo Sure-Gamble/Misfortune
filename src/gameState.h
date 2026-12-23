@@ -152,9 +152,14 @@ struct GameData {
   bool lastTrickWon;        // vann spelaren det senaste sticket
   int  perkBonusThisHand;   // perkbonusar som betalas ut i slutet av handen
   float trickPauseTimer;    // sekunder kvar av pausen efter ett stick, 0 = ingen paus
-  
+
   int handsPlayedThisLevel;   // antal avslutade händer på nuvarande bana
   int scripGoal;              // scrip du ska ha efter sista handen för att klara banan
+  float roundBannerTimer;     // sekunder kvar som banderollen visas, 0 = den syns inte
+  float playHintTimer;        // sekunder kvar som "Play a card" visas, 0 = den syns inte
+  int   levelResult;          // 0 = inget resultat visas, 1 = banan klarad, 2 = banan förlorad
+  float levelResultTimer;     // sekunder kvar som resultattexten visas
+  int lastTrickWinner;        // vem som tog senaste sticket: -1 = spelaren, 0-2 = motståndare
 
   BetSlider betSlider;
 

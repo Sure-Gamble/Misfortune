@@ -146,7 +146,7 @@ enum class SPRITE_ID{
   TestPerk10,
   TestPerk11,
   TestPerk12,
-/*
+
   Level_1,
   Level_2,
   Level_3,
@@ -155,8 +155,14 @@ enum class SPRITE_ID{
   Level_6,
   Level_7,
   Level_8,
-  Level_9
-*/
+  Level_9,
+
+  DiscardCard,
+  PlaceBet,
+  PlayCard,
+  YouWin,
+  YouLoose
+
 };
 
 const int NOT_SET = -1;

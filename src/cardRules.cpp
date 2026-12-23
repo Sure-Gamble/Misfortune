@@ -62,6 +62,7 @@ void DealHands(GameData* data){
     data->tricksWon = 0;
     data->lastTrickWon = false;
     data->perkBonusThisHand = 0;
+    data->lastTrickWinner = -1;
 }
 
 // Byter antal motståndare. Delar ut en ny hand direkt om leken räcker, annars gäller det från nästa hand.
@@ -92,6 +93,13 @@ bool HandsAreEmpty(const GameData* data){
 }
 
 
+// Vilken fas handen är i. Räknas ut från spelets tillstånd.
+GameplayPhase GetGameplayPhase(const GameData* data){
+    if(HandsAreEmpty(data)) return GameplayPhase::RESOLVE;
+    if(data->betLocked || data->tricksPlayed > 0) return GameplayPhase::PLAY;
+    if(data->amountOfDiscards < MAX_DISCARDS) return GameplayPhase::DISCARD;
+    return GameplayPhase::BET;
+}
 
 
 // Motståndare o svarar på ledarkortet p. Samma färg (högre, lika, lägre), sedan annan färg (lägre, lika, högre).
@@ -180,6 +188,8 @@ static TrickOutcome DiscardOrPlay(GameData* data, bool play){
         for(int o = 0; o < n; ++o){
             if(played[o].suit == leadCard.suit && played[o].rank > bestRank){ bestSeat = 1 + o; bestRank = played[o].rank; }
         }
+
+        data->lastTrickWinner = bestSeat - 1;      // -1 = spelaren, annars motståndarens nummer
 
         data->playersPlayedCard = chosen.cardImageNumber;
         for(int o = 0; o < n; ++o) data->opponentsPlayedCard[o] = played[o].cardImageNumber;
@@ -313,15 +323,14 @@ static SDL_FRect GetOpponentCardRect(const GameData* data, int opp, int i){
     return seats[opp][i];
 }
 
-// Var motståndarens utspelade kort ligger på bordet. Motståndare 1 och 2 placeras till vänster/höger om spelarens kort.
-static SDL_FRect GetOpponentShowRect(const GameData* data, int opp){
+// Var motståndarens utspelade kort ligger: 0 = uppe (cpu_2), 1 = vänster (cpu_1), 2 = höger (cpu_3)
+SDL_FRect GetOpponentShowRect(const GameData* data, int opp){
     const MainPanel* p = data->mainPanel;
-    if(opp == 0) return p->cpu_2_show_rect;
-    SDL_FRect pr = p->player_show_rect;
-    SDL_FRect tr = p->cpu_2_show_rect;
-    float midY = (pr.y + tr.y) / 2.0f;
-    float dx   = pr.w * 1.2f;
-    return SDL_FRect{ (opp == 1) ? pr.x - dx : pr.x + dx, midY, pr.w, pr.h };
+    switch(opp){
+        case 0:  return p->cpu_2_show_rect;
+        case 1:  return p->cpu_1_show_rect;
+        default: return p->cpu_3_show_rect;
+    }
 }
 
 void DrawHands(GameData* data, SDL_Renderer* renderer){
