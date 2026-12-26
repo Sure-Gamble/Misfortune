@@ -1,6 +1,7 @@
 //perks.h
 
 #pragma once
+#pragma pack(push, 8)
 #include <string>
 
 struct Perks
@@ -9,3 +10,5 @@ struct Perks
 	std::string name;
 	bool isActiveForPlayer;
 };
+
+#pragma pack(pop)

@@ -1,4 +1,5 @@
 #pragma once
+#pragma pack(push, 8)
 
 struct Card{
 	int rank;
@@ -7,5 +8,7 @@ struct Card{
 	bool isAce;
 	int cardImageNumber;   // sprite-numret för kortets bild
 };
+
+#pragma pack(pop)
 
 void ShuffleDeck(Card* cards[52]);

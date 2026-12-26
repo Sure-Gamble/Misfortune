@@ -1,4 +1,5 @@
 #pragma once
+#pragma pack(push, 8)
 #include "SDL3/SDL_rect.h"
 #include "fontLibrary.h"
 #include "rendering.h"
@@ -28,7 +29,10 @@ enum class ButtonType {
   COIN_SLOT,
   CONVERT,
 */
+  NEXT_ROUND,
+  REROLL,
   CONFIRM_BET,
+  BUY,
   RESET,
   QUIT
 };
@@ -50,6 +54,8 @@ struct Button {
   ButtonState state = ButtonState::NEUTRAL;
   bool armed = false;  //true om tryckt
 };
+
+#pragma pack(pop)
 
 
 void PressButton(Button* button, GameData* data);

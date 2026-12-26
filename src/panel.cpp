@@ -16,6 +16,12 @@ namespace PanelLayouts{
     constexpr NormalizedRect WON_HANDS = {0.0465f, 0.8399f, 0.1897f, 0.0948f};
     constexpr NormalizedRect COUNTER = {0.8008f, 0.7815f, 0.1361f, 0.1299f};
     constexpr NormalizedRect DRAWER = {1.1010f, 0.7224f, 0.2707f, 0.2725f};
+    ////
+    constexpr NormalizedRect SHOP_SCREEN = {0.0f, 0.0f, 1.0f, 1.0f};
+    constexpr NormalizedRect ITEM_BOX_1 = {0.1219f, 0.3061f, 0.5228f, 0.1520f};
+    constexpr NormalizedRect ITEM_BOX_2 = {0.1219f, 0.4682f, 0.5228f, 0.1520f};
+    constexpr NormalizedRect ITEM_BOX_3 = {0.1219f, 0.6319f, 0.5228f, 0.1520f};
+
 }
 namespace ElementLayout{
     // DECK
@@ -83,6 +89,29 @@ namespace ElementLayout{
     constexpr NormalizedRect DRAWER_ACTIVE = {0.7700f, 0.7372f, 0.2307f, 0.2525f};
     constexpr NormalizedRect DRAWER_BUTTON = {0.9719f, 0.7992f, 0.0330f, 0.1255f};
     constexpr NormalizedRect DRAWER_BUTTON_OPEN = {0.7363f, 0.8002f, 0.0340f, 0.1255f};
+    ////
+    // SHOP_SCREEN
+    constexpr NormalizedRect SCRIP_TOTAL = {0.3262f, 0.2145f, 0.0371f, 0.0435f};
+    constexpr NormalizedRect REROLL_COST = {0.4636f, 0.8128f, 0.0188f, 0.0286f};
+    constexpr NormalizedRect REROLL = {0.7644f, 0.0585f, 0.2059f, 0.1177f};
+    constexpr NormalizedRect NEXT_ROUND = {0.7640f, 0.2033f, 0.2059f, 0.1197f};
+    constexpr NormalizedRect TICKET_OUT = {0.8124f, 0.5843f, 0.1262f, 0.0828f};
+    constexpr NormalizedRect TRINKET_OUT = {0.8419f, 0.8042f, 0.0735f, 0.1132f};
+    // ITEM_1
+    constexpr NormalizedRect IMAGE_1 = {0.0146f, 0.0975f, 0.1149f, 0.6992f};
+    constexpr NormalizedRect DESCRIPTION_1 = {0.1556f, 0.0975f, 0.6424f, 0.7945f};
+    constexpr NormalizedRect BUY_1 = {0.8555f, 0.2881f, 0.1045f, 0.2860f};
+
+    // ITEM_2
+    constexpr NormalizedRect IMAGE_2 = {0.0146f, 0.0975f, 0.1149f, 0.6992f};
+    constexpr NormalizedRect DESCRIPTION_2 = {0.1556f, 0.0975f, 0.6424f, 0.7945f};
+    constexpr NormalizedRect BUY_2 = {0.8555f, 0.2881f, 0.1045f, 0.2860f};
+
+    // ITEM_3
+    constexpr NormalizedRect IMAGE_3 = {0.0146f, 0.0975f, 0.1149f, 0.6992f};
+    constexpr NormalizedRect DESCRIPTION_3 = {0.1556f, 0.0975f, 0.6424f, 0.7945f};
+    constexpr NormalizedRect BUY_3 = {0.8555f, 0.2881f, 0.1045f, 0.2860f};
+
 }
 
 namespace Colors{
@@ -494,3 +523,122 @@ void DebugDrawButtons(Button* const buttons[], int buttonCount, SDL_Renderer* re
     }
 }
 */
+
+
+void InitializeItemBox_1(ItemBox_1* itemBox_1, GameData* data, FontAtlas* font){
+    SDL_FRect parent = itemBox_1->rect;
+
+    itemBox_1->image_1 = GetSprite(SPRITE_ID::Placeholder_grey, data->spriteBuffer);
+    itemBox_1->image_1_rect = GetElementRect(parent, ElementLayout::IMAGE_1);
+
+    itemBox_1->description_1.box = GetElementRect(parent, ElementLayout::DESCRIPTION_1);
+    ValueBox_INIT(&itemBox_1->description_1);
+
+    SetupButton (&itemBox_1->buy_1, ButtonType::BUY, data->spriteBuffer, GetElementRect(parent, ElementLayout::BUY_1), Alignment::Centered);
+
+}
+void RenderItemBox_1(ItemBox_1* itemBox_1, GameData* data, SDL_Renderer* renderer, FontAtlas* font_matrix, Camera* camera){
+    SDL_RenderTexture(renderer, itemBox_1->image_1->texture, nullptr, &itemBox_1->image_1_rect);
+    ValueBox_Display(&itemBox_1->description_1, renderer, font_matrix, Colors::brown_1, camera);
+    RenderButton(&itemBox_1->buy_1, false, renderer);
+}
+
+void InitializeItemBox_2(ItemBox_2* itemBox_2, GameData* data, FontAtlas* font){
+    SDL_FRect parent = itemBox_2->rect;
+
+    itemBox_2->image_2 = GetSprite(SPRITE_ID::Placeholder_grey, data->spriteBuffer);
+    itemBox_2->image_2_rect = GetElementRect(parent, ElementLayout::IMAGE_2);
+
+    itemBox_2->description_2.box = GetElementRect(parent, ElementLayout::DESCRIPTION_2);
+    ValueBox_INIT(&itemBox_2->description_2);
+
+    SetupButton (&itemBox_2->buy_2, ButtonType::BUY, data->spriteBuffer, GetElementRect(parent, ElementLayout::BUY_2), Alignment::Centered);
+
+}
+void RenderItemBox_2(ItemBox_2* itemBox_2, GameData* data, SDL_Renderer* renderer, FontAtlas* font_matrix, Camera* camera){
+    SDL_RenderTexture(renderer, itemBox_2->image_2->texture, nullptr, &itemBox_2->image_2_rect);
+    ValueBox_Display(&itemBox_2->description_2, renderer, font_matrix, Colors::brown_1, camera);
+    RenderButton(&itemBox_2->buy_2, false, renderer);
+}
+
+void InitializeItemBox_3(ItemBox_3* itemBox_3, GameData* data, FontAtlas* font){
+    SDL_FRect parent = itemBox_3->rect;
+
+    itemBox_3->image_3 = GetSprite(SPRITE_ID::Placeholder_grey, data->spriteBuffer);
+    itemBox_3->image_3_rect = GetElementRect(parent, ElementLayout::IMAGE_3);
+
+    itemBox_3->description_3.box = GetElementRect(parent, ElementLayout::DESCRIPTION_3);
+    ValueBox_INIT(&itemBox_3->description_3);
+
+    SetupButton (&itemBox_3->buy_3, ButtonType::BUY, data->spriteBuffer, GetElementRect(parent, ElementLayout::BUY_3), Alignment::Centered);
+}
+void RenderItemBox_3(ItemBox_3* itemBox_3, GameData* data, SDL_Renderer* renderer, FontAtlas* font_matrix, Camera* camera){
+    SDL_RenderTexture(renderer, itemBox_3->image_3->texture, nullptr, &itemBox_3->image_3_rect);
+    ValueBox_Display(&itemBox_3->description_3, renderer, font_matrix, Colors::brown_1, camera);
+    RenderButton(&itemBox_3->buy_3, false, renderer);
+}
+
+void InitializeShopScreen(ShopPanel* shop_panel, GameData* data){
+    //SHOP
+    shop_panel->type = PANEL_TYPE::SHOP_PANEL;
+    shop_panel->is_active = true;
+    shop_panel->sprite = GetSprite(SPRITE_ID::ShopScreen, data->spriteBuffer);
+    shop_panel->rect = ToScreenRect(PanelLayouts::SHOP_SCREEN);
+    // ITEM_1
+    shop_panel->itemBox_1.type = PANEL_TYPE::ITEM_1;
+    shop_panel->itemBox_1.is_active = true;
+    shop_panel->itemBox_1.rect = ToScreenRect(PanelLayouts::ITEM_BOX_1);
+    //ITEM_2
+    shop_panel->itemBox_2.type = PANEL_TYPE::ITEM_2;
+    shop_panel->itemBox_2.is_active = true;
+    shop_panel->itemBox_2.rect = ToScreenRect(PanelLayouts::ITEM_BOX_2);
+    //ITEM_#
+    shop_panel->itemBox_3.type = PANEL_TYPE::ITEM_3;
+    shop_panel->itemBox_3.is_active = true;
+    shop_panel->itemBox_3.rect = ToScreenRect(PanelLayouts::ITEM_BOX_3);
+
+    InitializeItemBox_1(&shop_panel->itemBox_1, data, &data->font_matrix);
+    InitializeItemBox_2(&shop_panel->itemBox_2, data, &data->font_matrix);
+    InitializeItemBox_3(&shop_panel->itemBox_3, data, &data->font_matrix);
+
+    SDL_FRect parent = shop_panel->rect;
+
+    shop_panel->scrip_total.box = GetElementRect(parent, ElementLayout::SCRIP_TOTAL);
+    shop_panel->reroll_cost.box = GetElementRect(parent, ElementLayout::REROLL_COST);
+    ValueBox_INIT(&shop_panel->scrip_total);
+    ValueBox_INIT(&shop_panel->reroll_cost);
+
+    SetupButton(&shop_panel->reroll, ButtonType::REROLL, data->spriteBuffer, GetElementRect(parent, ElementLayout::REROLL), Alignment::Centered);
+    SetupButton(&shop_panel->next_round, ButtonType::NEXT_ROUND, data->spriteBuffer, GetElementRect(parent, ElementLayout::NEXT_ROUND), Alignment::Centered);
+
+    shop_panel->ticket_out = GetSprite(SPRITE_ID::Placeholder_grey, data->spriteBuffer);
+    shop_panel->trinket_out = GetSprite(SPRITE_ID::Placeholder_grey, data->spriteBuffer);
+
+    shop_panel->ticket_out_rect = GetElementRect(parent, ElementLayout::TICKET_OUT);
+    shop_panel->trinket_out_rect = GetElementRect(parent, ElementLayout::TRINKET_OUT);
+
+}
+void RenderShop(ShopPanel* shop_panel, GameData* data, SDL_Renderer* renderer, FontAtlas* font_matrix, Camera* camera){
+    if (!shop_panel->is_active) return;
+    RenderPanel(shop_panel, renderer);
+
+    RenderPanel(&shop_panel->itemBox_1, renderer);
+    RenderPanel(&shop_panel->itemBox_2, renderer);
+    RenderPanel(&shop_panel->itemBox_3, renderer);
+
+
+    if (shop_panel->itemBox_1.is_active)
+        RenderItemBox_1(&shop_panel->itemBox_1, data, renderer, font_matrix, camera);
+    if (shop_panel->itemBox_2.is_active)
+        RenderItemBox_2(&shop_panel->itemBox_2, data, renderer, font_matrix, camera);
+    if (shop_panel->itemBox_3.is_active)
+        RenderItemBox_3(&shop_panel->itemBox_3, data, renderer, font_matrix, camera);
+
+
+    ValueBox_Display(&shop_panel->scrip_total, renderer, font_matrix, Colors::brown_1, camera);
+    ValueBox_Display(&shop_panel->reroll_cost, renderer, font_matrix, Colors::brown_1, camera);
+    RenderButton(&shop_panel->reroll, false, renderer);
+    RenderButton(&shop_panel->next_round, false, renderer);
+    SDL_RenderTexture(renderer, shop_panel->ticket_out->texture, nullptr, &shop_panel->ticket_out_rect);
+    SDL_RenderTexture(renderer, shop_panel->trinket_out->texture, nullptr, &shop_panel->trinket_out_rect); 
+}

@@ -1,5 +1,6 @@
 //wallet.h
 #pragma once
+#pragma pack(push, 8)
 
 struct Wallet{
 	int scripAmount = 0;
@@ -13,6 +14,8 @@ struct Wallet{
 
 	}
 };
+
+#pragma pack(pop)
 
 bool CanAffordScrip(const Wallet* wallet, int amount);
 //Har du tillräckligt m scrip?

@@ -1,4 +1,6 @@
 #pragma once
+#pragma pack(push, 8)
+
 #include "arena.h"
 #include "audioSystem.h"
 #include "bet.h"
@@ -44,7 +46,7 @@ struct GameData {
   Sprite* spriteBuffer;
   AudioSystem audio;
   FontAtlas font;
-  //FontAtlas font_matrix;
+  FontAtlas font_matrix;
   bool running;
   Memory::Arena* arena_main;
   Memory::Arena* arena_images;
@@ -156,4 +158,6 @@ struct GameData {
   BetSlider betSlider;
 
  };
+
+#pragma pack(pop)
 

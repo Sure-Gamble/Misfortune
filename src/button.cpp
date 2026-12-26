@@ -85,6 +85,15 @@ void SetupButton(Button* button, ButtonType type, Sprite* spriteBuffer, SDL_FRec
   case ButtonType::RESET:
     button->sprite = GetSprite(SPRITE_ID::scrip_reset, spriteBuffer);
     break;
+  case ButtonType::BUY:
+    button->sprite = GetSprite(SPRITE_ID::arrow_up, spriteBuffer);
+    break;
+  case ButtonType::REROLL:
+    button->sprite = GetSprite(SPRITE_ID::reroll, spriteBuffer);
+    break;
+  case ButtonType::NEXT_ROUND:
+    button->sprite = GetSprite(SPRITE_ID::next_round, spriteBuffer);
+    break;
     /*
   case ButtonType::CONVERT:
     button->sprite = GetSprite(SPRITE_ID::convert, spriteBuffer);
@@ -157,6 +166,7 @@ void PressButton(Button *button, GameData *data){
     break;
   case ButtonType::TICKET_3:
     break;
+  
 
   case ButtonType::DRAWER_BUTTON:
     OpenDrawer(data);
@@ -171,7 +181,13 @@ void PressButton(Button *button, GameData *data){
     SetBet(data, 100);
     break;  */ 
   case ButtonType::RESET:
-   
+    break;
+  case ButtonType::BUY:
+    break;
+  case ButtonType::REROLL:
+    break;
+  case ButtonType::NEXT_ROUND:
+    break;
   case ButtonType::CONFIRM_BET:
     break;
   case ButtonType::QUIT:

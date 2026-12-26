@@ -121,6 +121,8 @@ static const SpriteDataEntry all_sprite_data[] = {
   {SPRITE_ID::arrow_up, "assets/sprites/buttons/buttons_arrow_up.png", 0, 0, 3, 1},
   {SPRITE_ID::arrow_down, "assets/sprites/buttons/buttons_arrow_down.png", 0, 0, 3, 1},
   {SPRITE_ID::drawer_button, "assets/sprites/buttons/drawer_button.png"},
+  {SPRITE_ID::reroll, "assets/sprites/buttons/shop_button_reroll.png"},
+  {SPRITE_ID::next_round, "assets/sprites/buttons/shop_button_next_round.png"},
   //{SPRITE_ID::convert, "assets/sprites/buttons/UI_button_converter_offhoveron.png", 0, 0, 3, 1},
   //{SPRITE_ID::quota_meter, "assets/sprites/buttons/button_input_wheel_row.png", 0, 0, 6, 1},
   //{SPRITE_ID::coin_slot, "assets/sprites/buttons/Button_keyhole_shimmer.png", 0, 0, 8, 1},
@@ -140,7 +142,7 @@ static const SpriteDataEntry all_sprite_data[] = {
   {SPRITE_ID::Stars, "assets/sprites/starsTest.png", 0, 0, 3, 1},
   {SPRITE_ID::Jackpot, "assets/sprites/Jackpot.png"},
 
-  {SPRITE_ID::ShopScreen, "assets/sprites/ShopScreen.png"},
+  {SPRITE_ID::ShopScreen, "assets/sprites/placeholders/shop_test.png"},
   {SPRITE_ID::ShopPerk1, "assets/sprites/Perk_1_in_shop.png"},
   {SPRITE_ID::ShopPerk2, "assets/sprites/Perk_2_in_shop.png"},
   {SPRITE_ID::ShopPerk3, "assets/sprites/Perk_3_in_shop.png"},

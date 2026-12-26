@@ -68,6 +68,7 @@ extern "C" {
     AssetManagement::LoadAllSFX(&data->audio);
     AssetManagement::LoadAllSprites(data->spriteBuffer, renderer);
     AssetManagement::LoadFont(renderer, "assets/fonts/Bernard MT Condensed Regular.ttf", &data->font, 48);
+    AssetManagement::LoadFont(renderer, "assets/fonts/MatrixtypeBold-yYyB5.ttf", &data->font_matrix, 10);
     InitializeLayout(data->mainPanel, data);
     data->imGui_context = ImGui::GetCurrentContext();
 
