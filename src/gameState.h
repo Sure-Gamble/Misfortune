@@ -38,6 +38,21 @@ struct ScreenInfo{
 
 static const int MAX_OPPONENTS = 3;
 
+static const int MAX_FLYING_CARDS = 64;
+
+struct FlyingCard {
+    bool      active;
+    int       spriteID;     // bildnummer som ritas medan kortet är på väg
+    SDL_FRect from;
+    SDL_FRect to;
+    float     delay;        // sekunder tills kortet börjar flyga
+    float     t;            // 0 till 1 längs flygturen
+    float     duration;     // flygtid i sekunder
+    float     angleTo;      // vinkel vid landning: 0, eller 90 för sidospelarna
+    int       owner;        // -1 = spelaren, 0-2 = motståndare
+    int       slot;         // handplats 0-4 som blir synlig när kortet landat, -1 = ingen
+};
+
 struct GameData {
   EditorData editor_data;
   Input input;
@@ -163,7 +178,11 @@ struct GameData {
 
   BetSlider betSlider;
 
-
+  FlyingCard flyingCards[MAX_FLYING_CARDS];
+  bool       playerCardVisible[HAND_SIZE];                    // false medan kortet är på väg
+  bool       opponentCardVisible[MAX_OPPONENTS][HAND_SIZE];
+  SDL_FRect  deckRect;       // var dealer-högen ritas just nu, den glider mellan platserna
+  bool       dealing;        // true medan korten delas ut
 
  };
 

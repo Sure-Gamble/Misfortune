@@ -30,3 +30,7 @@ void SetOpponentCount(GameData* data, int n);
 GameplayPhase GetGameplayPhase(const GameData* data);
 
 SDL_FRect GetOpponentShowRect(const GameData* data, int opp);
+
+void UpdateCardAnimations(GameData* data, float dt);
+void UpdateDeckPile(GameData* data, float dt);
+bool CardsAreMoving(const GameData* data);

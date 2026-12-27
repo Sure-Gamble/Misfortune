@@ -190,15 +190,13 @@ extern "C" {
     
     data->opponentCountNext = 1;     // starta med en motståndare
     data->deckIndex = 0;   // nästa kort att dra ur leken
+
+    data->deckRect = data->mainPanel->deckBox.deck_inactive_rect;
+    data->dealing = false;
+
+
    
     DealHands(data);       // fem kort var till spelaren och motståndaren
-
-// std::cout << "hello!";
-// std::cout << data->cards[3].suit;
-// std::cout << "\n";
-// std::cout << data->cards[3].rank;
-// std::cout << "\n";
-// std::cout << data->cards[3].has_been_played;
   }
    
    bool HandleEvents(GameData *data, SDL_Event event){
@@ -354,6 +352,9 @@ void ApplyTrickOutcome(GameData* data, const TrickOutcome& t){
     data->gameplayPhase = newPhase;
     if(data->playHintTimer > 0.0f) data->playHintTimer -= dt;
 
+    UpdateCardAnimations(data, dt);
+    UpdateDeckPile(data, dt);
+
         // Banan är slut: visa resultatet en stund, sedan butik eller game over
     if(data->levelResult != 0){
         UpdatePanelValues(data);
@@ -404,7 +405,7 @@ void ApplyTrickOutcome(GameData* data, const TrickOutcome& t){
                 else                    ClearTable(data);      // bordet rensas, motståndarens ledarkort läggs ut
             }
         }
-        else{
+        else if(!CardsAreMoving(data)){
             int tricksBefore = data->tricksPlayed;
             TrickOutcome outcome = HandleCardInput(data, mx, my, mousePressedNow);
             ApplyTrickOutcome(data, outcome);
@@ -490,7 +491,7 @@ void ApplyTrickOutcome(GameData* data, const TrickOutcome& t){
 
 
   static void DrawPhaseHint(GameData* data, SDL_Renderer* renderer){
-    if(data->timeToGoToTheShop || data->roundBannerTimer > 0.0f || data->trickPauseTimer > 0.0f) return;
+    if(data->timeToGoToTheShop || data->dealing || data->roundBannerTimer > 0.0f || data->trickPauseTimer > 0.0f) return;
 
     SPRITE_ID id;
     float alpha = 1.0f;

@@ -12,8 +12,15 @@
 
 static const int MAX_DISCARDS = 3;     // antal kast (byten) per hand
 
+static const float DEAL_INTERVAL_SECONDS = 0.08f;   // tid mellan två utdelade kort
+static const float DEAL_FLIGHT_SECONDS   = 0.5f;    // så länge är ett kort på väg
+static const float DEAL_START_DELAY      = 0.3f;    // väntar så att högen hinner glida på plats
+
+static SDL_FRect GetOpponentCardRect(const GameData* data, int opp, int i);   // definieras längre ner
+
 
 static const int TRICK_BONUS = 25;     // scrip per vunnet stick, betalas i slutet av handen
+static const float DEAL_START_DELAY      = 0.6f;
 
 void PlaceBet(GameData* data){
     if(data->tricksPlayed > 0) return;       // för sent, första sticket är redan spelat
@@ -35,6 +42,122 @@ void SettleHand(GameData* data){
 
     if(data->scripAmount < 0) data->scripAmount = 0;
     if(data->scripAmountBetted > data->scripAmount) data->scripAmountBetted = data->scripAmount;
+}
+
+
+
+static void ClearFlights(GameData* data){
+    for(int i = 0; i < MAX_FLYING_CARDS; ++i) data->flyingCards[i].active = false;
+}
+
+static void StartFlight(GameData* data, int spriteID, SDL_FRect from, SDL_FRect to, float delay, float angleTo, int owner, int slot){
+    for(int i = 0; i < MAX_FLYING_CARDS; ++i){
+        FlyingCard& f = data->flyingCards[i];
+        if(f.active) continue;
+        f.active   = true;
+        f.spriteID = spriteID;
+        f.from     = from;
+        f.to       = to;
+        f.delay    = delay;
+        f.t        = 0.0f;
+        f.duration = DEAL_FLIGHT_SECONDS;
+        f.angleTo  = angleTo;
+        f.owner    = owner;
+        f.slot     = slot;
+        return;
+    }
+}
+
+// Ett kort åt gången, medsols: spelaren (nere), motståndare 1 (vänster), 0 (uppe), 2 (höger)
+static void StartDealAnimation(GameData* data){
+    ClearFlights(data);
+    for(int i = 0; i < data->HAND_SIZE; ++i) data->playerCardVisible[i] = false;
+    for(int o = 0; o < MAX_OPPONENTS; ++o){
+        for(int i = 0; i < data->HAND_SIZE; ++i) data->opponentCardVisible[o][i] = false;
+    }
+
+    if(data->mainPanel == nullptr){                      // ingen layout än: visa korten direkt
+        for(int i = 0; i < data->HAND_SIZE; ++i) data->playerCardVisible[i] = true;
+        for(int o = 0; o < MAX_OPPONENTS; ++o){
+            for(int i = 0; i < data->HAND_SIZE; ++i) data->opponentCardVisible[o][i] = true;
+        }
+        data->dealing = false;
+        return;
+    }
+
+    SDL_FRect deck = data->mainPanel->deckBox.deck_dealing_rect;
+    deck.x += 2 * 3.0f;      // samma förskjutning som översta kortet i högen (k = 2)
+    deck.y -= 2 * 3.0f;
+    static const int seatOrder[4] = { -1, 1, 0, 2 };     // -1 = spelaren
+    float delay = DEAL_START_DELAY;
+    for(int i = 0; i < data->HAND_SIZE; ++i){
+        for(int s = 0; s < 4; ++s){
+            int seat = seatOrder[s];
+            if(seat >= data->opponentCount) continue;    // motståndare som inte är med
+            if(seat < 0){
+                StartFlight(data, (int)SPRITE_ID::Back, deck, GetPlayerCardRect(data, i), delay, 0.0f, -1, i);
+            }
+            else{
+                float angle = (seat == 0) ? 0.0f : 90.0f;   // sidospelarnas kort ligger roterade
+                StartFlight(data, (int)SPRITE_ID::Back, deck, GetOpponentCardRect(data, seat, i), delay, angle, seat, i);
+            }
+            delay += DEAL_INTERVAL_SECONDS;
+        }
+    }
+    data->dealing = true;
+}
+
+bool CardsAreMoving(const GameData* data){
+    for(int i = 0; i < MAX_FLYING_CARDS; ++i){
+        if(data->flyingCards[i].active) return true;
+    }
+    return false;
+}
+
+// Flyttar korten på väg och gör handplatsen synlig när kortet landat.
+void UpdateCardAnimations(GameData* data, float dt){
+    for(int i = 0; i < MAX_FLYING_CARDS; ++i){
+        FlyingCard& f = data->flyingCards[i];
+        if(!f.active) continue;
+        if(f.delay > 0.0f){
+            f.delay -= dt;
+            if(f.delay <= 0.0f){                          // startar nu: hämta högens verkliga läge
+                f.from   = data->deckRect;
+                f.from.x += 2 * 3.0f;                     // översta kortet i högen
+                f.from.y -= 2 * 3.0f;
+            }
+            continue;
+        }
+        f.t += dt / f.duration;
+        if(f.t >= 1.0f){
+            f.active = false;
+            if(f.slot >= 0){
+                if(f.owner < 0) data->playerCardVisible[f.slot] = true;
+                else            data->opponentCardVisible[f.owner][f.slot] = true;
+            }
+        }
+    }
+    if(data->dealing && !CardsAreMoving(data)) data->dealing = false;
+}
+
+// Dealer-högen glider till rätt plats beroende på fas.
+void UpdateDeckPile(GameData* data, float dt){
+    if(data->mainPanel == nullptr) return;
+    const DeckBox* d = &data->mainPanel->deckBox;
+
+    SDL_FRect target = d->deck_inactive_rect;                     // nere, utanför bordet
+    if(data->dealing) target = d->deck_dealing_rect;              // mitten under utdelningen
+    else{
+        GameplayPhase p = GetGameplayPhase(data);
+        if(p == GameplayPhase::DISCARD || p == GameplayPhase::BET) target = d->deck_discardfase_rect;
+    }
+
+    float k = dt * 8.0f;                                          // glidhastighet, större = snabbare
+    if(k > 1.0f) k = 1.0f;
+    data->deckRect.x += (target.x - data->deckRect.x) * k;
+    data->deckRect.y += (target.y - data->deckRect.y) * k;
+    data->deckRect.w += (target.w - data->deckRect.w) * k;
+    data->deckRect.h += (target.h - data->deckRect.h) * k;
 }
 
 
@@ -63,6 +186,7 @@ void DealHands(GameData* data){
     data->lastTrickWon = false;
     data->perkBonusThisHand = 0;
     data->lastTrickWinner = -1;
+    StartDealAnimation(data);
 }
 
 // Byter antal motståndare. Delar ut en ny hand direkt om leken räcker, annars gäller det från nästa hand.
@@ -333,25 +457,37 @@ SDL_FRect GetOpponentShowRect(const GameData* data, int opp){
     }
 }
 
+
 void DrawHands(GameData* data, SDL_Renderer* renderer){
     if(data->mainPanel == nullptr) return;
     const bool SHOW_OPPONENTS_CARDS = false;            // false = motståndarnas kort ritas med baksidan
 
+    // Dealer-högen, några kort lite förskjutna så att den ser ut som en hög
+    if(data->deckIndex < data->DECK_SIZE){
+        SDL_Texture* back = GetSprite(SPRITE_ID::Back, data->spriteBuffer)->texture;
+        for(int k = 0; k < 3; ++k){
+            SDL_FRect r = data->deckRect;
+            r.x += k * 3.0f;
+            r.y -= k * 3.0f;
+            SDL_RenderTexture(renderer, back, NULL, &r);
+        }
+    }
+
     for(int opp = 0; opp < data->opponentCount; ++opp){             // motståndarnas händer
         for(int i = 0; i < data->HAND_SIZE; ++i){
             const Card& c = data->cardsInOpponentsHand[opp][i];
-            if(c.has_been_played) continue;
+            if(c.has_been_played || !data->opponentCardVisible[opp][i]) continue;
             SDL_FRect r = GetOpponentCardRect(data, opp, i);
             SPRITE_ID id = SHOW_OPPONENTS_CARDS ? (SPRITE_ID)c.cardImageNumber : SPRITE_ID::Back;
             SDL_Texture* tex = GetSprite(id, data->spriteBuffer)->texture;
             if(opp == 0) SDL_RenderTexture(renderer, tex, NULL, &r);
-            else         SDL_RenderTextureRotated(renderer, tex, NULL, &r, 90.0, NULL, SDL_FLIP_NONE);   // sidorna roteras som i kollegans gamla kod
+            else         SDL_RenderTextureRotated(renderer, tex, NULL, &r, 90.0, NULL, SDL_FLIP_NONE);
         }
     }
 
     for(int i = 0; i < data->HAND_SIZE; ++i){                       // spelarens hand
         const Card& c = data->cardsInPlayersHand[i];
-        if(c.has_been_played) continue;
+        if(c.has_been_played || !data->playerCardVisible[i]) continue;
         SDL_FRect r = GetPlayerCardRect(data, i);
         if(data->playerChoice == i + 1) r.y -= r.h * 0.15f;
         SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)c.cardImageNumber, data->spriteBuffer)->texture, NULL, &r);
@@ -365,6 +501,21 @@ void DrawHands(GameData* data, SDL_Renderer* renderer){
         if(data->opponentsPlayedCard[opp] <= 0) continue;
         SDL_FRect r = GetOpponentShowRect(data, opp);
         SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)data->opponentsPlayedCard[opp], data->spriteBuffer)->texture, NULL, &r);
+    }
+
+    // Kort som är på väg, överst
+    for(int i = 0; i < MAX_FLYING_CARDS; ++i){
+        const FlyingCard& f = data->flyingCards[i];
+        if(!f.active || f.delay > 0.0f) continue;                   // väntar fortfarande i högen
+        float u = (f.t > 1.0f) ? 1.0f : f.t;
+        float e = u * u * (3.0f - 2.0f * u);                        // mjuk start och stopp
+        SDL_FRect r {
+            f.from.x + (f.to.x - f.from.x) * e,
+            f.from.y + (f.to.y - f.from.y) * e,
+            f.from.w + (f.to.w - f.from.w) * e,
+            f.from.h + (f.to.h - f.from.h) * e
+        };
+        SDL_RenderTextureRotated(renderer, GetSprite((SPRITE_ID)f.spriteID, data->spriteBuffer)->texture, NULL, &r, f.angleTo * e, NULL, SDL_FLIP_NONE);
     }
 }
 
