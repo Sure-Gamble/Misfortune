@@ -192,6 +192,7 @@ struct GameData {
   bool       playerPlayedVisible;                   // false medan det utspelade kortet är på väg
   bool       opponentPlayedVisible[MAX_OPPONENTS];
   int        opponentLeadSlot;                      // handplatsen som ledarkortet kom från
+  bool opponentLeadWaiting;   // ledarkortet ligger kvar i handen tills det flyger ut
   SDL_FRect  discardRect;                           // var discard-högen ritas just nu
   int        discardPileCount;                      // antal kort som landat i discard-högen
   int        discardPileTop;                        // bildnummer på översta kortet

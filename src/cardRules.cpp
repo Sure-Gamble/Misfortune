@@ -257,7 +257,8 @@ void DealHands(GameData* data){
     data->discardPileTop = 0;
     data->wiggleTimer   = 0.0f;
     data->wiggleSeat    = -1;
-    data->wigglePending = false;   
+    data->wigglePending = false;
+    data->opponentLeadWaiting = false;  
     StartDealAnimation(data);
 }
 
@@ -276,6 +277,7 @@ void ClearTable(GameData* data){
     data->wigglePending = false;
     for(int o = 0; o < MAX_OPPONENTS; ++o) data->opponentsPlayedCard[o] = 0;
     if(data->opponentHasLead){
+        data->opponentLeadWaiting = false;
         int w = data->opponentLeader;
         data->opponentsPlayedCard[w] = data->opponentLeadCard.cardImageNumber;
         if(data->mainPanel != nullptr){
@@ -450,6 +452,7 @@ static TrickOutcome DiscardOrPlay(GameData* data, bool play){
                 data->opponentHasLead  = true;
                 data->opponentLeader   = w;
                 data->opponentLeadSlot = lead;
+                data->opponentLeadWaiting = true;
             }
         }
     }
@@ -654,7 +657,8 @@ void DrawHands(GameData* data, SDL_Renderer* renderer){
     for(int opp = 0; opp < data->opponentCount; ++opp){             // motståndarnas händer
         for(int i = 0; i < data->HAND_SIZE; ++i){
             const Card& c = data->cardsInOpponentsHand[opp][i];
-            if(c.has_been_played || !data->opponentCardVisible[opp][i]) continue;
+            bool leadWaiting = data->opponentLeadWaiting && opp == data->opponentLeader && i == data->opponentLeadSlot;
+            if((c.has_been_played && !leadWaiting) || !data->opponentCardVisible[opp][i]) continue;
             SDL_FRect r = GetOpponentCardRect(data, opp, i);
             SPRITE_ID id = SHOW_OPPONENTS_CARDS ? (SPRITE_ID)c.cardImageNumber : SPRITE_ID::Back;
             SDL_Texture* tex = GetSprite(id, data->spriteBuffer)->texture;
