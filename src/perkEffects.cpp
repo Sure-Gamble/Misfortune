@@ -14,6 +14,7 @@ void PerksOnCardPlayed(GameData* data, const Card& card){
 int PlayerRankBonus(GameData* data){
     int bonus = 0;
     if(data->perkRabbitsFootActiveForPlayer) bonus += 1;   // plussar på kort med 1. Finns en risk att denna perken ledder till att the Crown perken är lite buggad?
+    if(data->perkLuckyCoinActiveForPlayer) bonus += 2;   // plussar på kort med 2. Finns en risk att denna perken ledder till att the Crown perken är lite buggad?
     return bonus;
 }
 
@@ -71,6 +72,7 @@ void PerksOnIncorrectGuess(GameData* data){
     if(data->perkTheCrownActiveForPlayer)   data->luckyTokenAmount--;
     if(data->perkCrystalBallActiveForPlayer) data->luckyTokenAmount--;
     if (data->perkRabbitsFootActiveForPlayer) data->scripAmount -= 5;
+    if (data->perkLuckyCoinActiveForPlayer) data->scripAmount -= 10;
     if (data->perkLuckyStarActiveForPlayer) data->scripAmount -= 5;
     if(data->luckyTokenAmount < 0) data->luckyTokenAmount = 0;    // aldrig negativa tokens
 }
