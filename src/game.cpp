@@ -130,6 +130,13 @@ InitBetSlider(data, SDL_FRect{155, 255, 180, 3});   // plats och storlek på sli
         }
     }
 
+    for (int i = 0; i < data->DECK_SIZE; ++i)
+    {
+        if (data->cards[i].rank >= 11 && data->cards[i].rank < 14)
+        {
+            data->cards[i].isFaceCard = true;
+        }
+    }
 
     // To obtain a time-based seed
     unsigned seed = std::chrono::system_clock::now().time_since_epoch().count();;
