@@ -171,6 +171,17 @@ extern "C" {
         }
     }
 
+    for (int i = 0; i < data->DECK_SIZE; ++i)
+    {
+        if (data->cards[i].rank >= 11 && data->cards[i].rank < 14)
+        {
+            data->cards[i].isFaceCard = true;
+        }
+        if (data->cards[i].rank == 7)
+        {
+            data->cards[i].is7Card = true;
+        }
+    }
 
     // To obtain a time-based seed
     unsigned seed = std::chrono::system_clock::now().time_since_epoch().count();;
