@@ -89,7 +89,7 @@ void DEV::Draw(GameData* data, SDL_Renderer* renderer){
   ImGui::Text("scripAmount: %d", data->scripAmount);
   ImGui::Text("scripAmountBetted: %d", data->scripAmountBetted);
   ImGui::Text("luckyTokenAmount: %d", data->luckyTokenAmount);
-  ImGui::Text("quotaOfTokensRequiredToWin: %d", data->quotaOfTokensRequiredToWin);
+  ImGui::Text("scripGoal: %d", data->scripGoal);
   ImGui::Text("equalCardBonus: %d", data->equalCardBonus);
   ImGui::Text("roundIndex: %d", data->roundIndex);
   ImGui::Text("levelIndex: %d", data->levelIndex);
