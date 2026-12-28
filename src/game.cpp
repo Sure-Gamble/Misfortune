@@ -136,6 +136,10 @@ InitBetSlider(data, SDL_FRect{155, 255, 180, 3});   // plats och storlek på sli
         {
             data->cards[i].isFaceCard = true;
         }
+        if (data->cards[i].rank == 7)
+        {
+            data->cards[i].is7Card = true;
+        }
     }
 
     // To obtain a time-based seed

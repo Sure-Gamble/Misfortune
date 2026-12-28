@@ -6,7 +6,7 @@
 #include <random>
 
 void PerksOnCardPlayed(GameData* data, const Card& card){
-    if(data->perkLucky7ActiveForPlayer && card.rank == 7){   // Lucky7: 100 scrip när du spelar en 7:a
+    if(data->perkLucky7ActiveForPlayer && card.is7Card == true){   // Lucky7: 100 scrip när du spelar en 7:a
         data->scripAmount += 100;
     }
 }
@@ -70,6 +70,8 @@ int PerksOnHandWon(GameData* data, int winnings){
 void PerksOnIncorrectGuess(GameData* data){
     if(data->perkTheCrownActiveForPlayer)   data->luckyTokenAmount--;
     if(data->perkCrystalBallActiveForPlayer) data->luckyTokenAmount--;
+    if (data->perkRabbitsFootActiveForPlayer) data->scripAmount -= 5;
+    if (data->perkLuckyStarActiveForPlayer) data->scripAmount -= 5;
     if(data->luckyTokenAmount < 0) data->luckyTokenAmount = 0;    // aldrig negativa tokens
 }
 

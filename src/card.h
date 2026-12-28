@@ -6,6 +6,7 @@ struct Card{
 	bool has_been_played;
 	bool isAce;
 	bool isFaceCard = false;
+	bool is7Card = false;
 	int cardImageNumber;   // sprite-numret för kortets bild
 };
 
