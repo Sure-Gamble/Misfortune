@@ -196,6 +196,10 @@ struct GameData {
   int        discardPileCount;                      // antal kort som landat i discard-högen
   int        discardPileTop;                        // bildnummer på översta kortet
 
+  float wiggleTimer;      // sekunder kvar av wigglen, 0 = ingen
+  int   wiggleSeat;       // vem som wigglar: -1 = spelaren, 0-2 = motståndare
+  bool  wigglePending;    // true tills alla kort landat, då startar wigglen
+
 
  };
 

@@ -21,6 +21,8 @@ static const float DISCARD_FLIGHT_SECONDS = 0.4f;   // flygtid vid kast
 static const float DISCARD_STEP_SECONDS   = 0.1f;   // tid mellan spelarens och varje motståndares kast
 static const float DISCARD_TURN_SECONDS = 0.45f;   // tid mellan spelarens och varje motståndares kast
 static const float PLAY_FLIGHT_SECONDS    = 0.4f;   // flygtid för utspelat kort
+static const float WIGGLE_SECONDS = 0.2f;    // hur länge wigglen varar
+static const float WIGGLE_DEGREES = 20.0f;   // största utslaget åt vardera hållet
 
 static SDL_FRect GetOpponentCardRect(const GameData* data, int opp, int i);   // definieras längre ner
 
@@ -150,6 +152,14 @@ bool CardsAreMoving(const GameData* data){
 
 
 void UpdateCardAnimations(GameData* data, float dt){
+
+    if(data->wiggleTimer > 0.0f) data->wiggleTimer -= dt;
+    if(data->wigglePending && !CardsAreMoving(data)){          // alla kort har landat: starta wigglen
+        data->wigglePending = false;
+        data->wiggleTimer   = WIGGLE_SECONDS;
+        data->wiggleSeat    = data->lastTrickWinner;
+    }
+
     for(int i = 0; i < MAX_FLYING_CARDS; ++i){
         FlyingCard& f = data->flyingCards[i];
         if(!f.active) continue;
@@ -243,7 +253,10 @@ void DealHands(GameData* data){
     for(int o = 0; o < MAX_OPPONENTS; ++o) data->opponentPlayedVisible[o] = true;
     data->opponentLeadSlot = 0;
     data->discardPileCount = 0;
-    data->discardPileTop = 0;    
+    data->discardPileTop = 0;
+    data->wiggleTimer   = 0.0f;
+    data->wiggleSeat    = -1;
+    data->wigglePending = false;   
     StartDealAnimation(data);
 }
 
@@ -258,6 +271,8 @@ void SetOpponentCount(GameData* data, int n){
 
 void ClearTable(GameData* data){
     data->playersPlayedCard = 0;
+    data->wiggleTimer   = 0.0f;
+    data->wigglePending = false;
     for(int o = 0; o < MAX_OPPONENTS; ++o) data->opponentsPlayedCard[o] = 0;
     if(data->opponentHasLead){
         int w = data->opponentLeader;
@@ -393,6 +408,7 @@ static TrickOutcome DiscardOrPlay(GameData* data, bool play){
         }
 
         data->lastTrickWinner = bestSeat - 1;      // -1 = spelaren, annars motståndarens nummer
+        data->wigglePending = true;
 
         data->playersPlayedCard = chosen.cardImageNumber;
         for(int o = 0; o < n; ++o) data->opponentsPlayedCard[o] = played[o].cardImageNumber;
@@ -594,7 +610,19 @@ SDL_FRect GetOpponentShowRect(const GameData* data, int opp){
     }
 }
 
+// Vinkeln på det vinnande kortet: 0 -> +45 -> -45 -> 0 under WIGGLE_SECONDS.
+static float WiggleAngle(const GameData* data, int seat){
+    if(data->wiggleTimer <= 0.0f || data->wiggleSeat != seat) return 0.0f;
+    float t = 1.0f - data->wiggleTimer / WIGGLE_SECONDS;     // 0 till 1
+    if(t < 0.0f) t = 0.0f;
+    if(t > 1.0f) t = 1.0f;
+    if(t < 0.25f){ float u = t / 0.25f;          return  WIGGLE_DEGREES * (u * u * (3.0f - 2.0f * u)); }
+    if(t < 0.75f){ float u = (t - 0.25f) / 0.5f; return  WIGGLE_DEGREES * (1.0f - 2.0f * (u * u * (3.0f - 2.0f * u))); }
+    float u = (t - 0.75f) / 0.25f;               return -WIGGLE_DEGREES * (1.0f - (u * u * (3.0f - 2.0f * u)));
+}
 
+
+// cardRules.cpp (ersätter hela DrawHands)
 void DrawHands(GameData* data, SDL_Renderer* renderer){
     if(data->mainPanel == nullptr) return;
     const bool SHOW_OPPONENTS_CARDS = false;            // false = motståndarnas kort ritas med baksidan
@@ -644,12 +672,12 @@ void DrawHands(GameData* data, SDL_Renderer* renderer){
 
     if(data->playersPlayedCard > 0 && data->playerPlayedVisible){                 // utspelade kort
         SDL_FRect r = data->mainPanel->player_show_rect;
-        SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)data->playersPlayedCard, data->spriteBuffer)->texture, NULL, &r);
+        SDL_RenderTextureRotated(renderer, GetSprite((SPRITE_ID)data->playersPlayedCard, data->spriteBuffer)->texture, NULL, &r, WiggleAngle(data, -1), NULL, SDL_FLIP_NONE);
     }
     for(int opp = 0; opp < data->opponentCount; ++opp){
         if(data->opponentsPlayedCard[opp] <= 0 || !data->opponentPlayedVisible[opp]) continue;
         SDL_FRect r = GetOpponentShowRect(data, opp);
-        SDL_RenderTexture(renderer, GetSprite((SPRITE_ID)data->opponentsPlayedCard[opp], data->spriteBuffer)->texture, NULL, &r);
+        SDL_RenderTextureRotated(renderer, GetSprite((SPRITE_ID)data->opponentsPlayedCard[opp], data->spriteBuffer)->texture, NULL, &r, WiggleAngle(data, opp), NULL, SDL_FLIP_NONE);
     }
 
     // Kort som är på väg, överst

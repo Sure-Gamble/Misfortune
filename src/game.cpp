@@ -49,6 +49,7 @@ static const float LEVEL_RESULT_SECONDS = 2.5f;   // hur länge YouWin/YouLoose 
 static const float LEVEL_RESULT_FADE    = 0.5f;   // så länge tonas texten ut i slutet
 static const float HAND_END_PAUSE_SECONDS = 2.0f;   // paus efter handens sista stick, så texten hinner läsas
 static const float RESULT_TEXT_SCALE      = 0.6f;   // storlek på YouWin/YouLoose, justera efter kortens storlek
+static const float TRICK_PAUSE_SECONDS = 2.0f;
 
 static int ScripGoalForLevel(int level){  // bana 1 = 300, bana 2 = 500, bana 3 = 700 ...
     return 300 + 200 * (level - 1);
@@ -115,7 +116,7 @@ extern "C" {
     
     SetUpBoilerplate(data, window, renderer);
 
-    InitBetSlider(data, SDL_FRect{155, 255, 180, 3});   // plats och storlek på slider, flytta efter layouten
+    InitBetSlider(data, SDL_FRect{162, 255, 190, 3});   // plats och storlek på slider, flytta efter layouten
 
 
 
@@ -134,7 +135,7 @@ extern "C" {
 
   data->equalCardBonus = 1;
   data->luckyTokenAmount = 0;                  // tokens kommer från avklarade banor
-  data->quotaOfTokensRequiredToWin = 200;      // används inte längre, banan avgörs av scrip
+
   data->scripAmount = START_SCRIP;
   data->scripAmountBetted = 25;
   data->roundIndex = 0;
@@ -290,7 +291,7 @@ static void RestartGame(GameData* data){
 }
 
 
-static const float TRICK_PAUSE_SECONDS = 1.5f;     // så länge sticket ligger kvar på bordet
+
 
 void ApplyTrickOutcome(GameData* data, const TrickOutcome& t){
     switch(t.result){

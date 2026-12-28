@@ -161,7 +161,9 @@ enum class SPRITE_ID{
   PlaceBet,
   PlayCard,
   YouWin,
-  YouLoose
+  YouLoose,
+
+  UI_slider
 
 };
 
