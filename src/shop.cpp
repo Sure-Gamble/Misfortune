@@ -17,6 +17,29 @@ static const int DEFAULT_PERK_COST = 100;       // pris för alla perks tills de
 
 static_assert(PERK_COUNT == GameData::AMOUNT_OF_PERKS_IN_GAME, "Perk-listan i shop.cpp måste vara lika lång som AMOUNT_OF_PERKS_IN_GAME");
 
+//Perk registry
+struct PerkDefinition {
+    int spriteID;
+    const char* name;
+    const char* description;
+    int cost;
+};
+
+static const PerkDefinition perkDefinitions[PERK_COUNT] = {
+    { (int)SPRITE_ID::Perk_Crown,       "Crown",       "", DEFAULT_PERK_COST },
+    { (int)SPRITE_ID::Perk_CrystalBall, "CrystalBall", "", DEFAULT_PERK_COST },
+    { (int)SPRITE_ID::Perk_HorseShoe,   "HorseShoe",   "", DEFAULT_PERK_COST },
+    { (int)SPRITE_ID::Perk_LadyBug,     "LadyBug",     "", DEFAULT_PERK_COST },
+    { (int)SPRITE_ID::Perk_Lucky7,      "Lucky7",      "", DEFAULT_PERK_COST },
+    { (int)SPRITE_ID::Perk_LuckyCoin,   "LuckyCoin",   "", DEFAULT_PERK_COST },
+    { (int)SPRITE_ID::Perk_LuckyStar,   "LuckyStar",   "", DEFAULT_PERK_COST },
+    { (int)SPRITE_ID::Perk_RabbitsFoot, "RabbitsFoot", "", DEFAULT_PERK_COST },
+    { (int)SPRITE_ID::TestPerk9,        "test9",       "", DEFAULT_PERK_COST },
+    { (int)SPRITE_ID::TestPerk10,       "test10",      "", DEFAULT_PERK_COST },
+    { (int)SPRITE_ID::TestPerk11,       "test11",      "", DEFAULT_PERK_COST },
+    { (int)SPRITE_ID::TestPerk12,       "test12",      "", DEFAULT_PERK_COST }
+};
+
 // Startvärden. GameData ligger i en arena, så vi sätter allt uttryckligen.
 void InitShop(GameData* data){
     data->timeToGoToTheShop = false;
@@ -35,6 +58,34 @@ void InitShop(GameData* data){
     data->testPerk11ActiveForPlayer = false;
     data->testPerk12ActiveForPlayer = false;
 
+    // Populate the complete perk catalogue.
+    for (int i = 0; i < PERK_COUNT; ++i){
+        data->perksAvailableInShop[i].spriteID =
+            perkDefinitions[i].spriteID;
+
+        data->perksAvailableInShop[i].name =
+            perkDefinitions[i].name;
+
+        data->perksAvailableInShop[i].description =
+            perkDefinitions[i].description;
+
+        data->perksAvailableInShop[i].cost =
+            perkDefinitions[i].cost;
+
+        data->perksAvailableInShop[i].isActiveForPlayer = false;
+    }
+
+    ShufflePerksAvailableInShop(data);
+
+    // De tre första efter blandningen visas i butiken.
+    for (int i = 0; i < data->AMOUNT_OF_PERKS_PLAYER_CAN_HAVE_AT_ONCE; ++i)
+    {
+        data->perksShownToPlayerInShop[i] =
+            data->perksAvailableInShop[i];
+    }
+}
+
+/*
     static const int perkSpriteIDs[PERK_COUNT] = {
         (int)SPRITE_ID::Perk_Crown,
         (int)SPRITE_ID::Perk_CrystalBall,
@@ -69,6 +120,7 @@ void InitShop(GameData* data){
         data->perksShownToPlayerInShop[i].isActiveForPlayer = data->perksAvailableInShop[i].isActiveForPlayer;
     }
 }
+*/
 
 void ShufflePerksAvailableInShop(GameData* data){
     unsigned seed = chrono::system_clock::now().time_since_epoch().count();
@@ -102,7 +154,7 @@ void ActivatePerk(GameData* data, int choice){
         if(data->perksAvailableInShop[i].spriteID == id) data->perksAvailableInShop[i].isActiveForPlayer = true;
     }
 }
-
+/*
 int GetPerkCost(int spriteID){
     switch(spriteID){
         // Individuella priser läggs in här, en rad per perk, t.ex.:
@@ -110,7 +162,7 @@ int GetPerkCost(int spriteID){
         default: return DEFAULT_PERK_COST;
     }
 }
-
+*/
 void OpenShop(GameData* data){
     data->timeToGoToTheShop = true;
 }
@@ -121,6 +173,7 @@ void ShopOnLevelCleared(GameData* data){
     if(data->shopIndex >= LEVELS_PER_SHOP) OpenShop(data);
 }
 
+//Shop interaction and purchase
 void UpdateShop(GameData* data){
     if(data->timeToGoToTheShop == false) return;
 
@@ -143,7 +196,7 @@ void UpdateShop(GameData* data){
     if(choice == -1) return;   // ingen (eller flera samtidigt): butiken står kvar öppen
 
     // Kostnaden. Har spelaren inte råd händer ingenting och butiken står kvar öppen.
-    int cost = GetPerkCost(data->perksShownToPlayerInShop[choice].spriteID);
+    int cost = data->perksShownToPlayerInShop[choice].cost;
     if(data->scripAmount < cost) return;
 
     data->scripAmount -= cost;
@@ -156,9 +209,7 @@ void UpdateShop(GameData* data){
     int i2 = 0;
     for(int i = 0; i < PERK_COUNT; ++i){
         if(data->perksAvailableInShop[i].isActiveForPlayer == false && i2 < data->AMOUNT_OF_PERKS_PLAYER_CAN_HAVE_AT_ONCE){
-            data->perksShownToPlayerInShop[i2].spriteID = data->perksAvailableInShop[i].spriteID;
-            data->perksShownToPlayerInShop[i2].name = data->perksAvailableInShop[i].name;
-            data->perksShownToPlayerInShop[i2].isActiveForPlayer = data->perksAvailableInShop[i].isActiveForPlayer;
+            data->perksShownToPlayerInShop[i2] = data->perksAvailableInShop[i];
             i2++;
         }
     }
@@ -166,7 +217,7 @@ void UpdateShop(GameData* data){
     data->timeToGoToTheShop = false;
     data->shopIndex = 0;
 }
-
+/*
 void DrawShop(GameData* data, SDL_Renderer* renderer){
     if(data->timeToGoToTheShop == false) return;
 
@@ -197,6 +248,8 @@ void DrawShop(GameData* data, SDL_Renderer* renderer){
                    perk_pos[i].x + perk_pos[i].w / 2.0f, perk_pos[i].y + 40.0f, Alignment::Centered);
     }
 }
+*/
+
 
 // En rad ikoner för perks spelaren har
 void DrawOwnedPerks(GameData* data, SDL_Renderer* renderer){

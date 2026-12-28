@@ -33,6 +33,9 @@ enum class ButtonType {
   REROLL,
   CONFIRM_BET,
   BUY,
+  BUY_1,
+  BUY_2,
+  BUY_3,
   RESET,
   QUIT
 };

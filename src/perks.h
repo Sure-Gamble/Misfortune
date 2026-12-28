@@ -9,6 +9,8 @@ struct Perks
 	int spriteID;
 	std::string name;
 	bool isActiveForPlayer;
+	std::string description;
+	int cost = DEFAULT_PERK_COST;
 };
 
 #pragma pack(pop)

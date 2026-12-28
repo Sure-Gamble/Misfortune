@@ -164,9 +164,14 @@ void InitializeTokenBox(TokenBox* token_box, GameData* data, FontAtlas* font){
     SDL_FRect parent = token_box->rect;
 
     token_box->tokens_total.box = GetElementRect(parent, ElementLayout::TOKENS_TOTAL);
-    token_box->bet_value.box = GetElementRect(parent, ElementLayout::BET_VALUE);
     ValueBox_INIT(&token_box->tokens_total);
+    token_box->tokens_total.content = ValueBoxContent::INTEGER;
+    token_box->tokens_total.value = data->luckyTokenAmount;
+
+    token_box->bet_value.box = GetElementRect(parent, ElementLayout::BET_VALUE);
     ValueBox_INIT(&token_box->bet_value);
+    token_box->bet_value.content = ValueBoxContent::INTEGER;
+    token_box->bet_value.value = data->scripAmountBetted;
 
     SetupButton (&token_box->place_bet, ButtonType::CONFIRM_BET, data->spriteBuffer, GetElementRect(parent, ElementLayout::PLACE_BET), Alignment::Centered);
 }
@@ -210,6 +215,8 @@ void InitializeDrawer(Drawer* drawer, GameData* data, FontAtlas* font){
     SDL_FRect parent = drawer->rect;
     drawer->scrip_vb.box = GetElementRect(parent, ElementLayout::SCRIP_VB);
     ValueBox_INIT(&drawer->scrip_vb);
+    drawer->scrip_vb.content = ValueBoxContent::INTEGER;
+    drawer->scrip_vb.value = data->scrip_total;
 
     SetupButton (&drawer->ticket_1, ButtonType::TICKET_1, data->spriteBuffer, GetElementRect(parent, ElementLayout::TICKET_1), Alignment::Centered);
     SetupButton (&drawer->ticket_2, ButtonType::TICKET_2, data->spriteBuffer, GetElementRect(parent, ElementLayout::TICKET_2), Alignment::Centered);
@@ -270,6 +277,11 @@ void InitializeCounter(Counter* counter, GameData* data, FontAtlas* font){
     ValueBox_INIT(&counter->counter_int_3);
     ValueBox_INIT(&counter->counter_int_4);
     ValueBox_INIT(&counter->counter_int_5);
+    counter->counter_int_1.content = ValueBoxContent::INTEGER;
+    counter->counter_int_2.content = ValueBoxContent::INTEGER;
+    counter->counter_int_3.content = ValueBoxContent::INTEGER;
+    counter->counter_int_4.content = ValueBoxContent::INTEGER;
+    counter->counter_int_5.content = ValueBoxContent::INTEGER;
 }
 
 void RenderCounter(Counter* counter, GameData* data, SDL_Renderer* renderer, FontAtlas* font, Camera* camera){
@@ -527,14 +539,17 @@ void DebugDrawButtons(Button* const buttons[], int buttonCount, SDL_Renderer* re
 
 void InitializeItemBox_1(ItemBox_1* itemBox_1, GameData* data, FontAtlas* font){
     SDL_FRect parent = itemBox_1->rect;
+    Perks& perk = data->perksShownToPlayerInShop[0];
 
     itemBox_1->image_1 = GetSprite(SPRITE_ID::Placeholder_grey, data->spriteBuffer);
     itemBox_1->image_1_rect = GetElementRect(parent, ElementLayout::IMAGE_1);
 
     itemBox_1->description_1.box = GetElementRect(parent, ElementLayout::DESCRIPTION_1);
     ValueBox_INIT(&itemBox_1->description_1);
+    itemBox_1->description_1.content = ValueBoxContent::TEXT;
+    itemBox_i->description_1.text = perk.name + "\n" + perk.description + "\n" + "Cost: " + std::to_string(perk.cost);
 
-    SetupButton (&itemBox_1->buy_1, ButtonType::BUY, data->spriteBuffer, GetElementRect(parent, ElementLayout::BUY_1), Alignment::Centered);
+    SetupButton (&itemBox_1->buy_1, ButtonType::BUY_1, data->spriteBuffer, GetElementRect(parent, ElementLayout::BUY_1), Alignment::Centered);
 
 }
 void RenderItemBox_1(ItemBox_1* itemBox_1, GameData* data, SDL_Renderer* renderer, FontAtlas* font_matrix, Camera* camera){
@@ -545,14 +560,17 @@ void RenderItemBox_1(ItemBox_1* itemBox_1, GameData* data, SDL_Renderer* rendere
 
 void InitializeItemBox_2(ItemBox_2* itemBox_2, GameData* data, FontAtlas* font){
     SDL_FRect parent = itemBox_2->rect;
+    Perks& perk = data->perksShownToPlayerInShop[1];
 
     itemBox_2->image_2 = GetSprite(SPRITE_ID::Placeholder_grey, data->spriteBuffer);
     itemBox_2->image_2_rect = GetElementRect(parent, ElementLayout::IMAGE_2);
 
     itemBox_2->description_2.box = GetElementRect(parent, ElementLayout::DESCRIPTION_2);
     ValueBox_INIT(&itemBox_2->description_2);
+    itemBox_2->description_2.content = ValueBoxContent::TEXT;
+    itemBox_2->description_2.text = perk.name + "\n" + perk.description + "\n" + "Cost: " + std::to_string(perk.cost);
 
-    SetupButton (&itemBox_2->buy_2, ButtonType::BUY, data->spriteBuffer, GetElementRect(parent, ElementLayout::BUY_2), Alignment::Centered);
+    SetupButton (&itemBox_2->buy_2, ButtonType::BUY_2, data->spriteBuffer, GetElementRect(parent, ElementLayout::BUY_2), Alignment::Centered);
 
 }
 void RenderItemBox_2(ItemBox_2* itemBox_2, GameData* data, SDL_Renderer* renderer, FontAtlas* font_matrix, Camera* camera){
@@ -563,14 +581,17 @@ void RenderItemBox_2(ItemBox_2* itemBox_2, GameData* data, SDL_Renderer* rendere
 
 void InitializeItemBox_3(ItemBox_3* itemBox_3, GameData* data, FontAtlas* font){
     SDL_FRect parent = itemBox_3->rect;
+    Perks& perk = data->perksShownToPlayerInShop[2];
 
     itemBox_3->image_3 = GetSprite(SPRITE_ID::Placeholder_grey, data->spriteBuffer);
     itemBox_3->image_3_rect = GetElementRect(parent, ElementLayout::IMAGE_3);
 
     itemBox_3->description_3.box = GetElementRect(parent, ElementLayout::DESCRIPTION_3);
     ValueBox_INIT(&itemBox_3->description_3);
+    itemBox_3->description_3.content = ValueBoxContent::TEXT;
+    itemBox_3->description_3.text = perk.name + "\n" + perk.description + "\n" + "Cost: " + std::to_string(perk.cost);
 
-    SetupButton (&itemBox_3->buy_3, ButtonType::BUY, data->spriteBuffer, GetElementRect(parent, ElementLayout::BUY_3), Alignment::Centered);
+    SetupButton (&itemBox_3->buy_3, ButtonType::BUY_3, data->spriteBuffer, GetElementRect(parent, ElementLayout::BUY_3), Alignment::Centered);
 }
 void RenderItemBox_3(ItemBox_3* itemBox_3, GameData* data, SDL_Renderer* renderer, FontAtlas* font_matrix, Camera* camera){
     SDL_RenderTexture(renderer, itemBox_3->image_3->texture, nullptr, &itemBox_3->image_3_rect);
@@ -592,7 +613,7 @@ void InitializeShopScreen(ShopPanel* shop_panel, GameData* data){
     shop_panel->itemBox_2.type = PANEL_TYPE::ITEM_2;
     shop_panel->itemBox_2.is_active = true;
     shop_panel->itemBox_2.rect = ToScreenRect(PanelLayouts::ITEM_BOX_2);
-    //ITEM_#
+    //ITEM_3
     shop_panel->itemBox_3.type = PANEL_TYPE::ITEM_3;
     shop_panel->itemBox_3.is_active = true;
     shop_panel->itemBox_3.rect = ToScreenRect(PanelLayouts::ITEM_BOX_3);

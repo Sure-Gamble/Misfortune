@@ -6,6 +6,7 @@
 #include "spriteLibrary.h"
 #include "convertControl.h"
 
+
 struct GameData;
 void OpenDrawer(GameData* data);
 
@@ -86,6 +87,15 @@ void SetupButton(Button* button, ButtonType type, Sprite* spriteBuffer, SDL_FRec
     button->sprite = GetSprite(SPRITE_ID::scrip_reset, spriteBuffer);
     break;
   case ButtonType::BUY:
+    button->sprite = GetSprite(SPRITE_ID::arrow_up, spriteBuffer);
+    break;
+  case ButtonType::BUY_1:
+    button->sprite = GetSprite(SPRITE_ID::arrow_up, spriteBuffer);
+    break;
+  case ButtonType::BUY_2:
+    button->sprite = GetSprite(SPRITE_ID::arrow_up, spriteBuffer);
+    break;
+  case ButtonType::BUY_3:
     button->sprite = GetSprite(SPRITE_ID::arrow_up, spriteBuffer);
     break;
   case ButtonType::REROLL:
@@ -183,6 +193,13 @@ void PressButton(Button *button, GameData *data){
   case ButtonType::RESET:
     break;
   case ButtonType::BUY:
+    break;
+  case ButtonType::BUY_1:
+  BuyP
+    break;
+  case ButtonType::BUY_2:
+    break;
+  case ButtonType::BUY_3:
     break;
   case ButtonType::REROLL:
     break;
