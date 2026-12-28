@@ -432,11 +432,12 @@ void RenderMainPanel(MainPanel* main_panel, GameData* data, SDL_Renderer* render
     SDL_RenderTexture(renderer, main_panel->player_5->texture, nullptr, &main_panel->player_5_rect);
 */
     //elements
+    /*
     SDL_RenderTexture(renderer, main_panel->cpu_1_show->texture, nullptr, &main_panel->cpu_1_show_rect);
     SDL_RenderTexture(renderer, main_panel->cpu_2_show->texture, nullptr, &main_panel->cpu_2_show_rect);
     SDL_RenderTexture(renderer, main_panel->cpu_3_show->texture, nullptr, &main_panel->cpu_3_show_rect);
     SDL_RenderTexture(renderer, main_panel->player_show->texture, nullptr, &main_panel->player_show_rect);
-
+*/
     RenderButton(&main_panel->drawer_button, false, renderer);
 }
 

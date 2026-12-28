@@ -39,18 +39,23 @@ struct ScreenInfo{
 static const int MAX_OPPONENTS = 3;
 
 static const int MAX_FLYING_CARDS = 64;
+static const int FLIGHT_TO_HAND    = 0;   // landar på en handplats (utdelning och ersättningskort), startar från dealer-högen
+static const int FLIGHT_TO_DISCARD = 1;   // landar på discard-högen
+static const int FLIGHT_TO_TABLE   = 2;   // landar på sin plats på bordet (utspelat kort)
 
 struct FlyingCard {
     bool      active;
-    int       spriteID;     // bildnummer som ritas medan kortet är på väg
+    int       kind;         // FLIGHT_TO_HAND / FLIGHT_TO_DISCARD / FLIGHT_TO_TABLE
+    int       spriteID;
     SDL_FRect from;
     SDL_FRect to;
-    float     delay;        // sekunder tills kortet börjar flyga
-    float     t;            // 0 till 1 längs flygturen
-    float     duration;     // flygtid i sekunder
-    float     angleTo;      // vinkel vid landning: 0, eller 90 för sidospelarna
+    float     delay;
+    float     t;
+    float     duration;
+    float     angleFrom;    // vinkel vid start: 0, eller 90 för sidospelarnas hand
+    float     angleTo;
     int       owner;        // -1 = spelaren, 0-2 = motståndare
-    int       slot;         // handplats 0-4 som blir synlig när kortet landat, -1 = ingen
+    int       slot;         // handplats 0-4 (bara FLIGHT_TO_HAND), annars -1
 };
 
 struct GameData {
@@ -183,6 +188,14 @@ struct GameData {
   bool       opponentCardVisible[MAX_OPPONENTS][HAND_SIZE];
   SDL_FRect  deckRect;       // var dealer-högen ritas just nu, den glider mellan platserna
   bool       dealing;        // true medan korten delas ut
+
+  bool       playerPlayedVisible;                   // false medan det utspelade kortet är på väg
+  bool       opponentPlayedVisible[MAX_OPPONENTS];
+  int        opponentLeadSlot;                      // handplatsen som ledarkortet kom från
+  SDL_FRect  discardRect;                           // var discard-högen ritas just nu
+  int        discardPileCount;                      // antal kort som landat i discard-högen
+  int        discardPileTop;                        // bildnummer på översta kortet
+
 
  };
 

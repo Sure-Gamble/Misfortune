@@ -14,7 +14,7 @@ static const SpriteDataEntry all_sprite_data[] = {
   {SPRITE_ID::Apple, "assets/sprites/apple.png"},
   {SPRITE_ID::Wall, "assets/sprites/wall.png"},
   {SPRITE_ID::Ground, "assets/sprites/ground.png"},
-  {SPRITE_ID::Back, "assets/sprites/cards/BackgPlaceholder.png"},
+  {SPRITE_ID::Back, "assets/sprites/Card_assets/card_back.png"},
   {SPRITE_ID::Ground2, "assets/sprites/ground.png"},
   {SPRITE_ID::Ground3, "assets/sprites/ground.png"},
   {SPRITE_ID::Ground4, "assets/sprites/ground.png"},

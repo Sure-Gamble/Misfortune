@@ -193,7 +193,7 @@ extern "C" {
 
     data->deckRect = data->mainPanel->deckBox.deck_inactive_rect;
     data->dealing = false;
-
+    data->discardRect = data->mainPanel->deckBox.deck_inactive_rect;
 
    
     DealHands(data);       // fem kort var till spelaren och motståndaren
@@ -290,7 +290,7 @@ static void RestartGame(GameData* data){
 }
 
 
-static const float TRICK_PAUSE_SECONDS = 1.0f;     // så länge sticket ligger kvar på bordet
+static const float TRICK_PAUSE_SECONDS = 1.5f;     // så länge sticket ligger kvar på bordet
 
 void ApplyTrickOutcome(GameData* data, const TrickOutcome& t){
     switch(t.result){
