@@ -30,12 +30,9 @@ void UpdatePanelButtons(GameData *data, float mx, float my, bool mouseDown, bool
 
   Button* panelButtons[] = {
       &t->place_bet,
-      &d->item_1,
-      &d->item_2,
-      &d->item_3,
-      &d->item_4,
-      &d->item_5,
-      &d->item_6,
+      &d->ticket_1,
+      &d->ticket_2,
+      &d->ticket_3,
       &m->drawer_button
   };
 
@@ -91,7 +88,7 @@ void UpdatePanelValues(GameData *data){
 	t->bet_value.value    = data->scripAmountBetted;    // insatsen från slidern
 
 	ValueBox* counterBoxes[] = { &c->counter_int_1, &c->counter_int_2, &c->counter_int_3, &c->counter_int_4, &c->counter_int_5 };
-	SetValueBoxDigits(data->quotaOfTokensRequiredToWin, counterBoxes, 5);   // räknaren visar kvoten
+	SetValueBoxDigits(data->scripGoal, counterBoxes, 5);   // räknaren visar scrip-målet
 
 	UpdateTrinketBox(data);
 }

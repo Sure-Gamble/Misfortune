@@ -76,12 +76,10 @@ struct TrinketBox : Panel {
 struct Drawer : Panel {
 	PANEL_TYPE type = PANEL_TYPE::DRAWER;
 	bool is_open = false;
-	Button item_1;
-	Button item_2;
-	Button item_3;
-	Button item_4;
-	Button item_5;
-	Button item_6;
+	Button ticket_1;
+	Button ticket_2;
+	Button ticket_3;
+	ValueBox scrip_vb;
 };
 
 struct WonHands : Panel {

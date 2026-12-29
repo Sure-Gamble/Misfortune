@@ -60,26 +60,17 @@ void SetupButton(Button* button, ButtonType type, Sprite* spriteBuffer, SDL_FRec
   case ButtonType::SCRIP_LESS:
     button->sprite = GetSprite(SPRITE_ID::arrow_down, spriteBuffer);
     break;
-  case ButtonType::ITEM_1:
-    button->sprite = GetSprite(SPRITE_ID::TestPerk10, spriteBuffer);
+  case ButtonType::TICKET_1:
+    button->sprite = GetSprite(SPRITE_ID::Placeholder_grey, spriteBuffer);
     break;
-  case ButtonType::ITEM_2:
-    button->sprite = GetSprite(SPRITE_ID::TestPerk11, spriteBuffer);
+  case ButtonType::TICKET_2:
+    button->sprite = GetSprite(SPRITE_ID::Placeholder_grey, spriteBuffer);
     break;
-  case ButtonType::ITEM_3:
-    button->sprite = GetSprite(SPRITE_ID::TestPerk12, spriteBuffer);
-    break;
-  case ButtonType::ITEM_4:
-    button->sprite = GetSprite(SPRITE_ID::Perk_LadyBug, spriteBuffer);
-    break;
-  case ButtonType::ITEM_5:
-    button->sprite = GetSprite(SPRITE_ID::Perk_Lucky7, spriteBuffer);
-    break;
-  case ButtonType::ITEM_6:
-    button->sprite = GetSprite(SPRITE_ID::Perk_HorseShoe, spriteBuffer);
+  case ButtonType::TICKET_3:
+    button->sprite = GetSprite(SPRITE_ID::Placeholder_grey, spriteBuffer);
     break;
   case ButtonType::DRAWER_BUTTON:
-    button->sprite = GetSprite(SPRITE_ID::arrow_down, spriteBuffer);
+    button->sprite = GetSprite(SPRITE_ID::drawer_button, spriteBuffer);
     break;
     /*
   case ButtonType::BET_50:
@@ -160,17 +151,13 @@ void PressButton(Button *button, GameData *data){
   case ButtonType::SCRIP_LESS:
     AdjustBuyTokens(data, -1);
     break;
-  case ButtonType::ITEM_1:
-     case ButtonType::ITEM_2:
+  case ButtonType::TICKET_1:
     break;
-  case ButtonType::ITEM_3:
+  case ButtonType::TICKET_2:
     break;
-  case ButtonType::ITEM_4:
+  case ButtonType::TICKET_3:
     break;
-  case ButtonType::ITEM_5:
-    break;
-  case ButtonType::ITEM_6:
-    break;
+
   case ButtonType::DRAWER_BUTTON:
     OpenDrawer(data);
     break;
