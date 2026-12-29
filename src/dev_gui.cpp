@@ -5,6 +5,7 @@
 #include "gameState.h"
 #include "imgui/imgui.h"
 #include "imgui/imgui_impl_sdlrenderer3.h"
+#include "panelControl.h"
 #include "SDL3/SDL_render.h"
 #include "imgui/imgui_internal.h"
 #include <cstddef>
@@ -93,6 +94,27 @@ void DEV::Draw(GameData* data, SDL_Renderer* renderer){
   ImGui::Text("equalCardBonus: %d", data->equalCardBonus);
   ImGui::Text("roundIndex: %d", data->roundIndex);
   ImGui::Text("levelIndex: %d", data->levelIndex);
+
+  //perks
+  ImGui::Separator();
+  ImGui::Text("Perks (for player)");
+  ImGui::Checkbox("The Crown",    &data->perkTheCrownActiveForPlayer);
+  ImGui::Checkbox("Crystal Ball", &data->perkCrystalBallActiveForPlayer);
+  ImGui::Checkbox("Horse Shoe",   &data->perkHorseShoeActiveForPlayer);
+  ImGui::Checkbox("Lady Bug",     &data->perkLadyBugActiveForPlayer);
+  ImGui::Checkbox("Lucky 7",      &data->perkLucky7ActiveForPlayer);
+  ImGui::Checkbox("Lucky Coin",   &data->perkLuckyCoinActiveForPlayer);
+  ImGui::Checkbox("Lucky Star",   &data->perkLuckyStarActiveForPlayer);
+  ImGui::Checkbox("Rabbit's Foot",&data->perkRabbitsFootActiveForPlayer);
+  ImGui::Text("perkBonusThisHand: %d", data->perkBonusThisHand);
+
+  ImGui::Text("Perk effect test (slå på perken först)");
+  for(int i = 0; i < 8; ++i){
+      char label[16];
+      snprintf(label, sizeof(label), "Fx %d", i);
+      if(ImGui::Button(label)) TriggerPerkEffect(data, i, 25);
+      if(i < 7) ImGui::SameLine();
+  }
 
   ImGui::End();
 

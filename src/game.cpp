@@ -207,6 +207,7 @@ extern "C" {
     data->dealing = false;
     data->discardRect = data->mainPanel->deckBox.deck_inactive_rect;
 
+    ResetPerkEffects(data);
    
     DealHands(data);       // fem kort var till spelaren och motståndaren
   }
@@ -366,6 +367,7 @@ void ApplyTrickOutcome(GameData* data, const TrickOutcome& t){
 
     UpdateCardAnimations(data, dt);
     UpdateDeckPile(data, dt);
+    UpdatePerkEffects(data, dt);
 
         // Banan är slut: visa resultatet en stund, sedan butik eller game over
     if(data->levelResult != 0){
@@ -591,6 +593,7 @@ void ApplyTrickOutcome(GameData* data, const TrickOutcome& t){
     DrawHandResult(data, renderer);
     //DrawOwnedPerks(data, renderer);
     DrawShop(data, renderer);
+    DrawPerkEffects(data, renderer);
     DrawTrinketTooltip(data, renderer);
   }
 

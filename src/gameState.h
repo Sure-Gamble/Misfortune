@@ -192,10 +192,14 @@ struct GameData {
   bool       playerPlayedVisible;                   // false medan det utspelade kortet är på väg
   bool       opponentPlayedVisible[MAX_OPPONENTS];
   int        opponentLeadSlot;                      // handplatsen som ledarkortet kom från
-  bool opponentLeadWaiting;   // ledarkortet ligger kvar i handen tills det flyger ut
+  bool       opponentLeadWaiting;   // ledarkortet ligger kvar i handen tills det flyger ut
   SDL_FRect  discardRect;                           // var discard-högen ritas just nu
   int        discardPileCount;                      // antal kort som landat i discard-högen
   int        discardPileTop;                        // bildnummer på översta kortet
+
+  float      perkEffectTimer[12];    // sekunder kvar av effekten per perk (samma index som PERK_INFO), 0 = ingen
+  int        perkEffectAmount[12];   // beloppet som ska visas ovanför ikonen, t.ex. 25
+  bool       perkEffectPending[12];  // effekten väntar på att alla kort ska landa
 
   float wiggleTimer;      // sekunder kvar av wigglen, 0 = ingen
   int   wiggleSeat;       // vem som wigglar: -1 = spelaren, 0-2 = motståndare
