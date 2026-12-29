@@ -1,0 +1,10 @@
+C:/LOCAL/GD26/PROJECTS/Misfortune/build-release/CMakeFiles/misfortune_common.dir
+C:/LOCAL/GD26/PROJECTS/Misfortune/build-release/CMakeFiles/misfortune.dir
+C:/LOCAL/GD26/PROJECTS/Misfortune/build-release/CMakeFiles/misfortune_game.dir
+C:/LOCAL/GD26/PROJECTS/Misfortune/build-release/CMakeFiles/copy_assets.dir
+C:/LOCAL/GD26/PROJECTS/Misfortune/build-release/CMakeFiles/edit_cache.dir
+C:/LOCAL/GD26/PROJECTS/Misfortune/build-release/CMakeFiles/rebuild_cache.dir
+C:/LOCAL/GD26/PROJECTS/Misfortune/build-release/CMakeFiles/list_install_components.dir
+C:/LOCAL/GD26/PROJECTS/Misfortune/build-release/CMakeFiles/install.dir
+C:/LOCAL/GD26/PROJECTS/Misfortune/build-release/CMakeFiles/install/local.dir
+C:/LOCAL/GD26/PROJECTS/Misfortune/build-release/CMakeFiles/install/strip.dir

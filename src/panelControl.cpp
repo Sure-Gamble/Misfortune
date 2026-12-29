@@ -88,7 +88,7 @@ void UpdatePanelValues(GameData *data){
 	t->bet_value.value    = data->scripAmountBetted;    // insatsen från slidern
 
 	ValueBox* counterBoxes[] = { &c->counter_int_1, &c->counter_int_2, &c->counter_int_3, &c->counter_int_4, &c->counter_int_5 };
-	SetValueBoxDigits(data->quotaOfTokensRequiredToWin, counterBoxes, 5);   // räknaren visar kvoten
+	SetValueBoxDigits(data->scripGoal, counterBoxes, 5);   // räknaren visar scrip-målet
 
 	UpdateTrinketBox(data);
 }
