@@ -1,5 +1,6 @@
 //effects.h
 #pragma once
+#pragma pack(push, 8)
 #include "SDL3/SDL_render.h"
 
 struct GameData;
@@ -15,6 +16,8 @@ struct Particle{
 	float drag = 0;
 	int frame = 0;
 };
+
+#pragma pack(pop)
 
 void SpawnBurst(GameData* data, float x, float y, int count, float gravity = 0.0f, float drag = 2.5f);
 void UpdateParticles(GameData* data, float dt);

@@ -1,4 +1,6 @@
 #pragma once
+#pragma pack(push, 8)
+
 #include "arena.h"
 #include "audioSystem.h"
 #include "bet.h"
@@ -18,6 +20,7 @@
 //#include "shop.h"
 
 struct MainPanel;
+struct ShopPanel;
 
 struct CardHand {
     Card cards[5];
@@ -64,6 +67,7 @@ struct GameData {
   Sprite* spriteBuffer;
   AudioSystem audio;
   FontAtlas font;
+  FontAtlas font_matrix;
   FontAtlas menuFont;
   bool running;
   Memory::Arena* arena_main;
@@ -74,6 +78,7 @@ struct GameData {
   Camera camera;
   ScreenInfo screen;
   MainPanel* mainPanel;
+  ShopPanel* shopPanel;
   ImGuiContext* imGui_context;
   const float* dt;  
   float* dt_scaler;
@@ -203,4 +208,6 @@ struct GameData {
 
 
  };
+
+#pragma pack(pop)
 

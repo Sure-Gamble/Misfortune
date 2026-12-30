@@ -95,11 +95,13 @@ extern "C" {
 
   void SetUpBoilerplate(GameData* data, SDL_Window* window, SDL_Renderer* renderer){
     data->mainPanel = new MainPanel();
+    data->shopPanel = new ShopPanel();
     DEV::Initialize(window, renderer);
     InitializeAudioSystem(&data->audio, data->arena_main);
     AssetManagement::LoadAllSFX(&data->audio);
     AssetManagement::LoadAllSprites(data->spriteBuffer, renderer);
     AssetManagement::LoadFont(renderer, "assets/fonts/Bernard MT Condensed Regular.ttf", &data->font, 48);
+    AssetManagement::LoadFont(renderer, "assets/fonts/MatrixtypeBold-yYyB5.ttf", &data->font_matrix, 10);
     AssetManagement::LoadFont(renderer, "assets/fonts/ByteBounce.ttf", &data->menuFont, 48);
     InitializeLayout(data->mainPanel, data);
     data->imGui_context = ImGui::GetCurrentContext();
@@ -590,7 +592,7 @@ void ApplyTrickOutcome(GameData* data, const TrickOutcome& t){
     DrawPhaseHint(data, renderer);
     DrawHandResult(data, renderer);
     //DrawOwnedPerks(data, renderer);
-    DrawShop(data, renderer);
+    RenderShop(data->shopPanel, data, renderer, &data->font_matrix, &data->camera);
     DrawTrinketTooltip(data, renderer);
   }
 

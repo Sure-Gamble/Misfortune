@@ -1,5 +1,6 @@
 //cardFlip.h
 #pragma once
+#pragma pack(push, 8)
 #include "SDL3/SDL_rect.h"
 #include "SDL3/SDL_render.h"
 
@@ -13,6 +14,8 @@ struct CardFlip{
 	float startOffsetX = -390.0f;   // var kortet startar i förhållande till viloplatsen, i pixlar. Negativt = åt vänster
   	float startOffsetY = 0.0f;      // samma i y-led. 0 = ingen förflyttning uppåt eller nedåt
 };
+
+#pragma pack(pop)
 
 void ResetFlip(CardFlip* flip);			//kortets baksida
 void StartFlipp(CardFlip* flip);		//fram till bak eller bak till fram

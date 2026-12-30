@@ -30,6 +30,11 @@ enum class PANEL_TYPE{
 	DRAWER,
 	WON_HANDS,
 	COUNTER,
+	//
+	SHOP_PANEL,
+	ITEM_1,
+	ITEM_2,
+	ITEM_3,
 };
 
 
@@ -174,6 +179,42 @@ struct MainPanel : Panel {
 
 };
 
+struct ItemBox_1 : Panel {
+	Sprite* image_1;
+	SDL_FRect image_1_rect;
+	ValueBox description_1;
+	Button buy_1;
+};
+
+struct ItemBox_2 : Panel {
+	Sprite* image_2;
+	SDL_FRect image_2_rect;
+	ValueBox description_2;
+	Button buy_2;
+};
+
+struct ItemBox_3 : Panel {
+	Sprite* image_3;
+	SDL_FRect image_3_rect;
+	ValueBox description_3;
+	Button buy_3;
+};
+
+struct ShopPanel : Panel {
+	PANEL_TYPE type = PANEL_TYPE::SHOP_PANEL;
+	ValueBox scrip_total;
+	ValueBox reroll_cost;
+	Button reroll;
+	Button next_round;
+	Sprite* ticket_out;
+	SDL_FRect ticket_out_rect;
+	Sprite* trinket_out;
+	SDL_FRect trinket_out_rect;
+	ItemBox_1 itemBox_1;
+	ItemBox_2 itemBox_2;
+	ItemBox_3 itemBox_3;
+};
+
 SDL_FRect ToScreenRect(NormalizedRect layout);
 
 void RenderMainPanel(MainPanel* main_panel, GameData* data, SDL_Renderer* renderer, FontAtlas* font, Camera* camera);
@@ -185,5 +226,12 @@ void RenderWonHands(WonHands* won_hands, GameData* data, SDL_Renderer* renderer,
 void RenderCounter(Counter* counter, GameData* data, SDL_Renderer* renderer, FontAtlas* font, Camera* camera);
 
 void InitializeLayout (MainPanel* main_panel, GameData* data);
+////
+void RenderShop(ShopPanel* shop_panel, GameData* data, SDL_Renderer* renderer, FontAtlas* font_matrix, Camera* camera);
+void RenderItemBox_1(ItemBox_1* itemBox_1, GameData* data, SDL_Renderer* renderer, FontAtlas* font_matrix, Camera* camera);
+void RenderItemBox_2(ItemBox_2* itemBox_2, GameData* data, SDL_Renderer* renderer, FontAtlas* font_matrix, Camera* camera);
+void RenderItemBox_3(ItemBox_3* itemBox_3, GameData* data, SDL_Renderer* renderer, FontAtlas* font_matrix, Camera* camera);
+
+void InitializeShopScreen(ShopPanel* shop_panel, GameData* data);
 
 //void OpenDrawer(GameData* data);
