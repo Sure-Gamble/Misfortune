@@ -50,6 +50,7 @@ static const float LEVEL_RESULT_FADE    = 0.5f;   // så länge tonas texten ut 
 static const float HAND_END_PAUSE_SECONDS = 2.0f;   // paus efter handens sista stick, så texten hinner läsas
 static const float RESULT_TEXT_SCALE      = 0.6f;   // storlek på YouWin/YouLoose, justera efter kortens storlek
 static const float TRICK_PAUSE_SECONDS = 2.0f;
+static const float NEXT_HAND_DELAY_SECONDS = 0.8f;   // paus efter att sista sticket landat, innan nästa hand delas ut
 
 static int ScripGoalForLevel(int level){  // bana 1 = 300, bana 2 = 500, bana 3 = 700 ...
     return 300 + 200 * (level - 1);
@@ -275,21 +276,19 @@ static void GameOver(GameData* data){
 static void OnHandFinished(GameData* data){
     data->handsPlayedThisLevel++;
 
+    CollectLastTrick(data);                                              // sista sticket flyger ner i ruta 5
+
     bool outOfScrip  = (data->scripAmount <= 0);                         // slut på scrip: förlorat direkt
     bool lastHand    = (data->handsPlayedThisLevel >= HANDS_PER_LEVEL);  // sista handen på banan
     if(outOfScrip || lastHand){
         bool won = !outOfScrip && data->scripAmount >= data->scripGoal;
-        data->levelResult = won ? 1 : 2;                                 // texten visas, sedan går spelet vidare i UpdateGameplay
+        data->levelResult = won ? 1 : 2;
         data->levelResultTimer = LEVEL_RESULT_SECONDS;
         return;
     }
 
-    int needed = (data->HAND_SIZE + 3) * (1 + data->opponentCountNext);  // ny hand, med plats för 3 kast var
-    if(data->deckIndex + needed > data->DECK_SIZE){
-        ShuffleDeck(data);
-        data->deckIndex = 0;
-    }
-    DealHands(data);
+    data->nextHandPending = true;                                        // UpdateGameplay blandar och delar ut när korten landat
+    data->nextHandTimer   = NEXT_HAND_DELAY_SECONDS;
 }
 
 // Börjar om från bana 1. Perks nollställs och butiken startas om.
@@ -419,6 +418,20 @@ void ApplyTrickOutcome(GameData* data, const TrickOutcome& t){
                 else                    ClearTable(data);      // bordet rensas, motståndarens ledarkort läggs ut
             }
         }
+
+        else if(data->nextHandPending){
+        if(!CardsAreMoving(data)){
+            data->nextHandTimer -= dt;                                   // byt dt mot det din deltatid heter
+            if(data->nextHandTimer <= 0.0f){
+                data->nextHandPending = false;
+                ShuffleDeck(data);                                       // ny blandning inför nästa hand
+                data->deckIndex = 0;
+                DealHands(data);
+            }
+        }
+    }
+
+        
         else if(!CardsAreMoving(data)){
             int tricksBefore = data->tricksPlayed;
             TrickOutcome outcome = HandleCardInput(data, mx, my, mousePressedNow);

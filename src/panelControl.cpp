@@ -149,7 +149,7 @@ static const float PERK_EFFECT_SCALE   = 0.35f;    // hur mycket ikonen växer (
 static const float PERK_EFFECT_LIFT    = 8.0f;     // pixlar ikonen lyfts uppåt
 static const float PERK_TEXT_SCALE     = 0.6f;     // textens grundstorlek, atlasen är 48 pt
 static const float PERK_TEXT_GROW      = 0.6f;     // hur mycket texten växer (större än ikonens 0.35)
-static const float PERK_TEXT_RISE      = 24.0f;    // pixlar texten glider uppåt under effekten
+static const float PERK_TEXT_RISE      = 50.0f;    // pixlar texten glider uppåt under effekten
 
 // Ikoner i SAMMA ordning som PERK_INFO.
 static const SPRITE_ID PERK_SPRITE[12] = {
@@ -183,33 +183,7 @@ void UpdatePerkEffects(GameData* data, float dt){
     }
 }
 
-/*
 
-// Ritar en förstorad kopia av ikonen över trinketen medan effekten pågår.
-void DrawPerkEffects(GameData* data, SDL_Renderer* renderer){
-    if(data->mainPanel == nullptr) return;
-    const TrinketBox* tb = &data->mainPanel->trinketBox;
-    SDL_FRect rects[4] = { tb->trinket_1_rect, tb->trinket_2_rect, tb->trinket_3_rect, tb->trinket_4_rect };
-
-    for(int slot = 0; slot < 4; ++slot){
-        int perk = PerkInSlot(data, slot);
-        if(perk < 0 || data->perkEffectTimer[perk] <= 0.0f) continue;
-
-        float t    = 1.0f - data->perkEffectTimer[perk] / PERK_EFFECT_SECONDS;   // 0 till 1
-        float lift = sinf(t * 3.14159265f);                                       // 0 -> 1 -> 0
-        float s    = 1.0f + PERK_EFFECT_SCALE * lift;
-
-        SDL_FRect r = rects[slot];
-        float cx = r.x + r.w / 2.0f;
-        float cy = r.y + r.h / 2.0f;
-        r.w *= s;
-        r.h *= s;
-        r.x = cx - r.w / 2.0f;
-        r.y = cy - r.h / 2.0f - lift * PERK_EFFECT_LIFT;
-        SDL_RenderTexture(renderer, GetSprite(PERK_SPRITE[perk], data->spriteBuffer)->texture, nullptr, &r);
-    }
-}
-*/
 
 
 static const float TOOLTIP_TITLE_SCALE = 0.65f;     // rubrikens storlek, atlasen är 48 pt
@@ -294,9 +268,10 @@ void DrawPerkEffects(GameData* data, SDL_Renderer* renderer){
         float tw = WordWidth(f, text, (int)strlen(text), ts);
         float th = f->glyphs['H'].atlasPosition.h * ts;
         float tx = cx - tw / 2.0f;
-        float ty = rects[slot].y - th - 6.0f - t * PERK_TEXT_RISE;
+        float ty = cy - th / 2.0f - t * PERK_TEXT_RISE;       // börjar mitt på trinketen och stiger uppåt
 
-        SDL_SetTextureAlphaMod(f->atlasTexture, (Uint8)(255.0f * lift));
+        float a = fminf(1.0f, lift * 2.0f);                   // tonar in snabbt, ut mot slutet
+        SDL_SetTextureAlphaMod(f->atlasTexture, (Uint8)(255.0f * a));
         if(amount >= 0) SDL_SetTextureColorMod(f->atlasTexture, 255, 215, 100);    // guld för bonus
         else            SDL_SetTextureColorMod(f->atlasTexture, 255, 90, 80);      // rött för avdrag
         DrawWrapped(f, renderer, text, tx, ty, 1000.0f, ts, true);

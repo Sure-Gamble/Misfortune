@@ -182,10 +182,14 @@ void UpdateCardAnimations(GameData* data, float dt){
                 data->discardPileCount++;
                 data->discardPileTop = f.spriteID;
             }
+            else if(f.kind == FLIGHT_TO_TRICK){
+                data->trickPileCount[f.slot]++;
+                data->trickPileTop[f.slot] = (f.owner == 1) ? f.spriteID : (int)SPRITE_ID::Back;   // owner 1 = lägg framsidan upp
+            }
             else{
                 if(f.owner < 0) data->playerPlayedVisible = true;
                 else            data->opponentPlayedVisible[f.owner] = true;
-            }
+            }            
         }
     }
     if(data->dealing && !CardsAreMoving(data)) data->dealing = false;
@@ -258,7 +262,11 @@ void DealHands(GameData* data){
     data->wiggleTimer   = 0.0f;
     data->wiggleSeat    = -1;
     data->wigglePending = false;
-    data->opponentLeadWaiting = false;  
+    data->opponentLeadWaiting = false;
+    for(int s = 0; s < 5; ++s){
+        data->trickPileCount[s] = 0;
+        data->trickPileTop[s]   = 0;
+    }
     StartDealAnimation(data);
 }
 
@@ -271,7 +279,58 @@ void SetOpponentCount(GameData* data, int n){
     if(data->deckIndex + needed <= data->DECK_SIZE) DealHands(data);
 }
 
+
+// Platsen för stickhög 0-4
+static SDL_FRect GetTrickPileRect(const GameData* data, int i){
+    if(data->mainPanel == nullptr) return SDL_FRect{0, 0, 0, 0};
+    const auto& w = data->mainPanel->wonHands;
+    switch(i){
+        case 0: return w.won_1_rect;
+        case 1: return w.won_2_rect;
+        case 2: return w.won_3_rect;
+        case 3: return w.won_4_rect;
+        case 4: return w.won_5_rect;
+    }
+    return SDL_FRect{0, 0, 0, 0};
+}
+
+// Flyttar korten som ligger på bordet till stickets hög. Ligger ditt kort överst med framsidan upp om du vann.
+static void CollectTrick(GameData* data){
+    if(data->mainPanel == nullptr) return;
+    int slot = data->tricksPlayed - 1;                    // stick 1 hamnar i hög 0
+    if(slot < 0 || slot >= 5) return;
+    SDL_FRect to = GetTrickPileRect(data, slot);
+    bool playerWon = (data->lastTrickWinner < 0);
+
+    float d = 0.0f;
+    for(int o = 0; o < data->opponentCount; ++o){
+        if(data->opponentsPlayedCard[o] <= 0) continue;
+        StartFlight(data, FLIGHT_TO_TRICK, data->opponentsPlayedCard[o], GetOpponentShowRect(data, o), to,
+                    d, PLAY_FLIGHT_SECONDS, 0.0f, 0.0f, 0, slot);
+        d += DEAL_INTERVAL_SECONDS;
+    }
+    if(data->playersPlayedCard > 0){                       // ditt kort flyger sist, så det hamnar överst
+        StartFlight(data, FLIGHT_TO_TRICK, data->playersPlayedCard, data->mainPanel->player_show_rect, to,
+                    d, PLAY_FLIGHT_SECONDS, 0.0f, 0.0f, playerWon ? 1 : 0, slot);
+    }
+}
+
+// Samlar sista sticket när handen är slut och tömmer bordet så att korten inte ritas dubbelt.
+void CollectLastTrick(GameData* data){
+    CollectTrick(data);                                  // flygningarna kopierar kortens bild, så vi kan nollställa direkt
+    data->playersPlayedCard   = 0;
+    data->playerPlayedVisible = false;
+    for(int o = 0; o < data->opponentCount; ++o){
+        data->opponentsPlayedCard[o]   = 0;
+        data->opponentPlayedVisible[o] = false;
+    }
+    data->wigglePending = false;
+    data->wiggleTimer   = 0.0f;
+}
+
+
 void ClearTable(GameData* data){
+    CollectTrick(data);
     data->playersPlayedCard = 0;
     data->wiggleTimer   = 0.0f;
     data->wigglePending = false;
@@ -653,6 +712,21 @@ void DrawHands(GameData* data, SDL_Renderer* renderer){
             SDL_RenderTexture(renderer, GetSprite(id, data->spriteBuffer)->texture, NULL, &r);
         }
     }
+
+    for(int s = 0; s < 5; ++s){                                     // stickhögar nere till vänster
+        int n = data->trickPileCount[s];
+        if(n <= 0) continue;
+        SDL_FRect base = GetTrickPileRect(data, s);
+        int shown = (n > 4) ? 4 : n;
+        for(int k = 0; k < shown; ++k){
+            SDL_FRect r = base;
+            r.x += k * 2.0f;
+            r.y -= k * 2.0f;
+            SPRITE_ID id = (k == shown - 1) ? (SPRITE_ID)data->trickPileTop[s] : SPRITE_ID::Back;
+            SDL_RenderTexture(renderer, GetSprite(id, data->spriteBuffer)->texture, NULL, &r);
+        }
+    }
+    
 
     for(int opp = 0; opp < data->opponentCount; ++opp){             // motståndarnas händer
         for(int i = 0; i < data->HAND_SIZE; ++i){

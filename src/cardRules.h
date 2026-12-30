@@ -34,3 +34,4 @@ SDL_FRect GetOpponentShowRect(const GameData* data, int opp);
 void UpdateCardAnimations(GameData* data, float dt);
 void UpdateDeckPile(GameData* data, float dt);
 bool CardsAreMoving(const GameData* data);
+void CollectLastTrick(GameData* data);

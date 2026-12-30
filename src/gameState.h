@@ -42,6 +42,7 @@ static const int MAX_FLYING_CARDS = 64;
 static const int FLIGHT_TO_HAND    = 0;   // landar på en handplats (utdelning och ersättningskort), startar från dealer-högen
 static const int FLIGHT_TO_DISCARD = 1;   // landar på discard-högen
 static const int FLIGHT_TO_TABLE   = 2;   // landar på sin plats på bordet (utspelat kort)
+static const int FLIGHT_TO_TRICK   = 3;   // landar i högen för ett vunnet/förlorat stick (nere till vänster)
 
 struct FlyingCard {
     bool      active;
@@ -195,6 +196,10 @@ struct GameData {
   bool       opponentLeadWaiting;   // ledarkortet ligger kvar i handen tills det flyger ut
   SDL_FRect  discardRect;                           // var discard-högen ritas just nu
   int        discardPileCount;                      // antal kort som landat i discard-högen
+  int        trickPileCount[5];   // antal kort som landat i stickhögen 1-5
+  bool       nextHandPending;    // true medan sista sticket flyger och nästa hand väntar
+  float      nextHandTimer;      // sekunder kvar innan nästa hand delas ut
+  int        trickPileTop[5];     // bildnummer på översta kortet (baksidan eller spelarens kort)
   int        discardPileTop;                        // bildnummer på översta kortet
 
   float      perkEffectTimer[12];    // sekunder kvar av effekten per perk (samma index som PERK_INFO), 0 = ingen
