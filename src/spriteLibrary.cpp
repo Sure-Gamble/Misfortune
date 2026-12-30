@@ -14,7 +14,7 @@ static const SpriteDataEntry all_sprite_data[] = {
   {SPRITE_ID::Apple, "assets/sprites/apple.png"},
   {SPRITE_ID::Wall, "assets/sprites/wall.png"},
   {SPRITE_ID::Ground, "assets/sprites/ground.png"},
-  {SPRITE_ID::Back, "assets/sprites/cards/BackgPlaceholder.png"},
+  {SPRITE_ID::Back, "assets/sprites/Card_assets/card_back.png"},
   {SPRITE_ID::Ground2, "assets/sprites/ground.png"},
   {SPRITE_ID::Ground3, "assets/sprites/ground.png"},
   {SPRITE_ID::Ground4, "assets/sprites/ground.png"},
@@ -27,7 +27,7 @@ static const SpriteDataEntry all_sprite_data[] = {
   {SPRITE_ID::HigherButton, "assets/sprites/snake.png"},
   {SPRITE_ID::LowerButton, "assets/sprites/wall.png"},
 
-  {SPRITE_ID::Ace_of_diamonds, "assets/sprites/cards/Ace_of_diamonds.png"},
+  //{SPRITE_ID::Ace_of_diamonds, "assets/sprites/cards/Ace_of_diamonds.png"},
 
   {SPRITE_ID::Ace_of_club, "assets/sprites/cards/ace_of_club.png"},
   {SPRITE_ID::Ace_of_diamond, "assets/sprites/cards/ace_of_diamond.png"},
@@ -115,6 +115,7 @@ static const SpriteDataEntry all_sprite_data[] = {
   {SPRITE_ID::GameOverScreen, "assets/sprites/gameOverScreen.png"},
   {SPRITE_ID::VictoryScreen, "assets/sprites/victoryScreen.png"},
   {SPRITE_ID::RoundCounter, "assets/sprites/round_counter/text_Round1.png"},
+  {SPRITE_ID::MenueScreen, "assets/sprites/menueScreen.png"},
   //SPRITE_ID::button_higher_OFFHOVERON, "assets/sprites/button_higher_OFFHOVERON.png", 0, 0, 3, 1},
   //{SPRITE_ID::button_lower_OFFHOVERON, "assets/sprites/button_lower_OFFHOVERON.png", 0, 0, 3, 1},
   {SPRITE_ID::Result, "assets/sprites/buttons/result.png", 0, 0, 6, 1},
@@ -126,7 +127,7 @@ static const SpriteDataEntry all_sprite_data[] = {
   //{SPRITE_ID::convert, "assets/sprites/buttons/UI_button_converter_offhoveron.png", 0, 0, 3, 1},
   //{SPRITE_ID::quota_meter, "assets/sprites/buttons/button_input_wheel_row.png", 0, 0, 6, 1},
   //{SPRITE_ID::coin_slot, "assets/sprites/buttons/Button_keyhole_shimmer.png", 0, 0, 8, 1},
-  {SPRITE_ID::scrip_bet, "assets/sprites/buttons/Button_bet_scrip.png", 0, 0, 3, 1},
+  {SPRITE_ID::scrip_bet, "assets/sprites/buttons/UI_button_place.png", 0, 0, 3, 1},
   {SPRITE_ID::scrip_reset, "assets/sprites/buttons/Button_bet_scrip_reset.png", 0, 0, 3, 1},
   //{SPRITE_ID::bet_25, "assets/sprites/buttons/Button_scrip_numbers_25.png", 0, 0, 3, 1},
   //{SPRITE_ID::bet_50, "assets/sprites/buttons/Button_scrip_numbers_50.png", 0, 0, 3, 1},
@@ -152,17 +153,25 @@ static const SpriteDataEntry all_sprite_data[] = {
   {SPRITE_ID::TestPerk10, "assets/sprites/Test_trinket_10.png"},
   {SPRITE_ID::TestPerk11, "assets/sprites/Test_trinket_11.png"},
   {SPRITE_ID::TestPerk12, "assets/sprites/Test_trinket_12.png"},
-/*
-  {SPRITE_ID::Level_1, "assets/sprites/Level_1.png"},
-  {SPRITE_ID::Level_2, "assets/sprites/Level_2.png"},
-  {SPRITE_ID::Level_3, "assets/sprites/Level_3.png"},
-  {SPRITE_ID::Level_4, "assets/sprites/Level_4.png"},
-  {SPRITE_ID::Level_5, "assets/sprites/Level_5.png"},
-  {SPRITE_ID::Level_6, "assets/sprites/Level_6.png"},
-  {SPRITE_ID::Level_7, "assets/sprites/Level_7.png"},
-  {SPRITE_ID::Level_8, "assets/sprites/Level_8.png"},
-  {SPRITE_ID::Level_9, "assets/sprites/Level_9.png"} 
-  */
+
+  {SPRITE_ID::Level_1, "assets/sprites/round_counter/text_Round1.png"},
+  {SPRITE_ID::Level_2, "assets/sprites/round_counter/text_Round2.png"},
+  {SPRITE_ID::Level_3, "assets/sprites/round_counter/text_Round3.png"},
+  {SPRITE_ID::Level_4, "assets/sprites/round_counter/text_Round4.png"},
+  {SPRITE_ID::Level_5, "assets/sprites/round_counter/text_Round5.png"},
+  {SPRITE_ID::Level_6, "assets/sprites/round_counter/text_Round6.png"},
+  {SPRITE_ID::Level_7, "assets/sprites/round_counter/text_Round7.png"},
+  {SPRITE_ID::Level_8, "assets/sprites/round_counter/text_Round8.png"},
+  {SPRITE_ID::Level_9, "assets/sprites/round_counter/text_Round9.png"},
+
+  {SPRITE_ID::DiscardCard, "assets/sprites/round_counter/text_discard2.png"},
+  {SPRITE_ID::PlaceBet,   "assets/sprites/round_counter/text_PlaceABet2.png"},
+  {SPRITE_ID::PlayCard, "assets/sprites/round_counter/text_PlayACard2.png"},
+  {SPRITE_ID::YouWin, "assets/sprites/round_counter/text_player_win.png"},
+  {SPRITE_ID::YouLoose, "assets/sprites/round_counter/text_comp_win.png"},
+
+  {SPRITE_ID::UI_slider, "assets/sprites/buttons/UI_slider_BUTTON.png"},
+  
   };
 
 Sprite* GetSprite(SPRITE_ID sprite_id, Sprite* spriteBuffer){

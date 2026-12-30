@@ -41,6 +41,26 @@ struct ScreenInfo{
 
 static const int MAX_OPPONENTS = 3;
 
+static const int MAX_FLYING_CARDS = 64;
+static const int FLIGHT_TO_HAND    = 0;   // landar på en handplats (utdelning och ersättningskort), startar från dealer-högen
+static const int FLIGHT_TO_DISCARD = 1;   // landar på discard-högen
+static const int FLIGHT_TO_TABLE   = 2;   // landar på sin plats på bordet (utspelat kort)
+
+struct FlyingCard {
+    bool      active;
+    int       kind;         // FLIGHT_TO_HAND / FLIGHT_TO_DISCARD / FLIGHT_TO_TABLE
+    int       spriteID;
+    SDL_FRect from;
+    SDL_FRect to;
+    float     delay;
+    float     t;
+    float     duration;
+    float     angleFrom;    // vinkel vid start: 0, eller 90 för sidospelarnas hand
+    float     angleTo;
+    int       owner;        // -1 = spelaren, 0-2 = motståndare
+    int       slot;         // handplats 0-4 (bara FLIGHT_TO_HAND), annars -1
+};
+
 struct GameData {
   EditorData editor_data;
   Input input;
@@ -48,6 +68,7 @@ struct GameData {
   AudioSystem audio;
   FontAtlas font;
   FontAtlas font_matrix;
+  FontAtlas menuFont;
   bool running;
   Memory::Arena* arena_main;
   Memory::Arena* arena_images;
@@ -157,7 +178,34 @@ struct GameData {
   int  perkBonusThisHand;   // perkbonusar som betalas ut i slutet av handen
   float trickPauseTimer;    // sekunder kvar av pausen efter ett stick, 0 = ingen paus
 
+  int handsPlayedThisLevel;   // antal avslutade händer på nuvarande bana
+  int scripGoal;              // scrip du ska ha efter sista handen för att klara banan
+  float roundBannerTimer;     // sekunder kvar som banderollen visas, 0 = den syns inte
+  float playHintTimer;        // sekunder kvar som "Play a card" visas, 0 = den syns inte
+  int   levelResult;          // 0 = inget resultat visas, 1 = banan klarad, 2 = banan förlorad
+  float levelResultTimer;     // sekunder kvar som resultattexten visas
+  int lastTrickWinner;        // vem som tog senaste sticket: -1 = spelaren, 0-2 = motståndare
+
   BetSlider betSlider;
+
+  FlyingCard flyingCards[MAX_FLYING_CARDS];
+  bool       playerCardVisible[HAND_SIZE];                    // false medan kortet är på väg
+  bool       opponentCardVisible[MAX_OPPONENTS][HAND_SIZE];
+  SDL_FRect  deckRect;       // var dealer-högen ritas just nu, den glider mellan platserna
+  bool       dealing;        // true medan korten delas ut
+
+  bool       playerPlayedVisible;                   // false medan det utspelade kortet är på väg
+  bool       opponentPlayedVisible[MAX_OPPONENTS];
+  int        opponentLeadSlot;                      // handplatsen som ledarkortet kom från
+  bool opponentLeadWaiting;   // ledarkortet ligger kvar i handen tills det flyger ut
+  SDL_FRect  discardRect;                           // var discard-högen ritas just nu
+  int        discardPileCount;                      // antal kort som landat i discard-högen
+  int        discardPileTop;                        // bildnummer på översta kortet
+
+  float wiggleTimer;      // sekunder kvar av wigglen, 0 = ingen
+  int   wiggleSeat;       // vem som wigglar: -1 = spelaren, 0-2 = motståndare
+  bool  wigglePending;    // true tills alla kort landat, då startar wigglen
+
 
  };
 
