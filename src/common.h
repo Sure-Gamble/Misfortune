@@ -6,8 +6,8 @@
 
 #define loop(i, e) for(int i = 0; i < e; i++)
 
-constexpr size_t GAME_MEMORY_ALLOWANCE = MEGABYTES(14);
-constexpr size_t AUDIO_MEMORY_ALLOWANCE = MEGABYTES(5);
+constexpr size_t GAME_MEMORY_ALLOWANCE = MEGABYTES(50);
+constexpr size_t AUDIO_MEMORY_ALLOWANCE = MEGABYTES(10);
 constexpr int FPS = 240;
 constexpr double FRAME_TIME_MS = 1000.0 / FPS;
 
@@ -16,6 +16,8 @@ const int SCREEN_WIDTH = 1920;
 const int SCREEN_HEIGHT = 1080;
 const int UPSCALE_FACTOR = 8;
 const int SPRITE_SIZE = 8;
+
+static const int DEFAULT_PERK_COST = 100; 
 
 inline void Convert1DTo2D(int flatIndex, int width, int* x, int* y){
     *x = flatIndex % width;

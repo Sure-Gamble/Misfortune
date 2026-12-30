@@ -6,6 +6,7 @@
 #include "SDL_TTF/SDL_ttf.h"
 #include "camera.h"
 #include "fontLibrary.h"
+#include <string>
 
 enum class ValueBoxContent {
     INTEGER,
@@ -17,7 +18,7 @@ struct ValueBox{
     ValueBoxContent content = ValueBoxContent::INTEGER;
 
     int value = 0;
-    std::string text = nullptr;
+    std::string text;
     
 };
 

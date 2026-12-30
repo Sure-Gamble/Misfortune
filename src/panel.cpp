@@ -216,7 +216,7 @@ void InitializeDrawer(Drawer* drawer, GameData* data, FontAtlas* font){
     drawer->scrip_vb.box = GetElementRect(parent, ElementLayout::SCRIP_VB);
     ValueBox_INIT(&drawer->scrip_vb);
     drawer->scrip_vb.content = ValueBoxContent::INTEGER;
-    drawer->scrip_vb.value = data->scrip_total;
+    drawer->scrip_vb.value = data->scripAmount;
 
     SetupButton (&drawer->ticket_1, ButtonType::TICKET_1, data->spriteBuffer, GetElementRect(parent, ElementLayout::TICKET_1), Alignment::Centered);
     SetupButton (&drawer->ticket_2, ButtonType::TICKET_2, data->spriteBuffer, GetElementRect(parent, ElementLayout::TICKET_2), Alignment::Centered);
@@ -547,7 +547,7 @@ void InitializeItemBox_1(ItemBox_1* itemBox_1, GameData* data, FontAtlas* font){
     itemBox_1->description_1.box = GetElementRect(parent, ElementLayout::DESCRIPTION_1);
     ValueBox_INIT(&itemBox_1->description_1);
     itemBox_1->description_1.content = ValueBoxContent::TEXT;
-    itemBox_i->description_1.text = perk.name + "\n" + perk.description + "\n" + "Cost: " + std::to_string(perk.cost);
+    itemBox_1->description_1.text = perk.name + "\n" + perk.description + "\n" + "Cost: " + std::to_string(perk.cost);
 
     SetupButton (&itemBox_1->buy_1, ButtonType::BUY_1, data->spriteBuffer, GetElementRect(parent, ElementLayout::BUY_1), Alignment::Centered);
 

@@ -20,6 +20,7 @@
 //#include "shop.h"
 
 struct MainPanel;
+struct ShopPanel;
 
 struct CardHand {
     Card cards[5];
@@ -56,6 +57,7 @@ struct GameData {
   Camera camera;
   ScreenInfo screen;
   MainPanel* mainPanel;
+  ShopPanel* shopPanel;
   ImGuiContext* imGui_context;
   const float* dt;  
   float* dt_scaler;

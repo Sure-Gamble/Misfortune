@@ -5,6 +5,7 @@
 #include "rendering.h"
 #include "spriteLibrary.h"
 #include "convertControl.h"
+#include "shop.h"
 
 
 struct GameData;
@@ -195,11 +196,13 @@ void PressButton(Button *button, GameData *data){
   case ButtonType::BUY:
     break;
   case ButtonType::BUY_1:
-  BuyP
+    BuyPerk(data, 0);
     break;
   case ButtonType::BUY_2:
+    BuyPerk(data, 1);
     break;
   case ButtonType::BUY_3:
+    BuyPerk(data, 2);
     break;
   case ButtonType::REROLL:
     break;

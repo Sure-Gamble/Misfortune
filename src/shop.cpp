@@ -4,6 +4,8 @@
 #include "spriteLibrary.h"
 #include "input.h"
 #include "rendering.h"
+#include "valuebox.h"
+#include "panel.h"
 #include "SDL3/SDL_scancode.h"
 #include <algorithm>
 #include <chrono>
@@ -13,7 +15,7 @@
 using namespace std;
 
 static const int PERK_COUNT = 12;               // ska vara samma som AMOUNT_OF_PERKS_IN_GAME
-static const int DEFAULT_PERK_COST = 100;       // pris för alla perks tills de får egna
+//static const int DEFAULT_PERK_COST;       // pris för alla perks tills de får egna
 
 static_assert(PERK_COUNT == GameData::AMOUNT_OF_PERKS_IN_GAME, "Perk-listan i shop.cpp måste vara lika lång som AMOUNT_OF_PERKS_IN_GAME");
 
@@ -26,14 +28,14 @@ struct PerkDefinition {
 };
 
 static const PerkDefinition perkDefinitions[PERK_COUNT] = {
-    { (int)SPRITE_ID::Perk_Crown,       "Crown",       "", DEFAULT_PERK_COST },
-    { (int)SPRITE_ID::Perk_CrystalBall, "CrystalBall", "", DEFAULT_PERK_COST },
-    { (int)SPRITE_ID::Perk_HorseShoe,   "HorseShoe",   "", DEFAULT_PERK_COST },
-    { (int)SPRITE_ID::Perk_LadyBug,     "LadyBug",     "", DEFAULT_PERK_COST },
-    { (int)SPRITE_ID::Perk_Lucky7,      "Lucky7",      "", DEFAULT_PERK_COST },
-    { (int)SPRITE_ID::Perk_LuckyCoin,   "LuckyCoin",   "", DEFAULT_PERK_COST },
-    { (int)SPRITE_ID::Perk_LuckyStar,   "LuckyStar",   "", DEFAULT_PERK_COST },
-    { (int)SPRITE_ID::Perk_RabbitsFoot, "RabbitsFoot", "", DEFAULT_PERK_COST },
+    { (int)SPRITE_ID::Perk_Crown,       "Crown",       "Bonus tokens if you win a trick with one or more face cards on the table.", DEFAULT_PERK_COST },
+    { (int)SPRITE_ID::Perk_CrystalBall, "CrystalBall", "Earn bonus tokens when face-up cards form a sequence.", DEFAULT_PERK_COST },
+    { (int)SPRITE_ID::Perk_HorseShoe,   "HorseShoe",   "You get more tokens if you win a trick with black cards.", DEFAULT_PERK_COST },
+    { (int)SPRITE_ID::Perk_LadyBug,     "LadyBug",     "You get more tokens if you win a trick with red cards.", DEFAULT_PERK_COST },
+    { (int)SPRITE_ID::Perk_Lucky7,      "Lucky7",      "Bonus tokens if you win a trick with one or more 7’s on the table.", DEFAULT_PERK_COST },
+    { (int)SPRITE_ID::Perk_LuckyCoin,   "LuckyCoin",   "Your cards value are worth +2 more.", DEFAULT_PERK_COST },
+    { (int)SPRITE_ID::Perk_LuckyStar,   "LuckyStar",   "25 % chance to double the rewards you get.", DEFAULT_PERK_COST },
+    { (int)SPRITE_ID::Perk_RabbitsFoot, "RabbitsFoot", "Your cards value are worth +1 more.", DEFAULT_PERK_COST },
     { (int)SPRITE_ID::TestPerk9,        "test9",       "", DEFAULT_PERK_COST },
     { (int)SPRITE_ID::TestPerk10,       "test10",      "", DEFAULT_PERK_COST },
     { (int)SPRITE_ID::TestPerk11,       "test11",      "", DEFAULT_PERK_COST },
@@ -83,6 +85,8 @@ void InitShop(GameData* data){
         data->perksShownToPlayerInShop[i] =
             data->perksAvailableInShop[i];
     }
+
+    UpdateShopPanel(data->shopPanel, data);
 }
 
 /*
@@ -154,6 +158,45 @@ void ActivatePerk(GameData* data, int choice){
         if(data->perksAvailableInShop[i].spriteID == id) data->perksAvailableInShop[i].isActiveForPlayer = true;
     }
 }
+
+void BuyPerk(GameData* data, int choice)
+{
+    if (choice < 0 || choice >= 3)
+        return;
+
+    Perks& perk = data->perksShownToPlayerInShop[choice];
+
+    // Check affordability
+    if (data->scripAmount < perk.cost)
+        return;
+
+    // Pay
+    data->scripAmount -= perk.cost;
+
+    if (data->scripAmountBetted > data->scripAmount)
+        data->scripAmountBetted = data->scripAmount;
+
+    // Activate purchased perk
+    ActivatePerk(data, choice);
+
+    // Refresh available offers
+    ShufflePerksAvailableInShop(data);
+
+    int i2 = 0;
+    for (int i = 0; i < PERK_COUNT; ++i)
+    {
+        if (!data->perksAvailableInShop[i].isActiveForPlayer &&
+            i2 < data->AMOUNT_OF_PERKS_PLAYER_CAN_HAVE_AT_ONCE)
+        {
+            data->perksShownToPlayerInShop[i2] =
+                data->perksAvailableInShop[i];
+            i2++;
+        }
+    }
+
+    // Refresh visual shop contents
+    UpdateShopPanel(data->shopPanel, data);
+}
 /*
 int GetPerkCost(int spriteID){
     switch(spriteID){
@@ -216,6 +259,26 @@ void UpdateShop(GameData* data){
 
     data->timeToGoToTheShop = false;
     data->shopIndex = 0;
+
+    UpdateShopPanel(data->shopPanel, data);
+}
+
+void UpdateShopPanel(ShopPanel* shop_panel, GameData* data){
+    Perks& perk_1 = data->perksShownToPlayerInShop[0];
+    Perks& perk_2 = data->perksShownToPlayerInShop[1];
+    Perks& perk_3 = data->perksShownToPlayerInShop[2];
+
+    shop_panel->itemBox_1.image_1 = GetSprite((SPRITE_ID)perk_1.spriteID, data->spriteBuffer);
+    shop_panel->itemBox_1.description_1.content = ValueBoxContent::TEXT;
+    shop_panel->itemBox_1.description_1.text = perk_1.name + "\n" + perk_1.description + "\n" + "Cost: " + std::to_string(perk_1.cost);
+
+    shop_panel->itemBox_2.image_2 = GetSprite((SPRITE_ID)perk_2.spriteID, data->spriteBuffer);
+    shop_panel->itemBox_2.description_2.content = ValueBoxContent::TEXT;
+    shop_panel->itemBox_2.description_2.text = perk_2.name + "\n" + perk_2.description + "\n" + "Cost: " + std::to_string(perk_2.cost);
+
+    shop_panel->itemBox_3.image_3 = GetSprite((SPRITE_ID)perk_3.spriteID, data->spriteBuffer);
+    shop_panel->itemBox_3.description_3.content = ValueBoxContent::TEXT;
+    shop_panel->itemBox_3.description_3.text = perk_3.name + "\n" + perk_3.description + "\n" + "Cost: " + std::to_string(perk_3.cost);
 }
 /*
 void DrawShop(GameData* data, SDL_Renderer* renderer){

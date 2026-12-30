@@ -3,6 +3,8 @@
 #pragma once
 #pragma pack(push, 8)
 #include <string>
+#include "common.h"
+
 
 struct Perks
 {

@@ -63,6 +63,7 @@ extern "C" {
 
   void SetUpBoilerplate(GameData* data, SDL_Window* window, SDL_Renderer* renderer){
     data->mainPanel = new MainPanel();
+    data->shopPanel = new ShopPanel();
     DEV::Initialize(window, renderer);
     InitializeAudioSystem(&data->audio, data->arena_main);
     AssetManagement::LoadAllSFX(&data->audio);
@@ -382,7 +383,7 @@ if(data->timeToGoToTheShop == false) DrawBetSlider(data, renderer);
     }
 
     //DrawOwnedPerks(data, renderer);
-    DrawShop(data, renderer);
+    RenderShop(data->shopPanel, data, renderer, &data->font_matrix, &data->camera);
     DrawTrinketTooltip(data, renderer);
 
     DEV::Draw(data, renderer);

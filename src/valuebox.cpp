@@ -6,6 +6,8 @@
 #include "rendering.h"
 #include <cstdlib>
 #include <cstdio>
+#include <string>
+#include <vector>
 #include <SDL3/SDL.h>
 
 void ValueBox_INIT(ValueBox* valuebox){
@@ -21,7 +23,7 @@ void ValueBox_Display(ValueBox* valuebox, SDL_Renderer* renderer, FontAtlas* fon
             snprintf(string, sizeof(string), "%d", valuebox->value);   // %d = decimalt heltal
             display_text = string;
             break;
-        case ValueBox_Display::TEXT:
+        case ValueBoxContent::TEXT:
             display_text = valuebox->text.c_str() != nullptr ? valuebox->text.c_str() : "";
             break;
     }
@@ -29,7 +31,7 @@ void ValueBox_Display(ValueBox* valuebox, SDL_Renderer* renderer, FontAtlas* fon
     SDL_SetTextureColorMod(font->atlasTexture, color.r, color.g, color.b);
     SDL_SetTextureAlphaMod(font->atlasTexture, color.a);
 
-    RenderText(font, string, renderer, camera, valuebox->box.x, valuebox->box.y, Alignment::Left);
+    RenderTextWrapped(font, display_text, renderer, camera, valuebox->box, Alignment::Left);
 
     SDL_SetTextureColorMod(font->atlasTexture, 255, 255, 255);
     SDL_SetTextureAlphaMod(font->atlasTexture, 255);
