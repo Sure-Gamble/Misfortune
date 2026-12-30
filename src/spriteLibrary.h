@@ -117,7 +117,9 @@ enum class SPRITE_ID{
   VictoryScreen,
   RoundCounter,
   MenueScreen,
-
+  buy,
+  reroll,
+  exit_shop,
   arrow_up,
   arrow_down,
   drawer_button,
@@ -142,12 +144,12 @@ enum class SPRITE_ID{
   ShopPerk2,
   ShopPerk3,
 
-
+/*
   TestPerk9,
   TestPerk10,
   TestPerk11,
   TestPerk12,
-
+*/
   Level_1,
   Level_2,
   Level_3,

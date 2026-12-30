@@ -8,6 +8,8 @@
 #include "common.h"
 #include "fontLibrary.h"
 #include "spriteLibrary.h"
+#include <string>
+#include <vector>
 #include <cassert>
 #include <cstddef>
 #include <cstdint>
@@ -170,4 +172,153 @@ void RenderText(FontAtlas* atlas, const char* text, SDL_Renderer* renderer, Came
 
     draw_position_x += glyph.atlasPosition.w;  
   }
+}
+
+void RenderTextWrapped(FontAtlas* atlas, const char* text, SDL_Renderer* renderer, Camera* camera, SDL_FRect box, Alignment mode){
+    if (atlas == nullptr || text == nullptr || atlas->atlasTexture == nullptr)
+        return;
+
+    if (box.w <= 0.0f || box.h <= 0.0f || atlas->lineHeight <= 0.0f)
+        return;
+
+    // Returns the width of a character using the existing glyph atlas.
+    auto GetGlyphWidth = [&](char character) -> float
+    {
+        unsigned char index = static_cast<unsigned char>(character);
+
+        if (index >= FontAtlas::GLYPH_COUNT)
+            return 0.0f;
+
+        return atlas->glyphs[index].atlasPosition.w;
+    };
+
+    std::vector<std::string> lines;
+    std::string currentLine;
+    float currentLineWidth = 0.0f;
+
+    int i = 0;
+
+    while (text[i] != '\0')
+    {
+        // Explicit line break.
+        if (text[i] == '\n')
+        {
+            lines.push_back(currentLine);
+            currentLine.clear();
+            currentLineWidth = 0.0f;
+            i++;
+            continue;
+        }
+
+        // Skip spaces at the beginning of a line.
+        if (text[i] == ' ')
+        {
+            i++;
+            continue;
+        }
+
+        // Find the next word.
+        int wordStart = i;
+
+        while (text[i] != '\0' &&
+               text[i] != ' ' &&
+               text[i] != '\n')
+        {
+            i++;
+        }
+
+        int wordLength = i - wordStart;
+
+        std::string word(text + wordStart, wordLength);
+
+        // Measure the word using glyph widths.
+        float wordWidth = 0.0f;
+
+        for (char character : word)
+        {
+            wordWidth += GetGlyphWidth(character);
+        }
+
+        float spaceWidth = GetGlyphWidth(' ');
+
+        // If the word doesn't fit, start a new line.
+        if (!currentLine.empty() &&
+            currentLineWidth + spaceWidth + wordWidth > box.w)
+        {
+            lines.push_back(currentLine);
+            currentLine.clear();
+            currentLineWidth = 0.0f;
+        }
+
+        // Handle a word that is wider than the entire box.
+        if (wordWidth > box.w)
+        {
+            if (!currentLine.empty())
+            {
+                lines.push_back(currentLine);
+                currentLine.clear();
+                currentLineWidth = 0.0f;
+            }
+
+            for (char character : word)
+            {
+                float characterWidth = GetGlyphWidth(character);
+
+                if (!currentLine.empty() &&
+                    currentLineWidth + characterWidth > box.w)
+                {
+                    lines.push_back(currentLine);
+                    currentLine.clear();
+                    currentLineWidth = 0.0f;
+                }
+
+                currentLine += character;
+                currentLineWidth += characterWidth;
+            }
+        }
+        else
+        {
+            // Add a separating space if this isn't the first word.
+            if (!currentLine.empty())
+            {
+                currentLine += ' ';
+                currentLineWidth += spaceWidth;
+            }
+
+            currentLine += word;
+            currentLineWidth += wordWidth;
+        }
+    }
+
+    // Add the final line.
+    if (!currentLine.empty() || lines.empty())
+    {
+        lines.push_back(currentLine);
+    }
+
+    // Render each line, stopping at the bottom of the box.
+    for (int line = 0; line < (int)lines.size(); line++)
+    {
+        float y = box.y + line * atlas->lineHeight;
+
+        if (y + atlas->lineHeight > box.y + box.h)
+            break;
+
+        float x = box.x;
+
+        if (mode == Alignment::Centered)
+        {
+            x += box.w / 2.0f;
+        }
+
+        RenderText(
+            atlas,
+            lines[line].c_str(),
+            renderer,
+            camera,
+            x,
+            y,
+            mode
+        );
+    }
 }

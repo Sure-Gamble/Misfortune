@@ -15,3 +15,4 @@ void RenderSprite_World(SpriteRenderInfo spriteInfo, SDL_Renderer* renderer, con
 void RenderButton(Button* button, bool is_selected, SDL_Renderer* renderer);
 void RenderButton_Dynamic(Button* button, bool is_selected, SDL_Renderer* renderer);
 void RenderText(FontAtlas* atlas, const char* text, SDL_Renderer* renderer, Camera* camera, const float x, const float y, Alignment alignment);
+void RenderTextWrapped(FontAtlas* font, const char* text, SDL_Renderer* renderer, Camera* camera, SDL_FRect box, Alignment mode);

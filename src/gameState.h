@@ -18,6 +18,7 @@
 //#include "shop.h"
 
 struct MainPanel;
+struct ShopPanel;
 
 struct CardHand {
     Card cards[5];
@@ -64,6 +65,7 @@ struct GameData {
   Sprite* spriteBuffer;
   AudioSystem audio;
   FontAtlas font;
+  FontAtlas font_matrix;
   FontAtlas menuFont;
   bool running;
   Memory::Arena* arena_main;
@@ -74,6 +76,7 @@ struct GameData {
   Camera camera;
   ScreenInfo screen;
   MainPanel* mainPanel;
+  ShopPanel* shopPanel;
   ImGuiContext* imGui_context;
   const float* dt;  
   float* dt_scaler;
@@ -124,7 +127,7 @@ struct GameData {
   bool timeToGoToTheShop;
   int shopIndex;    // räknar klarade nivåer, vid 3 öppnas butiken
 
-  static const int AMOUNT_OF_PERKS_IN_GAME = 12;
+  static const int AMOUNT_OF_PERKS_IN_GAME = 8;
   static const int AMOUNT_OF_PERKS_PLAYER_CAN_HAVE_AT_ONCE = 3;
   Perks perksAvailableInShop[AMOUNT_OF_PERKS_IN_GAME];               // hela listan, blandas
   Perks perksShownToPlayerInShop[AMOUNT_OF_PERKS_PLAYER_CAN_HAVE_AT_ONCE];   // de tre som visas just nu
@@ -138,10 +141,6 @@ struct GameData {
   bool perkLuckyStarActiveForPlayer = false;
   bool perkRabbitsFootActiveForPlayer = false;
 
-  bool testPerk9ActiveForPlayer = false;
-  bool testPerk10ActiveForPlayer = false;
-  bool testPerk11ActiveForPlayer = false;
-  bool testPerk12ActiveForPlayer = false;
 
 //PhaseStuff
   GamePhase     phase        = GamePhase::INTRO;

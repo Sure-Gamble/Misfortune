@@ -11,7 +11,7 @@ struct FontAtlas {
   SDL_Texture* atlasTexture;
   static const int GLYPH_COUNT = 128;
   Glyph glyphs[GLYPH_COUNT];
-  
+  float lineHeight = 0.0f;
 };
 
 namespace AssetManagement{

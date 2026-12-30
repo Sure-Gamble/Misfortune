@@ -20,26 +20,52 @@ static void SetDigits5(ValueBox* d1, ValueBox* d2, ValueBox* d3, ValueBox* d4, V
 	d5->value = (number / 1) % 10;
 }
 
-void UpdatePanelButtons(GameData *data, float mx, float my, bool mouseDown, bool mousePressedNow, bool mouseReleasedNow){
-	if(data->mainPanel == nullptr) return;
-	if(data->timeToGoToTheShop) return;   // inga klick medan butiken är öppen
+void UpdatePanelButtons(GameData* data, float mx, float my,
+                        bool mouseDown, bool mousePressedNow, bool mouseReleasedNow)
+{
+    if(data->mainPanel == nullptr) return;
 
-  MainPanel* m = data->mainPanel;
-  Drawer* d = &m->drawer;
-  TokenBox* t = &m->tokenBox;
+    MainPanel* m = data->mainPanel;
 
-  Button* panelButtons[] = {
-      &t->place_bet,
-      &d->ticket_1,
-      &d->ticket_2,
-      &d->ticket_3,
-      &m->drawer_button
-  };
+    // SHOP OPEN: only update shop buttons
+    if(data->timeToGoToTheShop){
 
-  for(Button* btn : panelButtons) {
-      UpdateButton(btn, data, mx, my, mouseDown,
-                    mousePressedNow, mouseReleasedNow);
-  }
+        if(data->shopPanel == nullptr) return;
+
+        ShopPanel* s = data->shopPanel;
+
+        Button* shopButtons[] = {
+            &s->reroll,
+            &s->exit_shop,
+            &s->itemBox_1.buy_1,
+            &s->itemBox_2.buy_2,
+            &s->itemBox_3.buy_3,
+        };
+
+        for(Button* btn : shopButtons){
+            UpdateButton(btn, data, mx, my, mouseDown,
+                         mousePressedNow, mouseReleasedNow);
+        }
+
+        return;
+    }
+
+    // SHOP CLOSED: only update gameplay panel buttons
+    Drawer* d = &m->drawer;
+    TokenBox* t = &m->tokenBox;
+
+    Button* panelButtons[] = {
+        &t->place_bet,
+        &d->ticket_1,
+        &d->ticket_2,
+        &d->ticket_3,
+        &m->drawer_button,
+    };
+
+    for(Button* btn : panelButtons){
+        UpdateButton(btn, data, mx, my, mouseDown,
+                     mousePressedNow, mouseReleasedNow);
+    }
 }
 
 
@@ -56,10 +82,6 @@ static void UpdateTrinketBox(GameData* data){
     { data->perkLuckyCoinActiveForPlayer,   SPRITE_ID::Perk_LuckyCoin   },
     { data->perkLuckyStarActiveForPlayer,   SPRITE_ID::Perk_LuckyStar   },
     { data->perkRabbitsFootActiveForPlayer, SPRITE_ID::Perk_RabbitsFoot },
-    { data->testPerk9ActiveForPlayer,       SPRITE_ID::TestPerk9        },
-    { data->testPerk10ActiveForPlayer,      SPRITE_ID::TestPerk10       },
-    { data->testPerk11ActiveForPlayer,      SPRITE_ID::TestPerk11       },
-    { data->testPerk12ActiveForPlayer,      SPRITE_ID::TestPerk12       },
   };
 
   TrinketBox* tb = &data->mainPanel->trinketBox;
@@ -103,13 +125,9 @@ static const PerkInfo PERK_INFO[12] = {
     {"Horse Shoe",   "You get more tokens if you win a trick with black cards."},
     {"Lady Bug",     "You get more tokens if you win a trick with red cards."},
     {"Lucky 7",      "Bonus tokens if you win a trick with one or more 7’s on the table."},
-    {"Lucky Coin",   "Your cards value are worth +2 more"},
-    {"Lucky Star",   "25 % chance to double the rewards you get"},
+    {"Lucky Coin",   "Your cards value are worth +2 more."},
+    {"Lucky Star",   "25 % chance to double the rewards you get."},
     {"Rabbit's Foot","Your cards value are worth +1 more."},
-    {"Test perk 9",  "TODO"},
-    {"Test perk 10", "TODO"},
-    {"Test perk 11", "TODO"},
-    {"Test perk 12", "TODO"}
 };
 
 // Returnerar perkens index (0-11) i trinketruta 0-3, eller -1 om rutan är tom.
@@ -123,10 +141,6 @@ static int PerkInSlot(GameData* data, int slot){
         data->perkLuckyCoinActiveForPlayer,
         data->perkLuckyStarActiveForPlayer,
         data->perkRabbitsFootActiveForPlayer,
-        data->testPerk9ActiveForPlayer,
-        data->testPerk10ActiveForPlayer,
-        data->testPerk11ActiveForPlayer,
-        data->testPerk12ActiveForPlayer
     };
     int shown = 0;
     for(int i = 0; i < (int)(sizeof(flags) / sizeof(flags[0])); ++i){

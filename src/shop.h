@@ -3,6 +3,7 @@
 #include "SDL3/SDL_render.h"
 
 struct GameData;
+struct ShopPanel;
 
 // ANVÄNDNING (butiken rör bara GameData, aldrig spelloopen):
 //   InitShop(data)                  en gång vid start
@@ -17,10 +18,10 @@ const int LEVELS_PER_SHOP = 1;   // hur många klarade nivåer mellan butikerna
 void InitShop(GameData* data);                          // perklistan, blandning och de tre första perksen
 void ShufflePerksAvailableInShop(GameData* data);       // blandar perklistan
 void ActivatePerk(GameData* data, int choice);          // spelaren väljer perk 0, 1 eller 2
-void UpdateShop(GameData* data);                        // körs varje frame från Update()
+void UpdateShop(GameData* data);  
+void UpdateShopPanel(ShopPanel* shop_panel, GameData* data);                      // körs varje frame från Update()
 void DrawShop(GameData* data, SDL_Renderer* renderer);  // körs varje frame från Draw(), allra sist
-
+void BuyPerk(GameData* data, int choice);
 void OpenShop(GameData* data);                 // öppnar butiken direkt
 void ShopOnLevelCleared(GameData* data);       // anropas varje gång en nivå är klarad
 void DrawOwnedPerks(GameData* data, SDL_Renderer* renderer);   // en rad ikoner för perks spelaren har
-int GetPerkCost(int spriteID);   // pris i scrip för en perk

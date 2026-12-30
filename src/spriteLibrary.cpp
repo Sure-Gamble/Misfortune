@@ -106,7 +106,9 @@ static const SpriteDataEntry all_sprite_data[] = {
   {SPRITE_ID::Perk_Empty, "assets/sprites/trinkets/empty.png"},
 
   {SPRITE_ID::Placeholder_grey, "assets/sprites/trick_slot_empty.png"},
-
+  {SPRITE_ID::buy, "assets/sprites/buttons/shop_button_buy.png", 0, 0, 3, 1},
+  {SPRITE_ID::reroll, "assets/sprites/buttons/button_base_REROLL_merged.png", 0, 0, 3, 1},
+  {SPRITE_ID::exit_shop, "assets/sprites/buttons/button_base_EXITSHOP_merged.png", 0, 0, 3, 1},
   //{SPRITE_ID::Higher, "assets/sprites/higher.png"},
   //{SPRITE_ID::Lower, "assets/sprites/lower.png"},
   //{SPRITE_ID::PlayerGuessedWrong, "assets/sprites/wrong.png"},
@@ -141,17 +143,17 @@ static const SpriteDataEntry all_sprite_data[] = {
   {SPRITE_ID::Stars, "assets/sprites/starsTest.png", 0, 0, 3, 1},
   {SPRITE_ID::Jackpot, "assets/sprites/Jackpot.png"},
 
-  {SPRITE_ID::ShopScreen, "assets/sprites/ShopScreen.png"},
+  {SPRITE_ID::ShopScreen, "assets/sprites/shop_background.jpg"},
   {SPRITE_ID::ShopPerk1, "assets/sprites/Perk_1_in_shop.png"},
   {SPRITE_ID::ShopPerk2, "assets/sprites/Perk_2_in_shop.png"},
   {SPRITE_ID::ShopPerk3, "assets/sprites/Perk_3_in_shop.png"},
 
-
+/*
   {SPRITE_ID::TestPerk9, "assets/sprites/Test_trinket_9.png"},
   {SPRITE_ID::TestPerk10, "assets/sprites/Test_trinket_10.png"},
   {SPRITE_ID::TestPerk11, "assets/sprites/Test_trinket_11.png"},
   {SPRITE_ID::TestPerk12, "assets/sprites/Test_trinket_12.png"},
-
+*/
   {SPRITE_ID::Level_1, "assets/sprites/round_counter/text_Round1.png"},
   {SPRITE_ID::Level_2, "assets/sprites/round_counter/text_Round2.png"},
   {SPRITE_ID::Level_3, "assets/sprites/round_counter/text_Round3.png"},

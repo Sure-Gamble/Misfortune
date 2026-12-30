@@ -5,6 +5,8 @@
 #include "rendering.h"
 #include "spriteLibrary.h"
 #include "convertControl.h"
+#include "shop.h"
+#include "panel.h"
 
 struct GameData;
 void OpenDrawer(GameData* data);
@@ -82,8 +84,26 @@ void SetupButton(Button* button, ButtonType type, Sprite* spriteBuffer, SDL_FRec
   case ButtonType::BET_100:
     button->sprite = GetSprite(SPRITE_ID::bet_100, spriteBuffer);
     break;*/
+  case ButtonType::REROLL:
+    button->sprite = GetSprite(SPRITE_ID::reroll, spriteBuffer);
+    break;
+  case ButtonType::EXIT_SHOP:
+    button->sprite = GetSprite(SPRITE_ID::exit_shop, spriteBuffer);
+    break;
   case ButtonType::RESET:
     button->sprite = GetSprite(SPRITE_ID::scrip_reset, spriteBuffer);
+    break;
+  case ButtonType::BUY:
+    button->sprite = GetSprite(SPRITE_ID::arrow_up, spriteBuffer);
+    break;
+  case ButtonType::BUY_1:
+    button->sprite = GetSprite(SPRITE_ID::buy, spriteBuffer);
+    break;
+  case ButtonType::BUY_2:
+    button->sprite = GetSprite(SPRITE_ID::buy, spriteBuffer);
+    break;
+  case ButtonType::BUY_3:
+    button->sprite = GetSprite(SPRITE_ID::buy, spriteBuffer);
     break;
     /*
   case ButtonType::CONVERT:
@@ -170,6 +190,25 @@ void PressButton(Button *button, GameData *data){
   case ButtonType::BET_100:
     SetBet(data, 100);
     break;  */ 
+  case ButtonType::REROLL:
+    ShufflePerksAvailableInShop(data);
+    break;
+case ButtonType::EXIT_SHOP:
+    data->shopPanel->is_active = false;
+    data->timeToGoToTheShop = false;
+    data->shopIndex = 0;
+    break;
+  case ButtonType::BUY:
+    break;
+  case ButtonType::BUY_1:
+    BuyPerk(data, 0);
+    break;
+  case ButtonType::BUY_2:
+    BuyPerk(data, 1);
+    break;
+  case ButtonType::BUY_3:
+    BuyPerk(data, 2);
+    break;
   case ButtonType::RESET:
    
   case ButtonType::CONFIRM_BET:

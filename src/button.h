@@ -28,6 +28,12 @@ enum class ButtonType {
   COIN_SLOT,
   CONVERT,
 */
+  EXIT_SHOP,
+  REROLL,
+  BUY,
+  BUY_1,
+  BUY_2,
+  BUY_3,
   CONFIRM_BET,
   RESET,
   QUIT

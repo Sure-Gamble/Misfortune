@@ -95,13 +95,17 @@ extern "C" {
 
   void SetUpBoilerplate(GameData* data, SDL_Window* window, SDL_Renderer* renderer){
     data->mainPanel = new MainPanel();
+    data->shopPanel = new ShopPanel();
     DEV::Initialize(window, renderer);
     InitializeAudioSystem(&data->audio, data->arena_main);
     AssetManagement::LoadAllSFX(&data->audio);
     AssetManagement::LoadAllSprites(data->spriteBuffer, renderer);
     AssetManagement::LoadFont(renderer, "assets/fonts/Bernard MT Condensed Regular.ttf", &data->font, 48);
+    AssetManagement::LoadFont(renderer, "assets/fonts/MatrixtypeBold-yYyB5.ttf", &data->font_matrix, 26);
     AssetManagement::LoadFont(renderer, "assets/fonts/ByteBounce.ttf", &data->menuFont, 48);
     InitializeLayout(data->mainPanel, data);
+    InitShop(data);
+    InitializeShopScreen(data->shopPanel, data);
     data->imGui_context = ImGui::GetCurrentContext();
 
     SDL_Texture* blackfade = GetSprite(SPRITE_ID::black_1x1, data->spriteBuffer)->texture;
@@ -450,7 +454,7 @@ void ApplyTrickOutcome(GameData* data, const TrickOutcome& t){
         case GamePhase::INTRO:     UpdateIntro(data, mousePressedNow); break;
         case GamePhase::MENU:      UpdateMenu(data); break;
         case GamePhase::GAMEPLAY:  UpdateGameplay(data, dt, mx, my, mouseDown, mousePressedNow, mouseReleasedNow); break;
-        case GamePhase::SHOP:      break;   // butiken styrs än så länge av timeToGoToTheShop inne i GAMEPLAY
+        case GamePhase::SHOP:      UpdateShopPanel(data->shopPanel, data); break;   // butiken styrs än så länge av timeToGoToTheShop inne i GAMEPLAY
         case GamePhase::VICTORY:
         case GamePhase::GAME_OVER: UpdateEndScreen(data); break;
     }
@@ -590,7 +594,11 @@ void ApplyTrickOutcome(GameData* data, const TrickOutcome& t){
     DrawPhaseHint(data, renderer);
     DrawHandResult(data, renderer);
     //DrawOwnedPerks(data, renderer);
-    DrawShop(data, renderer);
+    //DrawShop(data, renderer);
+    if (data->timeToGoToTheShop) {
+        RenderShop(data->shopPanel, data, renderer, &data->font_matrix, &data->camera);
+    }
+
     DrawTrinketTooltip(data, renderer);
   }
 

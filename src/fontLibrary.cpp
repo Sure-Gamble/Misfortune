@@ -22,12 +22,17 @@ namespace AssetManagement{
     int tallest_glyph_in_row = 0;
 
     int FIRST_RELEVANT_GLYPH = 32;
+    fontAtlas->lineHeight = 0.0f;
     
     for (int i = FIRST_RELEVANT_GLYPH; i < FontAtlas::GLYPH_COUNT; i++) {
       SDL_Surface* glyph_surface = TTF_RenderGlyph_Blended(font, i, white);
 
       if(glyph_surface == nullptr){
         continue;
+      }
+
+      if (fontAtlas->lineHeight < glyph_surface->h){
+        fontAtlas->lineHeight = (float)glyph_surface->h;
       }
 
       if(draw_point_x + glyph_surface->w > atlas_size){

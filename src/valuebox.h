@@ -6,10 +6,19 @@
 #include "SDL_TTF/SDL_ttf.h"
 #include "camera.h"
 #include "fontLibrary.h"
+#include <string>
+
+enum class ValueBoxContent {
+    INTEGER,
+    TEXT,
+};
 
 struct ValueBox{
     SDL_FRect box;
-    int value;
+    ValueBoxContent content = ValueBoxContent::INTEGER;
+
+    int value = 0;
+    std::string text;
     
 };
 
