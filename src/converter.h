@@ -1,5 +1,6 @@
 //converter.h
 #pragma once
+#pragma pack(push, 8)
 #include "wallet.h"
 
 struct Converter
@@ -17,6 +18,8 @@ struct Converter
 
 	bool SellLuckyCoins(Wallet* wallet, int luckyCoinAmount) const;
 	//Svarar på om du kan sälja lucky coins
-	
+
 };
+
+#pragma pack(pop)
 

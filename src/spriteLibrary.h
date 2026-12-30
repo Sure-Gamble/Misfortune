@@ -123,6 +123,8 @@ enum class SPRITE_ID{
   arrow_up,
   arrow_down,
   drawer_button,
+  reroll,
+  next_round,
   //convert,
   scrip_bet,
   scrip_reset,

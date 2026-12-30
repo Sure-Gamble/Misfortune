@@ -1,4 +1,5 @@
 #pragma once
+#pragma pack(push, 8)
 #include "SDL3/SDL_mouse.h"
 #include "SDL3/SDL_scancode.h"
 
@@ -37,3 +38,5 @@ bool MouseReleased(const Input* input, MouseButtons button);
 bool MouseHeld(const Input* input, MouseButtons button);
 bool MouseHeld_ForTime(const Input* input, MouseButtons button, float min_length);
 void UpdateMouse(Input* input, float dt);
+
+#pragma pack(pop)

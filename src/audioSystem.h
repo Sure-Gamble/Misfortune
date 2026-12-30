@@ -1,4 +1,5 @@
 #pragma once
+#pragma pack(push, 8)
 #include "FMOD/fmod_common.h"
 
 namespace Memory{
@@ -33,6 +34,8 @@ struct AudioSystem{
   FMOD_SOUND* song;
   FMOD_CHANNEL* song_channel;
 };
+
+#pragma pack(pop)
 
 // global promise
 extern AudioSystem* g_audioSystem;

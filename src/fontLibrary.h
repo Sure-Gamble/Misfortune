@@ -1,4 +1,5 @@
 #pragma once
+#pragma pack(push, 8)
 
 #include "SDL3/SDL_rect.h"
 #include "SDL3/SDL_render.h"
@@ -13,6 +14,8 @@ struct FontAtlas {
   Glyph glyphs[GLYPH_COUNT];
   float lineHeight = 0.0f;
 };
+
+#pragma pack(pop)
 
 namespace AssetManagement{
   void LoadFont(SDL_Renderer* renderer, const char* font_path, FontAtlas* fontAtlas, float ptsize);

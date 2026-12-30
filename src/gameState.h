@@ -1,4 +1,6 @@
 #pragma once
+#pragma pack(push, 8)
+
 #include "arena.h"
 #include "audioSystem.h"
 #include "bet.h"
@@ -202,4 +204,6 @@ struct GameData {
 
 
  };
+
+#pragma pack(pop)
 
